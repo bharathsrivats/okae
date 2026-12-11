@@ -12,7 +12,7 @@ sentence-transformers==3.3.1
 # torch 2.6+ on py313. Earlier Pi OS Bookworm shipped Python 3.11 with
 # torch 2.4 wheels — that's the era the old pin was authored for. Going
 # forward, accept 2.6-2.9 on aarch64-py313, and 2.2-2.4 on x86_64-py311.
-torch>=2.2,<2.10          # transitive via sentence-transformers
+torch>=2.15.0,<2.16          # transitive via sentence-transformers
 Pillow>=13.0,<14          # used by vision pipeline (image read/encode)
 numpy>=1.26,<3            # transitive via torch + chromadb; widened for py313 numpy 2.x
 faster-whisper==1.2.1
