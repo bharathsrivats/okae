@@ -5,7 +5,7 @@ requests==2.34.2
 # libsqlcipher-dev (installed by deploy/pi/setup.sh). Only imported when
 # OKAE_DB_KEY_FILE is set (the Pi profile); dev hosts fall back to stock sqlite3.
 sqlcipher3>=0.5,<1
-chromadb==0.5.23
+chromadb==1.5.9
 sentence-transformers==3.3.1
 # torch: v4.3 widened the pin from <2.5 to <2.10 because the Pi's Debian 13
 # (Trixie) ships Python 3.13, and aarch64 wheels on PyPI only exist for
