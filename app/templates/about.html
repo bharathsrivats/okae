@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>About — {{ brand.title_suffix }}</title>
+  <!-- Fonts are vendored locally; no CDN call. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=polish44" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}?v=polish44" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-library">
+  <header class="topbar">
+    {% include "_brand_header.html" %}
+    <nav class="nav">
+      <a href="/" class="nav-link" aria-label="Chat" title="Chat"><span data-icon="chat"></span><span>Chat</span></a>
+      <a href="/library" class="nav-link" aria-label="Library" title="Library"><span data-icon="library"></span><span>Library</span></a>
+      <a href="/admin" class="nav-link" aria-label="Teacher" title="Teacher"><span data-icon="shield"></span><span>Teacher</span></a>
+      <a href="/credits" class="nav-link" aria-label="Credits" title="Credits"><span data-icon="bookOpen"></span><span>Credits</span></a>
+      <a href="/about" class="nav-link active" aria-label="About" title="About" aria-current="page"><span data-icon="user"></span><span>About</span></a>
+    </nav>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <main class="shell shell-wide">
+    {# Present the active brand's mark and the OKAE architecture wordmark on the page hero. The hero
+       mark pulls from brand.mark_svg (default: the OKAE evergreen tree). The wordmark text is the
+       architecture name ("OKAE"). #}
+    <section class="brand-hero" role="img" aria-label="{{ brand.architecture_name or 'OKAE' }} — {{ brand.tagline }}">
+      <span class="brand-hero-mark" aria-hidden="true">
+        {# The About page is about OKAE, so it carries the OKAE evergreen
+           mark on every brand. The deployer is credited in the footer. #}
+        {% if false %}
+          {{ brand.mark_svg | safe }}
+        {% else %}
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brand-hero-grad-a" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"  stop-color="currentColor" stop-opacity="1"/>
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.78"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 4
+                     L 27 13 L 23 13
+                     L 30 22 L 25 22
+                     L 33 32 L 7 32
+                     L 15 22 L 10 22
+                     L 17 13 L 13 13 Z"
+                  fill="url(#brand-hero-grad-a)"
+                  stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"
+                  stroke-opacity="0.4"/>
+            <rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#a98947"/>
+          </svg>
+        {% endif %}
+      </span>
+      <div class="brand-hero-name" aria-hidden="true">{{ brand.architecture_name or 'OKAE' }}</div>
+      <div class="brand-hero-tagline" aria-hidden="true">{{ brand.tagline }}</div>
+    </section>
+
+    <section class="about-hero">
+      <div class="about-eyebrow">OKAE · Open Kit for AI in Education</div>
+      <h1 class="about-headline">On-device deployment of personalized, curriculum-grounded, offline AI tutoring on commodity hardware.</h1>
+      <p class="about-lede">
+        UNICEF reports 1.3 billion school-age children lack internet at home — two thirds of the world's
+        students. OKAE is built for exactly those classrooms: no connectivity, no IT staff and no recurring budget
+        are assumed.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Documents</h2>
+      <p class="hint">The published artifacts. Read in this order to understand OKAE end-to-end.</p>
+
+      {# The document library: four papers, then two one-page print cards. Every card keeps the
+         {{ brand.docs_prefix }}/<file> link pattern so a deployment can host its own copies. #}
+      <h3 class="doc-shelf-title"><span>Papers</span><span class="doc-shelf-edition">Version 1.0 · December 2026</span></h3>
+      <div class="doc-grid doc-library">
+        <a class="doc-card doc-lib-card" href="{{ brand.docs_prefix }}/OKAE_Executive_Brief_ES.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-pdf">PDF</span><span class="doc-card-eyebrow">Resumen ejecutivo</span></div>
+          <div class="doc-card-title">El caso en dos páginas</div>
+          <div class="doc-card-blurb">Qué es OKAE, las ediciones, los límites y la propuesta.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">2 páginas · español</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card" href="{{ brand.docs_prefix }}/OKAE_Executive_Brief.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-pdf">PDF</span><span class="doc-card-eyebrow">Executive Brief</span></div>
+          <div class="doc-card-title">The case in two pages</div>
+          <div class="doc-card-blurb">What OKAE is, the editions, the limits and the ask.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">2 pages · English</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card" href="{{ brand.docs_prefix }}/OKAE_Whitepaper.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-pdf">PDF</span><span class="doc-card-eyebrow">Whitepaper</span></div>
+          <div class="doc-card-title">The narrative</div>
+          <div class="doc-card-blurb">The architecture and the reasoning, for a non-technical reader.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">~12 min read</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card" href="{{ brand.docs_prefix }}/OKAE_Technical_Spec.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-pdf">PDF</span><span class="doc-card-eyebrow">Technical Spec</span></div>
+          <div class="doc-card-title">The precise reference</div>
+          <div class="doc-card-blurb">Memory architecture, context window strategy, retrieval, safety toolkit, multilingual design, device profile.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">~30 min read</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card" href="{{ brand.docs_prefix }}/OKAE_Privacy.md" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-html">Text</span><span class="doc-card-eyebrow">Privacy &amp; Data Posture</span></div>
+          <div class="doc-card-title">For school district admins</div>
+          <div class="doc-card-blurb">What is stored, where, for how long and who can read it, and how child-safety records are kept to a minimum.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">Read before deploying</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+      </div>
+
+      <h3 class="doc-shelf-title"><span>Print cards</span><span class="doc-shelf-edition">One page each · print and keep by the device</span></h3>
+      <div class="doc-grid doc-library doc-library-print">
+        <a class="doc-card doc-lib-card doc-print-card" href="{{ brand.docs_prefix }}/OKAE_Quick_Start_Card.html" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-print">Print</span><span class="doc-card-eyebrow">Quick-start card</span></div>
+          <div class="doc-card-title">From the box to your first answer</div>
+          <div class="doc-card-blurb">Plug in, sign in, ask a question and read the label under the answer, in seven short steps, plus what the teacher sees.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">1 page · for the classroom</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card doc-print-card" href="{{ brand.docs_prefix }}/OKAE_Questions_To_Try.html" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-print">Print</span><span class="doc-card-eyebrow">Questions to try</span></div>
+          <div class="doc-card-title">Twelve good first questions</div>
+          <div class="doc-card-blurb">Questions that show each kind of answer — reviewed, computed exactly, an honest decline, written by the model — and where a small offline model gets it wrong.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">1 page · for a first session</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+
+        <a class="doc-card doc-lib-card doc-print-card" href="{{ brand.docs_prefix }}/OKAE_Setup_Guide.pdf" target="_blank" rel="noopener noreferrer">
+          <div class="doc-card-top"><span class="doc-kind doc-kind-pdf">PDF</span><span class="doc-card-eyebrow">Setup guide</span></div>
+          <div class="doc-card-title">Build your own box</div>
+          <div class="doc-card-blurb">Buy, fit the cooler, write the card, connect. No programming.</div>
+          <div class="doc-card-foot"><span class="doc-card-meta">for teachers and partners</span><span class="doc-open" aria-hidden="true">Open ↗</span></div>
+        </a>
+      </div>
+
+    </section>
+
+    <section class="about-section">
+      <h2>How it works</h2>
+      <div class="doc-grid">
+        <div class="doc-card doc-card-static">
+          <div class="doc-card-eyebrow">On-device intelligence</div>
+          <div class="doc-card-title">Every token is generated here</div>
+          <div class="doc-card-blurb">A small open language model (about 3 billion parameters on 8 GB boards) runs on the device's own processor. No cloud, no account, no per-question cost — the tutor works exactly the same with the internet off, because it never uses it.</div>
+        </div>
+        <div class="doc-card doc-card-static">
+          <div class="doc-card-eyebrow">Curriculum-grounded</div>
+          <div class="doc-card-title">Textbook answers name their source</div>
+          <div class="doc-card-blurb">Retrieval runs over the approved library held on the device. Textbook answers name the book and page and link to the local copy, so a student can check the tutor against the book.</div>
+        </div>
+        <div class="doc-card doc-card-static">
+          <div class="doc-card-eyebrow">Safety, layered</div>
+          <div class="doc-card-title">Seven hook layers for K-12</div>
+          <div class="doc-card-blurb">Deterministic input screening, an educational-only gate, output filtering, and a multilingual panic-phrase listener that routes a child in distress to a care-first reply and the teacher's dashboard — before any model is consulted.</div>
+        </div>
+        <div class="doc-card doc-card-static">
+          <div class="doc-card-eyebrow">Whole-classroom device</div>
+          <div class="doc-card-title">One device, many students</div>
+          <div class="doc-card-blurb">Students sign in to OKAE itself with a PIN — not to the operating system — so a shared device keeps each student's chats, mastery map, and safety record separate. Phones, tablets, and old laptops join over the device's own Wi-Fi.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>What it runs on</h2>
+      <p class="hint">
+        A Raspberry Pi&nbsp;5 (8&nbsp;GB) with its Active Cooler — a required component, not an
+        accessory — a 27&nbsp;W supply, and a fast microSD card. One device serves a
+        rotating classroom; station endpoints are typically recovered laptops or a classroom TV joining
+        over the device's own hotspot. Costs of deploying at scale — sourcing, imaging, installation,
+        support, training — are scoped and priced by the deploying organization, not by OKAE.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Privacy, in one paragraph</h2>
+      <p class="hint">
+        Everything a student writes stays on this device, in an encrypted database the teacher
+        controls. Nothing is sent anywhere — there is no telemetry, no account, and no cloud to send
+        it to. Safety events record what kind of concern was raised; no excerpt of the student's words is stored
+        by default. Deleting a student removes the account and chats; safety records and older backups remain.
+        A teacher can download an encrypted backup with their own passphrase and keep it off the box; the
+        weekly copy stays on the same card and will not survive a broken card. The full
+        posture, per jurisdiction, is in the Privacy &amp; Data Posture document above.
+      </p>
+      <p class="hint">
+        In the standard build the database key sits on the same memory card as the data, so a copied
+        card is not protected. Box 3, the encrypted build: student records, the session secret, the
+        database key, backups, logs and teacher uploads live in a LUKS2 encrypted volume whose key is
+        kept off the memory card. A school USB stick unlocks it every day, a teacher passphrase unlocks
+        it when the stick is absent, and a recovery key held by the deploying team is the last resort.
+        The project holds no key. While the device is locked it shows only a passphrase page and serves
+        no student data. Box 3 is built and off by default, has been tested on a Linux virtual machine
+        with the real encryption tools, and has not yet been tested on the reference device's hardware;
+        it is not shipped.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <div class="author-colophon">
+        <div class="author-eyebrow">— Originator —</div>
+        <div class="author-name-display">Bharath&nbsp;G.&nbsp;Srivats</div>
+        <div class="author-role">Creator <span class="author-divider">·</span> Architect</div>
+
+        <div class="author-rule" aria-hidden="true"></div>
+
+        <p class="author-bio">
+          Creator and architect of OKAE. Designed the reference architecture,
+          the published Pi&nbsp;5 and classroom-host profiles, the safety
+          stack, the multilingual pipeline, the benchmark methodology, and
+          the deploy tooling.
+        </p>
+        <p class="author-bio author-bio-quiet">
+          Apache&nbsp;2.0. <em>Fork it. Ship it. Improve it.</em>
+        </p>
+
+        <div class="author-rule author-rule-short" aria-hidden="true"></div>
+
+        <ul class="author-links-list">
+          <li>
+            <span class="author-link-label">github</span>
+            <a href="https://github.com/bharathsrivats" target="_blank" rel="noopener noreferrer">bharathsrivats</a>
+          </li>
+          <li>
+            <span class="author-link-label">contact</span>
+            <a href="https://github.com/bharathsrivats/okae/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          </li>
+          <li>
+            <span class="author-link-label">license</span>
+            <span class="author-link-static">Apache 2.0</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-section about-terms">
+      <h2>Terms of use</h2>
+      <p>
+        OKAE is an open-source reference architecture released under the
+        <b>Apache License 2.0</b>. Deploy, fork, modify, or redistribute it
+        under those terms. Branded re-skins are supported by design.
+      </p>
+      <p>
+        Operators who deploy OKAE onto hardware and put it in front of
+        children take on full responsibility for the deployment context,
+        including curriculum vetting, age-appropriateness review, parental
+        consent, local data-protection law (e.g. COPPA, DPDP, GDPR, FERPA),
+        classroom supervision, and any safeguarding decisions arising from
+        chat content. The originator does not endorse, monitor, verify, or
+        audit downstream deployments.
+      </p>
+      <p>
+        Provided <b>as-is, without warranty of any kind</b>, express or
+        implied, including but not limited to merchantability, fitness for a
+        particular purpose, and non-infringement. To the maximum extent
+        permitted by law, the originator and contributors disclaim all
+        liability for any loss, harm, or damages arising from use of this
+        software or its derivatives.
+      </p>
+    </section>
+
+    <section class="about-section about-thesis">
+      <h2>Thesis</h2>
+      <p>
+        A full-featured K-12 AI tutor — personalized, curriculum-grounded, multilingual, supervised —
+        can run entirely on commodity hardware a school already understands, with no vendor account,
+        no connectivity requirement, and no per-student recurring cost. On a Raspberry Pi 5 (8 GB) answers arrive at about 4 tokens a
+        second. That is the thesis.
+      </p>
+      <p class="muted">
+        Every textbook answer names its source book and page, with a link to the local PDF. Every student's
+        chat history, mastery map, and learning insights live in a single SQLite database the teacher
+        controls fully. Every component, top to bottom, is open-source.
+      </p>
+    </section>
+  </main>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

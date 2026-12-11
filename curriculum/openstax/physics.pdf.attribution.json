@@ -1,0 +1,15 @@
+{
+  "title": "Physics",
+  "publisher": "OpenStax (Rice University)",
+  "license": "Creative Commons Attribution License",
+  "license_version": "4.0",
+  "license_short": "CC BY 4.0",
+  "source_url": "https://openstax.org/details/books/physics",
+  "pdf_url": "https://assets.openstax.org/oscms-prodcms/media/documents/Physics-WEB_Sab7RrQ.pdf",
+  "subjects": [
+    "Science"
+  ],
+  "source": "OpenStax",
+  "slug": "physics",
+  "fetched_at": "2026-04-26T23:36:24Z"
+}

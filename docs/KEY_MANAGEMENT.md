@@ -1,0 +1,93 @@
+# Protecting student data when a device is stolen
+
+**Status: design approved by the owner on 2026-11-12. Built and tested on a Linux virtual machine on 2026-11-16. The default for shipping images since 2026-12-11. Its encryption operations were tested on Raspberry Pi 5 hardware on 2026-12-11; a full encrypted first boot on a Pi card has not yet been run.** The code is the package `okae_vault/` and `deploy/pi/vault/`; it runs on every image built with `build_image.sh` (image flavor suffix `-box3`); `build_image.sh --no-encrypt` builds an unencrypted image, flavor suffix `-UNENCRYPTED-dev`, for development and testing only. This document fixes the decision, the roles and the flows, and records what each task was tested on. The unencrypted development build and its encryption is described in [`SECURITY.md`](../SECURITY.md) and [`deploy/pi/SECURITY_BEFORE_PILOT.md`](../deploy/pi/SECURITY_BEFORE_PILOT.md).
+
+## The requirement
+
+A device in a school can be stolen, lost or taken apart. Student records must stay unreadable to whoever holds the card, with the device powered off and with the operating system intact.
+
+Today the student database is encrypted, and its key sits in `/etc/okae/db.key` on the same card. That defeats a copy of the database file. It does not defeat a copy of the card. The key has to leave the card.
+
+## Decision
+
+Student data lives in a **LUKS2 encrypted volume**. The volume key is released only by something that is not on the card, and three different holders each get their own key slot:
+
+| Slot | Holder | What it is | Used |
+|---|---|---|---|
+| School key | The school (teacher or head) | A USB stick carrying a key file | Every power-on, automatically, when the stick is plugged in |
+| Teacher passphrase | The teacher | A passphrase chosen at first setup | When the stick is absent; typed on the device's screen or on a phone |
+| Recovery key | The deploying team that flashes and supports the cards | A long random key, shown once at provisioning | Only when the stick and the passphrase are both lost |
+| Factory starter key | The creator: creator-known until rotation; after rotation the creator holds no key | A passphrase installed by the image build (`build_image.sh --starter-key-file`, a file kept outside the repository) into `/etc/okae/starter.key`, root only | Every power-on of a shipped card until the activator replaces it; then it is destroyed |
+
+**OKAE's creator holds no key.** A master key held by the project would be a way into every school's children's data, and would contradict the commitment that nothing leaves the device. Custody is local: the school holds the working keys, the deploying team holds recovery for the schools it supports, under its own policy.
+
+A stolen device is a locked device. Without the stick, the passphrase or the recovery key, the card yields the operating system, the public curriculum and nothing else.
+
+**Factory starter key (owner's decision, 2026-12-11).** A shipped starter image must power on and work with no USB stick. Each card therefore creates its own volume at first boot (a fresh master key made on the device, never in the image), with the factory starter key in the passphrase slot and a recovery key that is generated and discarded unseen. The card unlocks unattended with the starter key. Until activation this protects nothing: the starter key sits on the same card, and the creator knows it. Activation (`okae-vault activate-starter`, new passphrase on standard input) adds the activator's passphrase under the passphrase policy (12 to 128 characters, a letter and a digit, not common, not the starter key), proves it, destroys the starter key's slot, deletes the starter file, and issues a new recovery key shown once. From then on the starter key opens nothing and the creator holds no key. The starter value is never printed, logged, put on a command line or written into this repository.
+
+## What is encrypted
+
+The volume is a LUKS2 file container, `/var/okae/vault.img`, with `aes-xts-plain64` and a 512-bit key. Slot 0 holds the school stick's key file (`okae.key` on a FAT32 stick labelled `OKAE-KEY`). Slot 1 holds the recovery key, shown once as 52 base32 characters plus a 4-character check group. The teacher passphrase is added later and uses argon2id at 256 MiB; the stick and recovery keys are random and need no slow derivation.
+
+Inside the volume: the learning database with its write-ahead log, the session secret, the database key, the backup passphrase file, teacher-uploaded documents, local backups, telemetry and the application's logs.
+
+Outside the volume: the operating system, the application code, the curriculum index (32 GB on the reference unit), the models and the voices. These are public content and keep boot fast.
+
+The paths the application already uses (for example `data/backups`, `logs`, `/etc/okae/db.key`) are bind mounts onto the volume. While the volume is locked, each of those bind targets on the card is emptied, root-owned, mode 000 and immutable, so a write while locked fails instead of landing in plaintext. The database path is set by `OKAE_DB_PATH` in `/etc/okae/vault.env`, so the write-ahead log sits inside the volume too.
+
+Two supporting rules, both installed by `deploy/pi/vault/install_vault.sh`: the system journal is kept in memory (`Storage=volatile`, `ForwardToSyslog=no`; `rsyslog` is disabled and masked), and disk swap is off (`dphys-swapfile` masked; memory-only zram is left alone). The reason is a finding from the test: on the virtual machine `rsyslog` had written a `sudo` command line to `/var/log/auth.log` on disk.
+
+## Flows
+
+**Provisioning, by the deploying team.** Flash the image. At first boot, with exactly one FAT32 stick plugged in, the device generates the volume key, creates the stick and recovery slots, writes the school key to the stick (and reads it back before anything is formatted), and displays the recovery key once on the device's own screen for the team to record in its own vault. The tutor does not start until someone types the last four characters of the key to confirm it was written down. The teacher passphrase is added afterwards with `okae-vault set-passphrase` (the runbook, section 20); it is not yet part of the setup wizard. The setup code that guards the wizard is unchanged.
+
+**Recovery key not acknowledged (2026-11-22, audit D-1).** Whether someone has written the current recovery key down is recorded on the recovery slot in the key book, not in a separate file. If the device restarts before the key page was acknowledged, the key is gone from memory and is replaced, never left in force: with the school stick plugged in, the device issues a new key at start-up and shows it on the same one-time page; without the stick, typing the passphrase on the locked page does the same. The old key stops working once the new one is proven. The tutor does not start until a key is acknowledged. One unit, `okae-vault-door`, serves every page on port 3000 (set-up, locked, plug in the stick, recovery key, fault); it cannot skip itself, and it closes the volume before it serves. A key rotated at a terminal counts as acknowledged only when its last four characters are typed back there. Tested against a model of cryptsetup and systemd only; not yet on the virtual machine or a Pi.
+
+**Every day.** Plug the stick in and power on; the device unlocks itself and starts. Without the stick, a locked page on port 3000 shows a single field for the passphrase or the recovery key. It serves no student data and no tutoring until the volume is unlocked. Every wrong guess gets the same answer, no answer comes sooner than 2 seconds, and after 4 free tries the wait is 30 seconds, doubling to 15 minutes; the counter is kept outside the volume and a guess is not evaluated while locked out.
+
+**Lost stick.** The teacher unlocks with the passphrase, then makes a new stick with `okae-vault add-stick`; the old stick's slot is revoked with `okae-vault revoke-stick`. Every key change is add, prove, then remove: the new key must open the volume before the old one is taken away, and keys reach `cryptsetup` through pipe file descriptors, never a command line or a file. At most 4 sticks are kept.
+
+**Lost passphrase.** The stick unlocks the device; the teacher sets a new passphrase from the console.
+
+**Lost both.** The deploying team uses the recovery key. If the team has also lost it, the data is gone, and the backup export, protected by its own passphrase, is the way back.
+
+**Upgrade.** An in-place upgrade does not touch the volume. A re-flash exports through the existing encrypted export, flashes, then imports; the new card provisions a new volume, and the import fills it. The teacher keeps the same stick only if the team copies its key file during provisioning.
+
+**Retirement.** `okae-vault retire`, confirmed by typing a fixed phrase, erases every key slot, which makes the data permanently unreadable in seconds. This is the right way to wipe a card that is leaving a school.
+
+**Migration of a device that already holds data.** `okae-vault migrate` copies each folder into the volume and compares every file by SHA-256 before anything moves; the originals are set aside as `*.pre-vault`; `migrate-undo` restores them byte for byte; `migrate-finalize` overwrites and removes the set-aside copies. On flash media an overwrite does not reach every physical block, so for a device that already holds student data the recommended path is export, flash a Box 3 image, import.
+
+## What this does not cover
+
+A device that is **powered on and unlocked** holds the key in memory and is as readable as any running computer. Encryption at rest protects a device that is off or locked. The stick and the device should not be stored together. The recovery key is shown on the device's own screen only (the page refuses a request that does not come from the device itself); whether that screen is the one a person is watching has not been tested on a real display.
+
+## Work
+
+Tested on, in this table, means the following three environments. **Unit:** 81 unit tests against a model of `cryptsetup`, on macOS. **VM checks:** 24 of 24 checks with real `cryptsetup` 2.7.0 on Linux, in a 2-CPU, 2 GB Ubuntu 24.04 arm64 virtual machine, with loop devices standing in for USB sticks. **VM boot:** the real units and the real `sudo` rule across three reboots in the same machine. All three ran on 2026-11-16. The prototype ran on that Linux virtual machine instead of the reference device. The VM ran Ubuntu, not Raspberry Pi OS. **Pi checks (2026-12-11):** 17 of 17 checks of the same package with real `cryptsetup` 2.6.1 on a Raspberry Pi 5 (8 GB, Raspberry Pi OS bookworm), against a 256 MiB file-backed container under `/var/tmp` with loop devices standing in for USB sticks, on a live box whose own partitions were not touched: LUKS2 format with the vault's parameters (aes-xts-plain64, 512-bit key, 4096-byte sectors), stick and recovery slots, close, unlock by stick (0.04 to 0.09 s), teacher passphrase slot added (argon2id at 256 MiB, 7.3 s), wrong passphrase refused (2.0 s), unlock by passphrase (2.0 s, the key derivation itself), unlock by recovery key (0.03 s), a wrong recovery key and a random key refused, key book and header in agreement, retirement destroyed every slot. A raw scan found the planted student text 0 times in the closed container, while the same scanner found a planted plaintext control 50 times.
+
+| # | Task | Done when | State and what tested it |
+|---|---|---|---|
+| KM-1 | A LUKS2 container file holding the database, the secrets and the logs; boot, unlock, start, stop | A power cycle returns to a working tutor; a copy of the card without the key reads nothing | Built. VM checks: a copied volume refused a guessed key. VM boot: three reboots returned to a working tutor with the data back. After the session a raw scan of the VM's whole 8 GiB disk found 0 occurrences of the session's student text, while a planted plaintext control was found 4 times. Not run on the reference device or any Pi; the Pi hardware test is the open item |
+| KM-2 | Unlock service: stick detection by label, key file open, mount before the tutor starts | The tutor never starts against an unmounted volume | Built (`okae-vault-unlock`, `okae-vault-ready`, drop-ins on `edtech-tutor` and `okae-backup`). VM boot: 5 of 5 stick-present checks (the tutor starts with no human step, the journal is in memory) and 13 of 13 locked-boot checks (tutor not started). A loop device stood in for the stick; no real USB stick was used |
+| KM-3 | Locked mode: a minimal page on port 3000 and on the device screen, passphrase field, rate limit, no student data | A wrong passphrase gives no information; the tutor starts after a right one | Built (served by `okae-vault-door` since 2026-11-22, run as the unprivileged user `okae-vault`). Unit: the same answer for any wrong guess, the delay schedule, no evaluation while locked out. VM checks: the page over HTTP. VM boot: a wrong passphrase gave 403, the right one 200, then the tutor started and the data was back. The HDMI kiosk showing the page was not tested |
+| KM-4 | Key slots from the console: new stick, revoke a stick, change the passphrase | Each tested; a revoked stick no longer unlocks | Built as the `okae-vault` command (`add-stick`, `revoke-stick`, `set-passphrase`, `rotate-recovery`); there is no console page for it yet. VM checks: add and revoke a stick, passphrase, recovery key, rotate recovery, drift check between the header and the slot book |
+| KM-5 | Provisioning: volume creation and recovery key display in first boot and in the image builder | A fresh image provisions with no manual step beyond the wizard | Built (`build_image.sh`, encrypted by default since 2026-12-11; the vault block in `okae-firstboot.sh`, the key page served by `okae-vault-door`). VM boot: 11 of 11 install and provisioning checks. The step that is not automatic is plugging in one FAT32 stick and writing the recovery key down. The reveal page on a real screen was not tested, and `build_image.sh` was not run end to end on a Pi |
+| KM-6 | Swap and journal handling | No student text found on the card after a test session, by a search of the raw card image | Built. VM boot: the raw scan described under KM-1, on a VM disk image, not a Pi card. The scan led to the `rsyslog` and bind-target fixes |
+| KM-7 | Migration of an existing device into the volume | A device with data moves in with a verified copy and an undo | Built. VM checks: migration and undo. Unit: the migration tests. Finalize overwrites, which does not reach every physical block on flash (see Flows) |
+| KM-8 | Runbook, threat model and pilot checklist updated | Each states what was tested and on what | Done in this change: `docs/RUNBOOK.md` section 20, `docs/THREAT_MODEL.md` (R-1 and 4.11), `deploy/pi/SECURITY_BEFORE_PILOT.md` |
+
+The real tests found six defects, each fixed: migration undo could remove volume files through a still-mounted bind (it now refuses); closing an already-closed volume exited with an error, which would have broken shutdown after a locked boot (it is now a no-op); the locked page did not stop after a passphrase unlock, so the tutor could not take port 3000; the boot units lacked the saved settings (they now read `/etc/okae/vault.conf`); bind targets were writable while locked; and `rsyslog` wrote to disk (see the supporting rules above).
+
+Factory starter key: 11 unit tests against the model of `cryptsetup` (own volume per card with no stick, unattended unlock, activation destroys the starter slot and the starter no longer opens, the starter itself and weak passphrases refused, no key on a command line, two cards with the same starter have different volumes). The same proof with real `cryptsetup` on a Pi was written but not run: the reference device went off the network before it started. 
+
+**Activation from the teacher console (2026-12-11).** First boot writes `/etc/okae/starter.active` (mode 0644, no key in it) before the volume exists; activation removes it. The unprivileged app reads only that file and `/etc/okae/encrypt.flag`; on an encrypted build, a state it cannot check counts as "starter still active" (fail closed). While it is active, every page carries a red banner (English and Spanish), every route except setup, sign-in, sign-out, the activation page, health checks, About and Credits answers with the activation page or "This box is not set up yet. Ask your teacher." (HTML) or 423 (API), so no student account, sign-in or chat exists under the starter key. The setup wizard sends the new master teacher straight to `/admin/activate`. There the master teacher types a new passphrase twice (the vault's passphrase policy; the vault itself refuses the starter key, which never reaches the app), ticks the confirmation, is shown the new recovery key once and confirms its last four characters; each attempt writes an audit row with actor, time and outcome only. The root step is not sudo: the tutor runs with `NoNewPrivileges=true` and no capabilities, so sudo cannot run from it. Instead `okae-vault-activate.socket` (root, the tutor's group, mode 0660, one connection at a time) starts `okae-vault-activate@.service`, which runs exactly `/usr/local/sbin/okae-vault activate-starter --stdin-json` with the socket as stdin and stdout; the request is JSON on stdin, the answer one JSON line (`okae_vault/cli.py`, `stdin_json_call`). Tested by unit tests and an end-to-end test over a real Unix socket against the model of `cryptsetup` (`tests/test_starter_activation_gate.py`, `tests/test_vault_starter_activation_helper.py`); the socket unit, the peer check and the pages have not been run on a Pi or in the VM. After activation the card no longer opens unattended: it asks for the new passphrase at start-up unless a school stick is plugged in.
+
+Not yet tested: a full encrypted first boot on a Raspberry Pi card (units, door page, kiosk), a real USB stick, power loss in the middle of a write, the HDMI kiosk showing the locked page, the reveal page on a real screen.
+
+## Decided
+
+1. **Default factor:** a USB stick plus the teacher passphrase. The stick unlocks every day; the passphrase is the fallback when the stick is absent.
+2. **Recovery custody:** the deploying team holds the recovery key for each school it supports, in its own vault, under its own policy. The project holds none.
+3. **Sticks per school:** two by default, one kept off site.
+
+Still open: the deploying team's own rules for storing, releasing and rotating recovery keys, which belong to that team and not to this repository.

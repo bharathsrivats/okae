@@ -1,0 +1,32 @@
+[Unit]
+# Weekly encrypted snapshot of all school data, so a device that must be
+# re-flashed (the ONLY way to ship a fix to an offline fleet) does not take a
+# year of student work with it. Paired with okae-backup.timer.
+Description=OKAE weekly encrypted data backup
+After=edtech-tutor.service
+ConditionPathExists=/etc/okae/backup.passphrase
+
+[Service]
+Type=oneshot
+User=@@USER@@
+Group=@@USER@@
+WorkingDirectory=@@REPO@@
+Environment=OKAE_DB_KEY_FILE=/etc/okae/db.key
+# Keep the most recent 4 weeks on-device, then prune. On-device copies survive
+# an app re-flash ONLY if the operator copies them off first — the SD card is
+# the same medium that fails, so the teacher dashboard's download is the real
+# durability story and this is the safety net beneath it.
+ExecStart=/bin/sh -c '\
+  set -e; \
+  mkdir -p @@REPO@@/data/backups; \
+  OUT=@@REPO@@/data/backups/okae-$(date +%%Y%%m%%d-%%H%%M).okae; \
+  @@REPO@@/.venv/bin/python -m scripts.okae_data export \
+      --out "$OUT" --passphrase-file /etc/okae/backup.passphrase; \
+  @@REPO@@/.venv/bin/python -m scripts.okae_data verify \
+      --in "$OUT" --passphrase-file /etc/okae/backup.passphrase >/dev/null; \
+  ls -1t @@REPO@@/data/backups/*.okae | tail -n +5 | xargs -r rm -f'
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

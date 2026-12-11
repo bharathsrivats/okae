@@ -1,0 +1,207 @@
+{
+  "about": "Triage of every advisory pip-audit reports for requirements.lock. scripts/audit_deps.py fails when an advisory is reported that is not listed here. An entry is a reasoned position, not a fix: see residual_risks.",
+  "source": "pip-audit 2.10.1 -r requirements.lock --no-deps --disable-pip",
+  "reviewed": "2026-11-11",
+  "method": "Each advisory text was read by hand and assigned a class; each class was checked against the code (call sites, imports, upload and restore paths). Nothing was verified by an exploit attempt.",
+  "classes": {
+    "A": {
+      "title": "An attacker-controlled model, checkpoint, configuration or repository leads to code execution when loaded or converted",
+      "status": "not_reachable_at_runtime",
+      "justification": "The runtime loads one embedding model through sentence-transformers. Its name comes from deployment configuration (EMBEDDING_MODEL), it is read from the device's own cache, and the hub is forced offline by default. app/ contains no torch.load, from_pretrained, load_state_dict or trust_remote_code. The upload routes (PDF, audio, image) do not write into the model cache, and the backup importer copies rows of an allow-list of database tables and extracts no files. Verified by reading the code.",
+      "guards": [
+        "test_runtime_never_loads_a_model_file_or_remote_code_by_hand",
+        "test_the_embedding_model_is_loaded_in_one_place_from_configuration",
+        "test_the_hub_is_forced_offline_by_default"
+      ]
+    },
+    "B": {
+      "title": "Regular-expression denial of service in components the tutor does not use",
+      "status": "not_reachable_at_runtime",
+      "justification": "The affected code is in tokenizers and processors of other model families (Nougat, GPT-NeoX-Japanese, Marian, Donut), TensorFlow conversion and optimizer code, testing utilities, dynamic-module scanning, configuration file-name matching, and the Whisper English normalizer inside transformers (speech here uses faster-whisper). Student text reaches only the BERT tokenizer of the embedding model, and app/ does not import transformers. Inferred from the advisory text and the import graph; the tokenizer path was not fuzzed.",
+      "guards": [
+        "test_runtime_never_loads_a_model_file_or_remote_code_by_hand",
+        "test_the_embedding_model_is_loaded_in_one_place_from_configuration"
+      ]
+    },
+    "C": {
+      "title": "Chroma HTTP server: multi-tenant authorisation and a model-repository API",
+      "status": "not_reachable_at_runtime",
+      "justification": "The advisories describe the Chroma server. The app uses the embedded PersistentClient inside its own process, and no service unit starts a Chroma server. Verified by reading the code and the units.",
+      "guards": [
+        "test_chroma_runs_embedded_never_as_a_server"
+      ]
+    },
+    "D": {
+      "title": "Memory corruption in torch.jit.script and torch.lstm_cell on crafted local input",
+      "status": "not_reachable_at_runtime",
+      "justification": "app/ calls neither function. The embedding model is a BERT encoder, which has no LSTM cell; that second half is an inference from the model architecture, not a measurement.",
+      "guards": [
+        "test_runtime_never_loads_a_model_file_or_remote_code_by_hand"
+      ]
+    },
+    "E": {
+      "title": "URL validation in transformers image loading",
+      "status": "not_reachable_at_runtime",
+      "justification": "The app does not import transformers and does not load images through it; photos go to the OCR path. The device is offline. Verified by reading the imports.",
+      "guards": [
+        "test_runtime_never_loads_a_model_file_or_remote_code_by_hand"
+      ]
+    },
+    "F": {
+      "title": "Path traversal in save_pretrained",
+      "status": "not_reachable_at_runtime",
+      "justification": "save_pretrained is called only in scripts/quantize_embedder.py, a developer tool run on a revision-pinned model, never by the running service. Verified by reading the code.",
+      "guards": [
+        "test_runtime_never_loads_a_model_file_or_remote_code_by_hand",
+        "test_hub_downloads_are_revision_pinned"
+      ]
+    }
+  },
+  "residual_risks": [
+    "The install script downloads the embedding and speech models once without pinning a revision (deploy/pi/setup.sh). A compromised upstream repository at install time is the remaining way to deliver a class A model. Planned: pin revisions at install and at load, with a fresh-install test on a Pi.",
+    "No fixed release can be taken without a chromadb upgrade (it caps tokenizers, which caps transformers), and torch is capped for aarch64 wheels. Both need an A/B on the benchmarked profile on the Pi.",
+    "Reachability rests on reading the code and on the guard tests, not on exploit attempts. Anyone with write access to the device's files can replace a model; that is a full compromise already."
+  ],
+  "advisories": {
+    "PYSEC-2024-227": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2024-228": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2024-229": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-194": {
+      "package": "torch",
+      "class": "D"
+    },
+    "PYSEC-2025-195": {
+      "package": "torch",
+      "class": "D"
+    },
+    "PYSEC-2025-211": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-212": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-213": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-214": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-215": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-216": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-217": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-218": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2025-40": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-139": {
+      "package": "torch",
+      "class": "A"
+    },
+    "PYSEC-2026-1856": {
+      "package": "torch",
+      "class": "A"
+    },
+    "PYSEC-2026-1977": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1980": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1981": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1982": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1983": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1984": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1985": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1986": {
+      "package": "transformers",
+      "class": "E"
+    },
+    "PYSEC-2026-1987": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-1988": {
+      "package": "transformers",
+      "class": "B"
+    },
+    "PYSEC-2026-2286": {
+      "package": "torch",
+      "class": "A"
+    },
+    "PYSEC-2026-2288": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2026-2289": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2026-2290": {
+      "package": "transformers",
+      "class": "A"
+    },
+    "PYSEC-2026-3813": {
+      "package": "chromadb",
+      "class": "C"
+    },
+    "PYSEC-2026-3814": {
+      "package": "chromadb",
+      "class": "C"
+    },
+    "PYSEC-2026-3815": {
+      "package": "chromadb",
+      "class": "C"
+    },
+    "PYSEC-2026-3929": {
+      "package": "transformers",
+      "class": "F"
+    },
+    "PYSEC-2026-4164": {
+      "package": "sentence-transformers",
+      "class": "A"
+    }
+  }
+}

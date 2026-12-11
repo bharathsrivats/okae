@@ -1,0 +1,76 @@
+# v4.2.5 ENT-12 — minimal ruff + mypy config.
+#
+# Intentionally small. The codebase pre-dates a strict lint regime so
+# we enable only the high-signal rules that catch real bugs (E, F, W, B,
+# UP) and silence the stylistic ones (line length, missing-docstring,
+# etc.). Run locally:
+#   .venv/bin/ruff check app/ scripts/ tests/
+#   .venv/bin/mypy --ignore-missing-imports app/services/ app/models/
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "__pycache__", "logs", "data", "_ncert_non_english_archive"]
+
+[tool.ruff.lint]
+# Enterprise set: pycodestyle, pyflakes, import order, bugbear, pyupgrade.
+# `ruff check app/ scripts/ tests/` must exit 0; CI blocks on it.
+select = ["E", "F", "W", "I", "B", "UP"]
+# Every ignore below carries its reason. No blanket ignores.
+ignore = [
+    "E501",   # line-too-long: long comments and strings pre-date the limit; no formatter adopted
+    "E402",   # imports-not-at-top: sys.path tweaks in scripts/ and tests/ must run first
+    "E701",   # one-line `if x: y`: compact guard style used across the codebase; readable, not a bug
+    "E702",   # one-line `a; b`: same compact style; rewriting 130+ sites risks churn for no safety gain
+    "E731",   # lambda assignment: used for tiny local helpers and an import fallback in logger.py
+    "E741",   # ambiguous name `l`: short loop variables in parsers; renaming risks shadowing errors
+    "B008",   # function-call-in-default-arg: Flask idioms
+    "B904",   # raise-from inside except: rewriting changes tracebacks at many call sites
+    "B905",   # zip() without strict=: default (shortest) behavior is intended at every site
+    "B007",   # unused loop variable: harmless, kept for readability of tuple unpacking
+    "UP031",  # printf-style formatting: SQL/pragma and log strings where %-format is deliberate
+    "UP007",  # X | Y instead of Optional: both spellings are in use
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*"   = [
+    "F401",   # tests import names to assert they exist (import-shadowy by design)
+    "F841",   # tests bind values to name intent or to hold a reference
+    "B023",   # closures in test loops are called within the iteration
+]
+"scripts/*" = [
+    "F841",   # operator tools keep intermediate values for readability
+    "B023",   # loop closures in tools are called within the iteration
+    "E722",   # bare except in one-off Pi tooling that must never crash a run
+    "B005",   # multi-character strip() in benchmark text cleanup is intended
+    "UP028",  # yield-from rewrite not worth churn in a fetch script
+]
+
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+follow_imports = "skip"
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = false   # full strictness flagged 1000+ false positives
+exclude = ["tests/", "scripts/", "_ncert_non_english_archive/"]
+
+
+[tool.pytest.ini_options]
+# Make `python -m pytest` discover tests/ without arguments.
+testpaths = ["tests"]
+# Quiet by default; CI passes -v explicitly.
+addopts = "-q"
+
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/__pycache__/*"]
+
+[tool.coverage.report]
+# Measured 65% (8,764 statements) on 2026-11-11. The floor sits one point under so CI noise cannot
+# fail a good change; raise it as coverage rises, never lower it (tests/test_repo_governance.py).
+fail_under = 64
+show_missing = false
+skip_empty = true

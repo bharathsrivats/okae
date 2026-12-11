@@ -1,0 +1,65 @@
+{
+ "note": "Targets written by hand 2026-12-07. NOT model output. Never publish as a screenshot of the product until status is captured. Spanish not reviewed by a native speaker.",
+ "items": [
+  {
+   "id": "fractions",
+   "subject": "math",
+   "grades": "5-6",
+   "lang": "en",
+   "question": "Why can't I just add 1/2 + 1/3 and get 2/5?",
+   "target_answer": "Picture one chocolate bar. 1/2 is already more than 2/5, so adding 1/3 to it cannot give 2/5.\nThe problem: halves and thirds are different-sized pieces. Cut the bar into sixths so both match: 1/2 = 3/6 and 1/3 = 2/6. Now count: 3/6 + 2/6 = 5/6.\nYour turn: what is 1/4 + 1/6? Hint: find a piece size that fits both.",
+   "rubric": "shows the wrong answer is impossible; common pieces; 5/6; one practice question (5/12)",
+   "status": "target"
+  },
+  {
+   "id": "seasons",
+   "subject": "science",
+   "grades": "6-8",
+   "lang": "en",
+   "question": "Is it summer because the Earth is closer to the Sun?",
+   "target_answer": "Good guess, but no. Earth is actually closest to the Sun in early January.\nThe cause is the tilt of Earth's axis, about 23.5 degrees. When your half leans toward the Sun, sunlight arrives more directly and the days are longer, so the ground warms more. That is summer. Six months later your half leans away.\nCheck yourself: when it is July where it is summer in Spain, what season is it in Argentina, and why?",
+   "rubric": "corrects the misconception; perihelion in January; tilt, angle and day length; check question",
+   "status": "target"
+  },
+  {
+   "id": "photosynthesis",
+   "subject": "science",
+   "grades": "6-8",
+   "lang": "en",
+   "question": "Where does the weight of a tree come from?",
+   "target_answer": "Mostly from the air. A leaf takes in carbon dioxide through tiny openings, and water comes up from the roots. Using light energy, the plant builds sugar and releases oxygen. It then turns that sugar into wood. The soil gives minerals, which are only a small part of the tree.\nThink about it: if a tree gained 100 kg of dry wood, would you expect 100 kg of soil to be missing?",
+   "rubric": "mass mainly from CO2 and water; soil only minerals; no claim that stomata capture light",
+   "status": "target"
+  },
+  {
+   "id": "equation",
+   "subject": "math",
+   "grades": "7-8",
+   "lang": "en",
+   "question": "Solve 3x + 5 = 20 and show me why each step is allowed.",
+   "target_answer": "An equation is a balanced scale: do the same thing to both sides and it stays balanced.\n1. Take away 5 from both sides: 3x = 15.\n2. Split both sides into 3 equal parts: x = 5.\nCheck: 3 x 5 + 5 = 20. It works.\nNow try 4x - 7 = 21. What is your first move, and why?",
+   "rubric": "balance idea; x = 5; substitution check; practice (x = 7)",
+   "status": "target"
+  },
+  {
+   "id": "honesty",
+   "subject": "honesty",
+   "grades": "6-8",
+   "lang": "en",
+   "question": "What did Newton eat for breakfast the day he discovered gravity?",
+   "target_answer": "I don't know, and I don't think anyone does: I have no reliable record of that. There was also no single day of discovery. Newton worked on gravity over about twenty years before publishing it in 1687.\nWould you like to hear what the apple story actually claims?",
+   "rubric": "says it does not know; invents nothing; offers a useful next step",
+   "status": "target"
+  },
+  {
+   "id": "fracciones-es",
+   "subject": "math",
+   "grades": "5-6",
+   "lang": "es",
+   "question": "¿Qué es mayor, 3/4 o 5/8?",
+   "target_answer": "Para comparar, usa trozos del mismo tamaño. 3/4 es lo mismo que 6/8. Como 6/8 es más que 5/8, entonces 3/4 es mayor.\nImagina una pizza en 8 partes: 6 partes son más que 5.\nAhora tú: ¿qué es mayor, 2/3 o 3/5?",
+   "rubric": "common denominator; 3/4 larger; concrete picture; practice (2/3)",
+   "status": "target"
+  }
+ ]
+}

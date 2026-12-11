@@ -1,0 +1,44 @@
+name: release
+
+# A version tag (v1.2.3) builds the software bill of materials from requirements.lock and attaches it
+# to a GitHub release. Nothing is deployed from here; the Pi image and the Box update path are manual.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Build the SBOM
+        run: |
+          mkdir -p dist
+          python scripts/make_sbom.py --version "${GITHUB_REF_NAME#v}" --out dist/okae-sbom.cdx.json
+          python -c "import json,sys; d=json.load(open('dist/okae-sbom.cdx.json')); assert d['bomFormat']=='CycloneDX' and d['components'], 'empty SBOM'"
+      - name: Publish the release with the SBOM attached
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/release_notes.py --tag "$GITHUB_REF_NAME" --out dist/notes.md
+          gh release create "$GITHUB_REF_NAME" dist/okae-sbom.cdx.json \
+            --title "$GITHUB_REF_NAME" --notes-file dist/notes.md --verify-tag
+      # The Box 3 (encrypted build) recipe: commit, input hashes, build command, key slots, volume contents.
+      # It describes a planned build that is off by default; it is a record of inputs, not a test result.
+      # It runs after the release exists so the two files can sit next to the SBOM.
+      - name: Write the Box 3 recipe and attach it next to the SBOM
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/make_box3_recipe.py --version "${GITHUB_REF_NAME#v}" --out-dir dist
+          python -c "import json; d=json.load(open('dist/okae-box3-recipe.json')); assert d['inputs'] and d['key_slots'], 'empty recipe'"
+          gh release upload "$GITHUB_REF_NAME" dist/okae-box3-recipe.json dist/okae-box3-recipe.md --clobber

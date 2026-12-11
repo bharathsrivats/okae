@@ -1,0 +1,43 @@
+# Dependency update policy: see SECURITY.md, "Dependency policy".
+# Minor and patch updates arrive as one grouped pull request per ecosystem
+# per week; a major bump arrives on its own so it can be judged alone.
+# Every update pull request must keep the full test suite green; the pins in
+# requirements.txt that carry a written reason (av, torch, chromadb,
+# sentence-transformers) are changed only by hand, with the benchmark profile
+# re-checked.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    ignore:
+      # PyAV 19 broke all speech on fresh installs (pinned 18.1.0 on purpose); changed by hand only.
+      - dependency-name: "av"
+        update-types: ["version-update:semver-major"]
+    groups:
+      pip-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"

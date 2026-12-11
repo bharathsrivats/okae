@@ -1,0 +1,35 @@
+[Unit]
+# OKAE aggressive fan curve for the Pi 5 Active Cooler.
+#
+# The stock Pi 5 fan curve is conservative: the fan only reaches full speed
+# at 75 C, so under the default policy the SoC sits at ~56 C idle with the fan
+# barely spinning (state 1), leaving the aluminium heatsink heat-soaked and
+# giving sustained CPU LLM inference almost no thermal headroom before the
+# 85 C throttle ceiling.
+#
+# This unit lowers the FAN trip points (thermal_zone0 trip_point_1..4 — the
+# active/cooling trips) so the fan ramps to full speed by ~54 C, keeping the
+# idle baseline low and buying headroom for inference. It NEVER touches
+# trip_point_0 (the 110 C critical/shutdown trip) — that stays at its
+# firmware default.
+#
+# Runs once at boot, after the thermal zone exists. Idempotent.
+Description=OKAE aggressive fan curve (Pi 5 cooling headroom)
+After=multi-user.target
+ConditionPathExists=/sys/class/thermal/thermal_zone0/trip_point_4_temp
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Hard safety guard: refuse to run if the critical trip is not at its
+# expected firmware default, so a mis-provisioned zone can never be made
+# dangerous by this unit.
+ExecStart=/bin/sh -c 'crit=$(cat /sys/class/thermal/thermal_zone0/trip_point_0_temp); [ "$crit" = "110000" ] || { echo "critical trip $crit != 110000, refusing"; exit 1; }; \
+  echo 48000 > /sys/class/thermal/thermal_zone0/trip_point_1_temp; \
+  echo 56000 > /sys/class/thermal/thermal_zone0/trip_point_2_temp; \
+  echo 62000 > /sys/class/thermal/thermal_zone0/trip_point_3_temp; \
+  echo 68000 > /sys/class/thermal/thermal_zone0/trip_point_4_temp; \
+  echo "OKAE fan curve applied: $(cat /sys/class/thermal/thermal_zone0/trip_point_1_temp)/$(cat /sys/class/thermal/thermal_zone0/trip_point_2_temp)/$(cat /sys/class/thermal/thermal_zone0/trip_point_3_temp)/$(cat /sys/class/thermal/thermal_zone0/trip_point_4_temp), critical still $(cat /sys/class/thermal/thermal_zone0/trip_point_0_temp)"'
+
+[Install]
+WantedBy=multi-user.target

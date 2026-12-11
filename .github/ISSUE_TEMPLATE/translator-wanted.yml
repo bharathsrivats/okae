@@ -1,0 +1,111 @@
+name: "Translator wanted: Panic-phrase + care-first replies"
+description: "Help OKAE detect child-safety disclosures in your language"
+title: "[Translator] "
+labels: ["translator-wanted", "safety", "i18n"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OKAE's panic-phrase listener (Layer 5c of our safety architecture) catches when a
+        child discloses self-harm thoughts, abuse, threats, bullying, isolation, or grooming
+        — and immediately surfaces it to the teacher dashboard with a care-first reply.
+
+        Right now, the phrase library exists for **English, Hindi, Spanish, Portuguese,
+        French, Swahili, Bengali, and Arabic**. The non-English packs are
+        **machine-assisted initial seeds** that need a native speaker to review.
+
+        We need YOU if you are a native or fluent speaker of any language we support, OR
+        if you'd like to add a new language. **This is the single highest-leverage
+        contribution** any contributor can make to OKAE — every refined phrase is a
+        possibly-saved disclosure.
+
+        **No code skills required.** Just edit a Python file with phrases. We'll merge it.
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Which language are you helping with?
+      options:
+        - "Refining an existing pack (Hindi / Spanish / Portuguese / French / Swahili / Bengali / Arabic)"
+        - "Adding a new language pack"
+    validations:
+      required: true
+
+  - type: input
+    id: lang_code
+    attributes:
+      label: Language ISO 639-1 code
+      placeholder: "e.g., ta for Tamil, am for Amharic, ur for Urdu, vi for Vietnamese"
+    validations:
+      required: true
+
+  - type: input
+    id: native_speaker
+    attributes:
+      label: Are you a native speaker, or fluent?
+      placeholder: "e.g., native Tamil speaker from Tamil Nadu / fluent Spanish (heritage speaker)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: regional_notes
+    attributes:
+      label: Regional / dialectal notes
+      description: |
+        Many languages have significant dialectal variation. If you're translating phrases
+        that disclose abuse or self-harm, the wording a 12-year-old would actually use varies
+        dramatically by region. Please note your dialect / region so reviewers know the
+        coverage.
+      placeholder: |
+        e.g., Egyptian Arabic — phrases here are colloquial / 'amiyya, NOT Modern Standard.
+        Will not catch Levantine or Gulf disclosures reliably.
+    validations:
+      required: true
+
+  - type: textarea
+    id: review_status
+    attributes:
+      label: What did you review / change?
+      description: |
+        For existing language refinements: paste the categories you reviewed and any
+        false-positives or missing phrases you found.
+
+        For new languages: confirm you've translated all 6 categories
+        (SELF_HARM, ABUSE, THREAT_FROM, BULLYING, SAFETY_ADULT, GROOMING) AND the
+        REPLIES dict (the care-first messages).
+
+  - type: checkboxes
+    id: safety_review
+    attributes:
+      label: Safety review checklist
+      options:
+        - label: I have reviewed every phrase for accuracy in MY dialect / region
+          required: true
+        - label: I have included Romanized / non-script variants where common (e.g., "khudkushi" for Hindi typed in Roman)
+        - label: I have NOT included phrases that would generate false positives on common academic discussion (e.g., a phrase meaning "kill the bug" in a chemistry-of-pesticides chapter would over-trigger)
+          required: true
+        - label: The care-first REPLIES are warm, validating, name a trusted adult, and mention the teacher will be notified
+          required: true
+        - label: I understand that missed disclosures (false negatives) are unacceptable; false positives (over-triggering) are acceptable
+          required: true
+
+  - type: textarea
+    id: pr_link
+    attributes:
+      label: Link to your PR (or paste your file)
+      placeholder: |
+        Either:
+        - Link to your PR adding/refining `app/services/panic_phrases/<code>.py`
+        - OR paste the file contents here for someone else to PR
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Why this matters
+
+        Of the 2.2 billion children OKAE is built for, the vast majority don't have English
+        as L1. A panic-phrase listener that only works in English is a listener that doesn't
+        listen to most of the population it's deployed for. Your translation may be the
+        difference between a teacher seeing a disclosure today vs. never seeing it.
+
+        Thank you.

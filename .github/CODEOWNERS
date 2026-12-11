@@ -1,0 +1,9 @@
+# Every change is reviewed by the maintainer; the lines below make the high-stakes areas explicit
+# so a branch-protection rule can require an owner review on them.
+*                              @bharathsrivats
+/app/services/safety           @bharathsrivats
+/app/services/panic            @bharathsrivats
+/app/services/safety_contacts  @bharathsrivats
+/.github/                      @bharathsrivats
+/SECURITY.md                   @bharathsrivats
+/deploy/                       @bharathsrivats

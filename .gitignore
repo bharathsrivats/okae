@@ -1,0 +1,90 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.local
+data/session.secret
+
+# Per-user runtime DB (built on first run, grows with usage)
+data/tutor.db
+data/tutor.db-wal
+data/tutor.db-shm
+*.sqlite
+*.sqlite3
+# .db extension wasn't covered by the *.sqlite glob — stale stubs
+# (data/app.db, data/okae.db) snuck in before. Cover the whole class.
+*.db
+data/*.db
+# Library aggregation cache — generated runtime artefact, machine-specific.
+data/library_cache.json
+# Vision benchmark images + manifest — generated tooling output, not source.
+data/vision_bench/
+# Quantized embedder weights — fetched by scripts/quantize_embedder.py.
+data/models/
+
+# Voice + ZIM assets — user fetches via download scripts on first install
+data/voices/
+data/zim/
+
+# Source content — third-party licensed (CC BY, CC BY-SA, CC BY-NC,
+# Public Domain, NCERT "educational use"). The repo ships only the
+# *.attribution.json sidecars + the fetcher scripts; users re-fetch each
+# pack from its canonical source under that source's license. See
+# LICENSES_CONTENT.md for the full per-pack license matrix.
+curriculum/openstax/*.pdf
+curriculum/ncert/**/*.pdf
+curriculum/ncert-exemplar/**/*.pdf
+curriculum/ck12/*.pdf
+curriculum/gutenberg/*.txt
+curriculum/incoming/*.pdf
+curriculum/incoming/**/*.pdf
+curriculum/uploads/*.pdf
+
+# Built ChromaDB — 6-10 GB, far over GitHub's per-file/repo limits. Ship
+# via SD-image distribution channel (Pi-Lite/Pi-Full) instead. Each Pi
+# rebuilds OR boots from a pre-flashed image. Re-build locally with
+# scripts/ingest_curriculum.py + scripts/ingest_zim.py.
+data/chroma/
+
+# Logs
+logs/
+
+# Author-only working dir (68 GB of NCERT non-English archive — too big
+# for any repo, fetched separately if needed for non-English ingestion).
+_ncert_non_english_archive/
+
+# Claude Code working dir (per-machine prompts, not source)
+.claude/
+
+# Build artifacts produced by scripts/prepare_deploy_artifact.sh
+dist/
+
+# v1.0 — additional excludes
+hub/                          # Hugging Face cache
+*_OLD.png                     # Backup of brand assets
+*.uncropped                   # Pre-crop backups
+gunicorn.conf.py.bak
+
+# Generated on the device, never shared: cache fingerprint and the black-box telemetry log
+data/library_cache.fingerprint.json
+data/telemetry/
+
+# coverage.py data
+.coverage
+.coverage.*
+
+# First-boot setup code (one-time secret) and uploads a teacher deleted (held, never served): never committed.
+data/setup.token
+data/deleted_uploads/

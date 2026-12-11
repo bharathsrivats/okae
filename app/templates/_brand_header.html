@@ -1,0 +1,50 @@
+{# ----------------------------------------------------------------------
+   Brand header partial — used by chat.html, admin.html, library.html,
+   credits.html, about.html, setup.html.
+
+   Pulls the active brand from the `brand` context variable populated
+   by `_inject_brand` in app/main.py. A partner deployment sets
+   `OKAE_BRAND=example` to swap the tree mark + OKAE wordmark for the
+   partner mark + "Example · OKAE" wordmark; everything below the header is
+   unchanged across brands.
+
+   The CSS overlay link in the page <head> picks up
+   `brand.css_overrides` from the same context (see chat.html etc.).
+   ---------------------------------------------------------------------- #}
+<a href="/" class="brand"
+   title="{{ brand.name }} — {{ brand.tagline }}">
+  <span class="brand-mark" aria-hidden="true">
+    {% if brand.mark_svg %}
+      {{ brand.mark_svg | safe }}
+    {% else %}
+      {# Fallback if the manifest is missing or unreadable — the original
+         OKAE evergreen mark, hard-coded so the header never renders empty. #}
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32
+                 L 15 22 L 10 22 L 17 13 L 13 13 Z"
+              fill="currentColor"/>
+      </svg>
+    {% endif %}
+  </span>
+  <span class="brand-wordmark">
+    {# v4.3 rev4 — partner brands set co_brand to the underlying architecture
+       name (always "OKAE"). The MARK on the left identifies the partner;
+       the wordmark text shows only the architecture name to avoid the
+       "[Example mark] Example · OKAE" duplication. Default OKAE deployments have
+       no co_brand set, so brand.name ("OKAE") flows through unchanged. #}
+    <span class="brand-name">{{ brand.co_brand or brand.name }}</span>
+    <span class="brand-tagline">{{ brand.tagline }}</span>
+  </span>
+</a>
+{# Phones (<= 640 px) hide the top-bar nav, which left Library, Teacher, Credits and About unreachable. This
+   disclosure carries the same five links; CSS shows it on phones only (UX-2, UX-1 D-2). #}
+<details class="nav-menu">
+  <summary>Menu</summary>
+  <nav class="nav-menu-list" aria-label="Menu">
+    <a href="/" class="nav-menu-link">Chat</a>
+    <a href="/library" class="nav-menu-link">Library</a>
+    <a href="/admin" class="nav-menu-link">Teacher</a>
+    <a href="/credits" class="nav-menu-link">Credits</a>
+    <a href="/about" class="nav-menu-link">About</a>
+  </nav>
+</details>

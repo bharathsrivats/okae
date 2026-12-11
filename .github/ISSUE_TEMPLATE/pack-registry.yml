@@ -1,0 +1,92 @@
+name: "Curriculum Pack Registry"
+description: "Register a curriculum pack you've built so others can find and reuse it"
+title: "[Pack] "
+labels: ["curriculum-pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built a curriculum pack (a set of textbooks ingested into ChromaDB) for a specific country / board / language?
+        Register it here so other deployers can find and reuse your work without re-ingesting from scratch.
+
+        The fields below are pre-filled by `scripts/ingest_curriculum.py` when you run it — you only need to add
+        the country/region/license bits and (optionally) a download link.
+
+  - type: input
+    id: pack_name
+    attributes:
+      label: Pack name
+      placeholder: "e.g., national curriculum, grades 6 to 12, v1  |  primary curriculum v0.3"
+    validations:
+      required: true
+
+  - type: input
+    id: country
+    attributes:
+      label: Country / region this pack targets
+      placeholder: "e.g., whole country, all grades  |  one region, primary  |  one examination board"
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: Language(s) of the source material
+      placeholder: "e.g., English  |  English + Hindi  |  Portuguese (BR)"
+    validations:
+      required: true
+
+  - type: input
+    id: pdf_count
+    attributes:
+      label: Number of PDFs ingested
+      placeholder: "e.g., 1247"
+    validations:
+      required: true
+
+  - type: input
+    id: chunks
+    attributes:
+      label: Total chunks in ChromaDB
+      placeholder: "e.g., 312000"
+    validations:
+      required: true
+
+  - type: textarea
+    id: subjects
+    attributes:
+      label: Subjects covered
+      placeholder: "e.g., Mathematics, Science, Social Studies, English (Class 6–12)"
+
+  - type: textarea
+    id: license
+    attributes:
+      label: License posture of the source material
+      description: "Are the source PDFs openly licensed (CC-BY, public domain, government-issued) or did you obtain
+        permission? OKAE's default packs (NCERT, OpenStax, CK-12) are openly licensed."
+      placeholder: "e.g., NCERT textbooks, government-issued, free for educational use  |  CC-BY-4.0 OpenStax"
+    validations:
+      required: true
+
+  - type: input
+    id: download_url
+    attributes:
+      label: Download link for the pack (optional)
+      description: "If you've published the ingested ChromaDB folder somewhere (release asset, S3, IPFS, magnet link),
+        share the URL so others can drop it into `data/chroma/` directly. Skip if you'd rather not."
+      placeholder: "e.g., https://github.com/<your-fork>/releases/tag/kenya-cbc-v0.3"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Build notes (optional)
+      placeholder: "Anything tricky in the ingest? Special handling for figure captions / non-English PDFs / OCR? Any
+        gotchas the next pack-builder should know?"
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: ""
+      options:
+        - label: I confirm the source material can be used as I've described, and I agree to public listing.
+          required: true

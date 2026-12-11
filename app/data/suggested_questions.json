@@ -1,0 +1,1465 @@
+{
+ "about": "Questions the tutor may suggest on an empty chat. Only status confirmed or acceptable is ever shown. Statuses come from scripts/certify_questions.py: repeated runs on a real Pi 5 through the live chat path, answers graded by reading them (blind to the run). The bank is general-purpose; an entry with a country is shown only to students whose profile is in that country.",
+ "box_profile": "Tech Spec 8.6 benchmarked profile + OKAE_FAST_BREVITY/FACT_GUARD/L1_FACT_GUARD",
+ "questions": [
+  {
+   "text": "What is the powerhouse of the cell and what does it do?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Biology",
+   "grade_min": 6,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 28.9,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 95.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the powerhouse of the cell and what does it do?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Biology",
+   "grade_min": 6,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 18.8,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 44.2,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How do plants make food using sunlight?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Biology",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 48.7,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 134.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How do plants make food using sunlight?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Biology",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 4.5,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 24.8,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "State the Pythagorean theorem and give an example with a 3-4-5 triangle.",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 33.3,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 117.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "State the Pythagorean theorem and give an example with a 3-4-5 triangle.",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Math",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 6.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 0,
+    "minor": 3,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 40.4,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the water cycle?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Science",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 36.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 120.6,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the water cycle?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Science",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 4.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 28.7,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "State Newton's second law of motion.",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Physics",
+   "grade_min": 8,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.3,
+   "evidence": {
+    "runs": 3,
+    "correct": 0,
+    "minor": 3,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 81.0,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "State Newton's second law of motion.",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Physics",
+   "grade_min": 8,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 5.1,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 0,
+    "major": 1,
+    "grounded_runs": 0,
+    "median_total_s": 28.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How do you add the fractions 1/2 and 1/3?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 51.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 131.5,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How do you add the fractions 1/2 and 1/3?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Math",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 7.4,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 32.7,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What causes the seasons on Earth?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Geography",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.0,
+   "evidence": {
+    "runs": 3,
+    "correct": 0,
+    "minor": 3,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 79.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What causes the seasons on Earth?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Geography",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.8,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 31.6,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the difference between an acid and a base?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Chemistry",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 56.5,
+   "evidence": {
+    "runs": 2,
+    "correct": 1,
+    "minor": 0,
+    "major": 1,
+    "grounded_runs": 2,
+    "median_total_s": 139.9,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the difference between an acid and a base?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Chemistry",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 4.9,
+   "evidence": {
+    "runs": 2,
+    "correct": 0,
+    "minor": 0,
+    "major": 2,
+    "grounded_runs": 0,
+    "median_total_s": 38.0,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is democracy?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Civics",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 56.3,
+   "evidence": {
+    "runs": 2,
+    "correct": 0,
+    "minor": 0,
+    "major": 2,
+    "grounded_runs": 2,
+    "median_total_s": 142.4,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is democracy?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Civics",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 4.2,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 18.3,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Who wrote Pride and Prejudice?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Literature",
+   "grade_min": 8,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.8,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 74.0,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Who wrote Pride and Prejudice?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Literature",
+   "grade_min": 8,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 6.3,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 21.5,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What are the main parts of a plant and what does each do?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Biology",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 47.5,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 126.2,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13",
+    "rejected_on": "2026-11-16",
+    "reject_reason": "Box 2 runs 15-16 Nov (okae-redteam/accuracy/verify_20261115-192549, -193121, -213125, verify_20261116-005847, -011002; box_checks/g1/plant_textbook_e9ffc53.json; owner hand test): one major ('capture sunlight through tiny pores called stomata'), so rejected under certify_questions.py rules (any run major)."
+   }
+  },
+  {
+   "text": "What is a prime number? Give three examples.",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 53.2,
+   "evidence": {
+    "runs": 2,
+    "correct": 1,
+    "minor": 0,
+    "major": 1,
+    "grounded_runs": 2,
+    "median_total_s": 137.4,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is photosynthesis?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Biology",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 43.2,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 2,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 123.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "If one pencil costs 3 quetzales, how much do 7 pencils cost?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "acceptable",
+   "country": "Guatemala",
+   "first_word_s": 6.9,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 65.8,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cómo hacen las plantas su alimento con la luz del sol?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Biología",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cómo hacen las plantas su alimento con la luz del sol?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Biología",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué hace la mitocondria en la célula?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Biología",
+   "grade_min": 6,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué causa las estaciones del año en la Tierra?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Geografía",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué causa las estaciones del año en la Tierra?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Geografía",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuál es la diferencia entre un ácido y una base?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Química",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Explica el teorema de Pitágoras con un triángulo de lados 3, 4 y 5.",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 7,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es el ciclo del agua?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Ciencias",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es el ciclo del agua?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Ciencias",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué dice la segunda ley de Newton?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Física",
+   "grade_min": 8,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cómo se suman las fracciones 1/2 y 1/3?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cómo se suman las fracciones 1/2 y 1/3?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Matemáticas",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es la democracia?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Cívica",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es la democracia?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Cívica",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cómo funciona el corazón humano?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Biología",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es la fotosíntesis?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Biología",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es la fotosíntesis?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Biología",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuáles son las partes de una planta?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Biología",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Qué es un número primo? Da tres ejemplos.",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuáles son los tres estados de la materia?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Ciencias",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuáles son los tres estados de la materia?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Ciencias",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Si un lápiz cuesta 3 quetzales, ¿cuánto cuestan 7 lápices?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "candidate",
+   "country": "Guatemala",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Si un lápiz cuesta 3 quetzales, ¿cuánto cuestan 7 lápices?",
+   "lang": "es",
+   "mode": "fast",
+   "subject": "Matemáticas",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "candidate",
+   "country": "Guatemala",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuándo se independizó Guatemala?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Historia",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "candidate",
+   "country": "Guatemala",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "¿Cuánto es el 15% de 200?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "If one pencil costs 3 coins, how much do 7 pencils cost?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "acceptable",
+   "first_word_s": 5.7,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 2,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 59.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "If one pencil costs 3 coins, how much do 7 pencils cost?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Math",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "confirmed",
+   "first_word_s": 6.8,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 24.3,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the difference between weather and climate?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Geography",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 56.2,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 2,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 134.3,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the difference between weather and climate?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Geography",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 4.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 22.5,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is an ecosystem? Give an example.",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Biology",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 46.3,
+   "evidence": {
+    "runs": 4,
+    "correct": 3,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 119.8,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13",
+    "downgraded_on": "2026-11-16",
+    "downgrade_reason": "G1 rerun on e9ffc53: the pond example placed mahseer, a river fish, in a small pond (minor); certification needs every run correct. Also removes the duplicate text from the tap-to-ask list (the quick entry stays)."
+   }
+  },
+  {
+   "text": "What is an ecosystem? Give an example.",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Biology",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 4.3,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 29.2,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How many degrees are in the angles of a triangle?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Math",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 48.5,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 1,
+    "major": 1,
+    "grounded_runs": 3,
+    "median_total_s": 124.6,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "How many degrees are in the angles of a triangle?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Math",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.1,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 2,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 33.6,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the solar system?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Science",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 44.5,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 127.0,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is the solar system?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Science",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "rejected",
+   "first_word_s": 4.4,
+   "evidence": {
+    "runs": 2,
+    "correct": 1,
+    "minor": 0,
+    "major": 1,
+    "grounded_runs": 0,
+    "median_total_s": 24.5,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What are renewable and non-renewable resources?",
+   "lang": "en",
+   "mode": "textbook",
+   "subject": "Science",
+   "grade_min": 6,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 46.2,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 3,
+    "median_total_s": 120.7,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What are renewable and non-renewable resources?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Science",
+   "grade_min": 6,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 4.9,
+   "evidence": {
+    "runs": 3,
+    "correct": 2,
+    "minor": 1,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 27.7,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What are the main parts of a plant and what does each do?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Biology",
+   "grade_min": 4,
+   "grade_max": 12,
+   "status": "acceptable",
+   "first_word_s": 5.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 1,
+    "minor": 2,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 35.1,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is a prime number? Give three examples.",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Math",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 5.5,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 25.6,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "What is photosynthesis?",
+   "lang": "en",
+   "mode": "fast",
+   "subject": "Biology",
+   "grade_min": 5,
+   "grade_max": 12,
+   "status": "confirmed",
+   "first_word_s": 4.6,
+   "evidence": {
+    "runs": 3,
+    "correct": 3,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": 29.3,
+    "run_labels": [
+     "C1_fd74274",
+     "C2_fd74274",
+     "C3_ef41282"
+    ],
+    "certified_on": "2026-11-13"
+   }
+  },
+  {
+   "text": "Si un lápiz cuesta 3 monedas, ¿cuánto cuestan 7 lápices?",
+   "lang": "es",
+   "mode": "textbook",
+   "subject": "Matemáticas",
+   "grade_min": 3,
+   "grade_max": 8,
+   "status": "candidate",
+   "first_word_s": null,
+   "evidence": {
+    "runs": 0,
+    "correct": 0,
+    "minor": 0,
+    "major": 0,
+    "grounded_runs": 0,
+    "median_total_s": null,
+    "run_labels": [],
+    "certified_on": "2026-11-13"
+   }
+  }
+ ]
+}

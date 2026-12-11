@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Set up {{ brand.title_suffix }} — first-boot wizard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=polish44" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}?v=polish44" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <style>
+    body.app-setup {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: var(--space-6);
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface-alt) 100%);
+    }
+    .setup-card {
+      max-width: 540px; width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+    .setup-eyebrow { font-size: 0.85em; color: var(--ink-500);
+                     letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--space-2); }
+    .setup-card h1 { margin: 0 0 var(--space-3); font-size: 1.65em; }
+    .setup-card p.subtitle { color: var(--ink-500); margin: 0 0 var(--space-6);
+                             line-height: 1.5; }
+    .setup-card label { display: block; font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
+    .setup-card input, .setup-card textarea { width: 100%; box-sizing: border-box; font-family: inherit; padding: var(--space-3); font-size: 1em;
+                        border: 1px solid var(--control-border); border-radius: var(--radius-md);
+                        background: var(--bg); color: var(--ink-900); }
+    .setup-card input:focus, .setup-card textarea:focus { outline: 2px solid var(--primary-700); outline-offset: 2px; }
+    .setup-step { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+    .setup-step h2 { margin: 0 0 var(--space-2); font-size: 1.2em; }
+    .setup-card .hint { font-size: 0.85em; color: var(--ink-500);
+                        margin: var(--space-1) 0 0; }
+    .setup-card button { margin-top: var(--space-6); width: 100%; padding: var(--space-3);
+                          font-size: 1em; font-weight: 600; border-radius: var(--radius-md);
+                          background: var(--primary-700); color: var(--on-primary);
+                          border: none; cursor: pointer; }
+    .setup-card button:disabled { opacity: 0.6; cursor: wait; }
+    .setup-card .err { color: var(--danger-500); margin-top: var(--space-3);
+                        font-size: 0.9em; display: none; }
+    .setup-card .err.show { display: block; }
+    .setup-foot { margin-top: var(--space-6); padding-top: var(--space-4);
+                   border-top: 1px solid var(--border);
+                   font-size: 0.82em; color: var(--ink-500); line-height: 1.5; }
+    .setup-foot a { color: var(--ink-500); text-decoration: underline; }
+    /* The first screen a new kit shows: carry the brand, like every other page. */
+    .setup-brand { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-5);
+                   color: var(--primary-700); }
+    [data-theme="dark"] .setup-brand { color: var(--primary-400); }
+    .setup-brand .brand-mark { height: 30px; }
+    .setup-brand .brand-name { font-family: var(--font-serif); font-size: 26px; letter-spacing: 0.04em;
+                               color: var(--ink-900); line-height: 1; }
+    @media (max-width: 600px) {
+      body.app-setup { padding: 56px 10px 16px; align-items: flex-start; }
+      .setup-card { padding: var(--space-5); }
+      body.app-setup #okae-lang-switch { position: absolute !important; }
+    }
+  </style>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-setup">
+  <main class="setup-card" role="main" aria-labelledby="setup-h1">
+    <div class="setup-brand" aria-hidden="true">
+      <span class="brand-mark">
+        {% if brand.mark_svg %}{{ brand.mark_svg | safe }}{% else %}
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor"/></svg>
+        {% endif %}
+      </span>
+      <span class="brand-name">{{ brand.co_brand or brand.name }}</span>
+    </div>
+    <div class="setup-eyebrow">First-boot setup</div>
+    <h1 id="setup-h1">Create the founder teacher account</h1>
+    <p class="subtitle">
+      This Open Kit for AI in Education (OKAE) device has no administrator yet.
+      The first person to set up this kit becomes the <strong>founder teacher</strong>:
+      they control student accounts, curriculum visibility, and safety logs.
+      Choose a strong password &mdash; this is the only credential standing between
+      a stranger on your network and your students' data.
+    </p>
+
+    <form id="setup-form" autocomplete="off" novalidate>
+      {% if needs_code %}
+      <label for="setup-code">Setup code</label>
+      <input id="setup-code" name="setup_code" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" required maxlength="16" placeholder="XXXXX-XXXXX" />
+      <p class="hint">
+        Shown once at the end of installation. It proves you are the person who installed this kit.
+        No code to hand? Open this page on the kit's own screen, where none is needed, or run
+        <code>python -m scripts.setup_token</code> on the kit.
+      </p>
+      {% endif %}
+      <div class="setup-eyebrow">Step 1 of 2 · your account</div>
+      <label for="founder-name">Your name (as it appears in the app)</label>
+      <input id="founder-name" name="name" type="text"
+             autocomplete="off" required minlength="1" maxlength="40"
+             placeholder="e.g. Mrs. Patel" />
+      <p class="hint">1&ndash;40 letters, spaces, or hyphens.</p>
+
+      <label for="founder-password">Teacher password</label>
+      <input id="founder-password" name="password" type="password"
+             autocomplete="new-password" required minlength="12" maxlength="128"
+             placeholder="At least 12 characters" />
+      <p class="hint">
+        Must be 12&ndash;128 characters, include at least one letter and one digit,
+        and not be on the common-passwords blacklist (think a 4-word
+        passphrase + a digit, not <code>Password123!</code>).
+      </p>
+
+      <label for="founder-password-2">Confirm password</label>
+      <input id="founder-password-2" name="password2" type="password"
+             autocomplete="new-password" required minlength="12" maxlength="128"
+             placeholder="Type it again" />
+
+      <section class="setup-step" aria-labelledby="setup-safety-h">
+        <div class="setup-eyebrow">Step 2 of 2 · optional</div>
+        <h2 id="setup-safety-h">Safety contacts for your students</h2>
+        <p class="subtitle" style="margin-bottom: var(--space-2);">
+          If a child tells the tutor something that suggests they are in danger, the tutor replies
+          with care and shows help lines. Enter the real ones for your school and area. The kit
+          never guesses a number, and it has none built in for places it could not verify.
+          Check each number yourself before you enter it.
+        </p>
+        <p class="hint">Skip this step by leaving the boxes empty. You can fill them in later from the teacher console.</p>
+
+        <label for="setup-helpline">Help line text</label>
+        <textarea id="setup-helpline" name="helpline" rows="4" maxlength="600"
+                  placeholder="School counselor · 000 0000 (weekdays 8 to 4)&#10;Local child help line · 000 0000 (free, 24 hours)"></textarea>
+        <p class="hint">One service per line, with its number and hours.</p>
+
+        <label for="setup-helpline-es">Spanish version (optional)</label>
+        <textarea id="setup-helpline-es" name="helpline_es" rows="4" maxlength="600"
+                  placeholder="Consejera de la escuela · 000 0000 (lunes a viernes)&#10;Línea de ayuda local · 000 0000 (gratis, las 24 horas)"></textarea>
+        <p class="hint">Shown instead to children who use Spanish.</p>
+
+        <label for="setup-adult">Trusted adult at school (optional)</label>
+        <input id="setup-adult" name="trusted_adult" type="text" maxlength="80"
+               autocomplete="off" placeholder="e.g. Ms. Rivera, school counselor" />
+        <p class="hint">Named in the reply and on the sign-in screen, so a child knows who to go to.</p>
+      </section>
+
+      <button type="submit" id="setup-submit">Create founder teacher</button>
+      <p class="err" id="setup-err" role="alert"></p>
+    </form>
+
+    <div class="setup-foot">
+      <strong>What happens next?</strong> Your account is created and the wizard
+      locks itself permanently. You'll be sent to the teacher sign-in page
+      (<code>/admin</code>) where you log in with the credentials you just chose.
+      From there you can add students, upload curriculum, and grant student
+      sign-up access. <br/><br/>
+      OKAE is open source under <a href="/credits">Apache 2.0</a>;
+      created by Bharath G. Srivats.
+    </div>
+  </main>
+
+  <script nonce="{{ csp_nonce }}">
+    (function () {
+      const form = document.getElementById("setup-form");
+      const errEl = document.getElementById("setup-err");
+      const submit = document.getElementById("setup-submit");
+
+      function showError(msg) {
+        errEl.textContent = msg;
+        errEl.classList.add("show");
+      }
+      function clearError() {
+        errEl.classList.remove("show");
+        errEl.textContent = "";
+      }
+
+      form.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        clearError();
+        const name = document.getElementById("founder-name").value.trim();
+        const p1 = document.getElementById("founder-password").value;
+        const p2 = document.getElementById("founder-password-2").value;
+        if (p1 !== p2) {
+          showError("The two passwords don't match. Type them again.");
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Creating account…";
+        try {
+          // csrf.js monkey-patches window.fetch to add X-CSRF-Token from
+          // the okae_csrf cookie (which the server set on this GET /setup).
+          const r = await fetch("/api/setup/create-founder-teacher", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: name, password: p1,
+              setup_code: (document.getElementById("setup-code") || {}).value || "",
+              helpline: document.getElementById("setup-helpline").value,
+              helpline_es: document.getElementById("setup-helpline-es").value,
+              trusted_adult: document.getElementById("setup-adult").value,
+            }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) {
+            showError(j.error || ("Could not create account (HTTP " + r.status + ")."));
+            submit.disabled = false;
+            submit.textContent = "Create founder teacher";
+            return;
+          }
+          // Success — redirect to the sign-in page so they log in with
+          // their newly-set credentials.
+          window.location.href = j.next || "/admin";
+        } catch (e) {
+          showError("Network error: " + (e && e.message ? e.message : String(e)));
+          submit.disabled = false;
+          submit.textContent = "Create founder teacher";
+        }
+      });
+    })();
+  </script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

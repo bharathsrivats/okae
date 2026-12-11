@@ -1,0 +1,36 @@
+name: dependency-audit
+
+# Re-checks the lock file against the advisory database every week, and whenever the lock or the triage
+# changes. A new advisory nobody has triaged turns this run red (scripts/audit_deps.py, exit 1); an audit
+# that could not run or audited nothing is also red (exit 2). Pushes are not blocked by this job, so the
+# outside world cannot turn the main test run red; the red run here is the signal.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "requirements.lock"
+      - "security/**"
+      - "scripts/audit_deps.py"
+      - ".github/workflows/audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: pip-audit against requirements.lock
+        run: |
+          pip install 'pip-audit==2.10.1'
+          # pip-audit exits 1 when it finds anything; the triage check below is the verdict.
+          pip-audit -r requirements.lock --no-deps --disable-pip -f json -o audit.json || true
+      - name: Every advisory is triaged
+        run: python scripts/audit_deps.py --report audit.json

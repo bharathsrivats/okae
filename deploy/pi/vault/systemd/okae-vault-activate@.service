@@ -1,0 +1,17 @@
+# One connection on okae-vault-activate.socket = one run of exactly one fixed command. The caller's JSON arrives on
+# stdin (the socket) and the one-line JSON answer goes back on stdout (the socket). No argument, no environment and
+# no file name comes from the caller. Contract: okae_vault/cli.py stdin_json_call.
+[Unit]
+Description=OKAE: replace the factory starter key (one request)
+CollectMode=inactive-or-failed
+
+[Service]
+# Type=simple (the default): RuntimeMaxSec= does not apply to Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/okae-vault activate-starter --stdin-json
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=230
+LimitCORE=0
+UMask=0077

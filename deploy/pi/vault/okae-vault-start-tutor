@@ -1,0 +1,11 @@
+#!/bin/sh
+# Root-owned, installed at /usr/local/sbin/okae-vault-start-tutor. Called by the door page after it has released
+# port 3000, and by okae-vault after a terminal rotate-recovery: re-check the gate (volume mounted, recovery key
+# acknowledged), then (re)start the tutor. When either fails, the door comes back with the page that says what to do.
+# Never `systemctl restart okae-vault-ready`: stopping the gate runs its ExecStop, which closes the volume, and a box
+# opened with the passphrase would end on the locked page (referee I, D-1b). `start` re-runs a failed gate and leaves a
+# passed one alone; the explicit mount check and ensure-ready re-check it either way.
+set -eu
+systemctl start okae-vault-ready.service && mountpoint -q /srv/okae-vault && /usr/local/sbin/okae-vault ensure-ready && systemctl restart edtech-tutor.service && exit 0
+systemctl start --no-block okae-vault-door.service
+exit 1

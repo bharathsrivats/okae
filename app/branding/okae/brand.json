@@ -1,0 +1,16 @@
+{
+  "id":          "okae",
+  "name":        "OKAE",
+  "tagline":     "Open Kit for AI in Education",
+  "title_suffix": "OKAE",
+  "deployment_name": "OKAE",
+  "architecture_name": "OKAE",
+  "docs_prefix": "/static/docs",
+  "deployment_notice": null,
+  "mark_kind":   "svg-inline",
+  "mark_path":   "app/branding/okae/mark.svg",
+  "favicon":     "/static/favicon.ico",
+  "footer_html": null,
+  "css_overrides": null,
+  "note":        "Default brand. Tree icon = current OKAE evergreen mark. Used when OKAE_BRAND is unset or set to 'okae'. deployment_name == architecture_name because this IS the upstream reference."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Oliver Twist",
+  "author": "Charles Dickens",
+  "source": "Project Gutenberg",
+  "publisher": "Project Gutenberg",
+  "license": "Public Domain (U.S.)",
+  "license_short": "Public Domain",
+  "source_url": "https://www.gutenberg.org/ebooks/730",
+  "pdf_url": "https://www.gutenberg.org/cache/epub/730/pg730.txt",
+  "subjects": [
+    "literature",
+    "english"
+  ],
+  "language": "English"
+}

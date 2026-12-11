@@ -1,0 +1,20 @@
+{# Brand footer partial — emits the active brand's `footer_html` when
+   set. For the default OKAE brand `footer_html` is null and this
+   partial emits nothing (no visual change). For a partner deployment
+   the footer carries the partner-attribution + originator
+   credit, ensuring Bharath G. Srivats remains visibly credited on
+   every page regardless of the deployment skin. The license requires
+   the credit; this partial enforces it visually too. #}
+{% if brand.footer_html %}
+<footer class="brand-footer" style="
+    padding: 14px 24px;
+    margin-top: 32px;
+    border-top: 1px solid var(--border, rgba(80, 160, 130, 0.22));
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-secondary, #94a3a8);
+    background: rgba(0,0,0,0.02);">
+  {{ brand.footer_html | safe }}
+</footer>
+{% endif %}

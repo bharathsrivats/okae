@@ -1,0 +1,27 @@
+{
+  "_comment": "OKAE kiosk lockdown. Installed by setup.sh to /etc/chromium/policies/managed/okae-kiosk.json. Without this, a child at the HDMI keyboard presses F12, opens DevTools, and uses Sources -> Filesystem to read /etc/okae/db.key and the credentials card as the app user — defeating the at-rest encryption story entirely. Red-team audit P0.",
+
+  "DeveloperToolsAvailability": 2,
+  "IncognitoModeAvailability": 2,
+  "URLAllowlist": ["http://localhost:3000", "http://127.0.0.1:3000"],
+  "URLBlocklist": ["file://*", "chrome://*", "devtools://*", "view-source:*", "chrome-extension://*", "*"],
+
+  "DefaultFileSystemReadGuardSetting": 2,
+  "DefaultFileSystemWriteGuardSetting": 2,
+  "AllowFileSelectionDialogs": false,
+  "DownloadRestrictions": 3,
+  "PrintingEnabled": false,
+  "BrowserAddPersonEnabled": false,
+  "BrowserGuestModeEnabled": false,
+  "EditBookmarksEnabled": false,
+  "BookmarkBarEnabled": false,
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "SafeBrowsingEnabled": false,
+  "MetricsReportingEnabled": false,
+  "SearchSuggestEnabled": false,
+  "TranslateEnabled": false,
+  "ExtensionInstallBlocklist": ["*"],
+  "URLWhitelist": ["http://localhost:3000", "http://127.0.0.1:3000"]
+}

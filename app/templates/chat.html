@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui-mode.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>{{ brand.title_suffix }} — AI Tutor</title>
+  <!-- v4.2.4 audit fix B4 — fonts + KaTeX vendored locally so the Pi
+       deployment makes ZERO outbound network calls during operation.
+       Was previously fetching from fonts.googleapis.com + cdn.jsdelivr.net,
+       which leaked client IP + referrer to those services and contradicted
+       the Privacy doc's "no telemetry" claim. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/katex/katex.min.css') }}" />
+  {% include "_brand_head.html" %}
+  <script defer src="{{ url_for('static', filename='vendor/katex/katex.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/katex/contrib/auto-render.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/warmup.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-chat" data-vision="{{ 'true' if vision_enabled else 'false' }}" data-quiz="{{ 'true' if quiz_enabled else 'false' }}" data-voice="{{ 'true' if voice_enabled else 'false' }}">
+<h1 class="visually-hidden">OKAE — Chat with your AI Tutor</h1>
+  <header class="topbar">
+    {% include "_brand_header.html" %}
+    <nav class="nav">
+      <a href="/" class="nav-link active" aria-label="Chat" title="Chat" aria-current="page"><span data-icon="chat"></span><span>Chat</span></a>
+      <a href="/library" class="nav-link" aria-label="Library" title="Library"><span data-icon="library"></span><span>Library</span></a>
+      <a href="/admin" class="nav-link" aria-label="Teacher" title="Teacher"><span data-icon="shield"></span><span>Teacher</span></a>
+      <a href="/credits" class="nav-link" aria-label="Credits" title="Credits"><span data-icon="bookOpen"></span><span>Credits</span></a>
+      <a href="/about" class="nav-link" aria-label="About" title="About"><span data-icon="user"></span><span>About</span></a>
+    </nav>
+    <div class="topbar-spacer"></div>
+    <div class="userbar" id="user-bar">
+      <!-- v4.2.4 audit UX-HIGH — mobile chat-history drawer toggle.
+           At ≤900 px the left chat-sidebar collapses; pre-fix there was
+           no way to reach past chats from a phone (the topbar History
+           pill was removed earlier in v4.2.4). This toggle is hidden
+           ≥901 px (sidebar visible) and shown <901 px to slide the
+           sidebar in/out as a drawer. -->
+      <button type="button" id="mobile-history-btn" class="btn btn-ghost btn-mobile-only"
+              title="Past chats" aria-label="Open past chats" hidden>
+        <span data-icon="library"></span>
+      </button>
+      <button type="button" id="new-chat-btn" class="btn btn-ghost" hidden title="Start a new chat thread">
+        <span data-icon="plus"></span><span>New chat</span>
+      </button>
+      <!-- v4.2.4 — top-bar History pill removed; the left-panel sidebar is the
+           single source of truth for past chats. The hidden wrapper stays
+           in the DOM (without the visible button) only because chat.js
+           still references the element refs without null-checks elsewhere. -->
+      <div class="chat-history-wrap" id="chat-history-wrap" hidden style="display:none">
+        <div id="chat-history-menu" class="chat-history-menu" hidden></div>
+      </div>
+      <select data-advanced id="mode-select" class="mode-pill" hidden title="Teach me like...">
+        <option value="balanced">Balanced (default)</option>
+        <option value="step-by-step">Step by step</option>
+        <option value="real-life-examples">Real-life examples</option>
+      </select>
+
+      <!-- v4 design pass: secondary actions consolidated into one Tools menu.
+           Keeps the topbar uncluttered; everything stays one click away. -->
+      <div class="tools-menu-wrap" id="tools-menu-wrap" hidden>
+        <button type="button" id="tools-menu-btn" class="btn btn-ghost" title="Tools, modes, and account">
+          <span data-icon="sparkle"></span><span>Tools</span>
+          <span class="tools-caret">▾</span>
+        </button>
+        <div id="tools-menu" class="tools-menu" hidden>
+          <button type="button" id="sidecar-btn" class="tools-item" title="What the tutor knows about you">
+            <span data-icon="user"></span>
+            <span class="tools-item-label">About me</span>
+            <span class="tools-item-hint">Profile, mastery, vocab</span>
+          </button>
+          <button data-advanced type="button" id="projects-btn" class="tools-item"
+                  title="Open Projects — multi-day work the tutor remembers across sessions (book reports, science fair write-ups, presentations)"{% if "projects" in hidden_features %} hidden{% endif %}>
+            <span data-icon="bookOpen"></span>
+            <span class="tools-item-label">Projects</span>
+            <span class="tools-item-hint">Multi-day work — tutor stays on topic across sessions</span>
+          </button>
+          <button data-advanced type="button" id="exams-btn" class="tools-item" title="Mock exams from your teacher"{% if "exams" in hidden_features %} hidden{% endif %}>
+            <span data-icon="check"></span>
+            <span class="tools-item-label">Exams</span>
+            <span class="tools-item-hint">Mock tests assigned to you</span>
+          </button>
+          <!-- v4.2.4 — Quiz me added to Tools menu. The composer-toolbar
+               icon is the quick-access path; this is the discoverable one
+               (the user couldn't find the icon-only sparkle button). -->
+          <button type="button" id="tools-quiz-btn" class="tools-item" title="Quiz me on a topic"{% if not quiz_enabled %} hidden{% endif %}>
+            <span data-icon="sparkle"></span>
+            <span class="tools-item-label">Quiz me</span>
+            <span class="tools-item-hint">Pick a topic + difficulty — model writes it, auto-grades it</span>
+          </button>
+          <div class="tools-divider"></div>
+          <button type="button" class="tools-item" data-advanced-toggle title="Show or hide extra options">
+            <span data-icon="sparkle"></span>
+            <span class="tools-item-label">Advanced options</span>
+            <span class="tools-item-hint" data-advanced-state>Off</span>
+          </button>
+          <!-- Translation lives as a standalone pill on the topbar (see
+               #xlate-wrap below). The duplicate Tools-menu entry was
+               removed because users couldn't find Translation when it
+               was buried inside Tools. -->
+        </div>
+      </div>
+      <button type="button" id="profile-btn" class="btn btn-ghost" hidden title="Edit profile">
+        <span data-icon="pencil"></span><span>Profile</span>
+      </button>
+      <!-- v4.2 — live perf badge. Updates after every tutor turn with TPS,
+           latency, tokens, and the model name. Click for full breakdown.
+           Was buried as a tiny "📊 stats" link at the bottom of the page;
+           the user explicitly asked for it to be visible. -->
+      <button data-advanced type="button" id="perf-badge" class="perf-badge" hidden
+              title="Performance from your last reply — click for full stats"
+              aria-label="Performance stats from last reply (click for details)">
+        <span class="perf-dot"></span>
+        <span class="perf-tps" id="perf-tps">— tps</span>
+        <span class="perf-sep">·</span>
+        <span class="perf-lat" id="perf-lat">— ms</span>
+      </button>
+      <!-- Thermal health meter. Polls /api/thermal; shows the Pi's SoC
+           temperature with a green/amber/red dot so a teacher can see at a
+           glance whether the device is comfortable or running hot in a warm
+           room. Hidden automatically off-device (sensor absent). -->
+      <button data-advanced type="button" id="thermal-meter" class="thermal-meter" hidden
+              title="Device temperature" aria-label="Device temperature">
+        <span class="thermal-dot" id="thermal-dot"></span>
+        <span class="thermal-temp" id="thermal-temp">—°C</span>
+      </button>
+      <!-- v4.2.2 — Translation dropdown (was a 4-state cycling pill;
+           user wanted a real menu so they could pick the mode in one
+           click instead of cycling through all states). -->
+      <div data-advanced class="xlate-wrap" id="xlate-wrap" hidden>
+        <button type="button" id="xlate-pill" class="xlate-pill"
+                aria-haspopup="menu" aria-expanded="false"
+                aria-label="Translation mode"
+                title="Translation mode">
+          <span class="xlate-icon" data-icon="external" aria-hidden="true"></span>
+          <span class="xlate-label" id="xlate-pill-label">auto</span>
+          <span class="xlate-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="xlate-menu" class="xlate-menu" role="menu" hidden>
+          <button type="button" class="xlate-item" role="menuitem" data-mode="auto">
+            <span class="xlate-item-label">Auto</span>
+            <span class="xlate-item-hint">Translate when L1 ≠ English (default)</span>
+          </button>
+          <button type="button" class="xlate-item" role="menuitem" data-mode="off">
+            <span class="xlate-item-label">Off</span>
+            <span class="xlate-item-hint">English only — no translation</span>
+          </button>
+          <button type="button" class="xlate-item" role="menuitem" data-mode="enhanced">
+            <span class="xlate-item-label">Enhanced</span>
+            <span class="xlate-item-hint">Show key terms in your L1 alongside English</span>
+          </button>
+          <button type="button" class="xlate-item" role="menuitem" data-mode="full">
+            <span class="xlate-item-label">Full</span>
+            <span class="xlate-item-hint">Reply entirely in your L1</span>
+          </button>
+        </div>
+      </div>
+      <span id="who" class="who"></span>
+      <button type="button" id="logout-btn" class="btn btn-ghost" hidden title="Sign out" aria-label="Sign out">
+        <span data-icon="signOut"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell chat-shell">
+
+    <!-- v4.2 — left-panel chat history sidebar (ChatGPT-style). The user
+         asked for this many times. Click a thread to load it; hover to
+         reveal rename + delete. New-chat button at top. The old "History"
+         dropdown in the topbar still exists as a fallback for very narrow
+         screens (<900px), where this sidebar collapses behind a hamburger. -->
+    <aside id="chat-sidebar" class="chat-sidebar" hidden>
+      <div class="cs-head">
+        <button type="button" id="cs-new" class="cs-new-btn" title="Start a new chat">
+          <span data-icon="plus"></span><span>New chat</span>
+        </button>
+      </div>
+      <div class="cs-list-wrap">
+        <div id="cs-list" class="cs-list">
+          <div class="cs-empty">No chats yet — your first conversation will appear here.</div>
+        </div>
+      </div>
+      <div class="cs-foot">
+        <span class="cs-foot-text">Stored on this device only · <code>data/tutor.db</code></span>
+      </div>
+    </aside>
+
+    <div class="chat-main">
+    <!-- Personalization sidecar: opened from the topbar button, not always-on. -->
+    <div id="sidecar" class="sidecar-modal" hidden>
+      <div class="sidecar-modal-card">
+        <div class="sidecar-head">
+          <span class="sidecar-eye">★</span>
+          <span class="sidecar-title">What the tutor knows about you</span>
+          <span class="sidecar-meta" id="sidecar-meta"></span>
+          <button type="button" class="sidecar-close" id="sidecar-close" aria-label="Close">×</button>
+        </div>
+        <div class="sidecar-body">
+          <div class="sidecar-grid">
+            <div class="sidecar-cell">
+              <div class="sidecar-label">Profile</div>
+              <div id="sc-profile" class="sidecar-content">—</div>
+            </div>
+            <div class="sidecar-cell">
+              <div class="sidecar-label">Latest insight</div>
+              <div id="sc-insight" class="sidecar-content">—</div>
+            </div>
+            <div class="sidecar-cell sidecar-cell-wide">
+              <div class="sidecar-label">Concept mastery (most recent)</div>
+              <div id="sc-mastery" class="sidecar-content">—</div>
+            </div>
+            <div class="sidecar-cell">
+              <div class="sidecar-label">Confidence calibration</div>
+              <div id="sc-calibration" class="sidecar-content">—</div>
+            </div>
+            <div class="sidecar-cell">
+              <div class="sidecar-label">My vocabulary</div>
+              <div id="sc-vocab" class="sidecar-content">—</div>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:14px; font-size:11px;">
+            Stored on this device only — in <code>data/tutor.db</code> (SQLite). Never leaves the Pi.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-bar" class="chat-quiz-bar" hidden>
+      <span><span data-icon="sparkle"></span>&nbsp;Quiz mode: <b id="quiz-bar-concept"></b></span>
+      <button type="button" id="quiz-cancel" class="btn-link">Cancel quiz</button>
+    </div>
+
+    <!-- Round-4 audit P0 — the transcript must NOT be a live region. Every
+         streamed token replaced this subtree's text, so a screen reader
+         restarted the ENTIRE growing answer on each chunk (hundreds of times
+         per reply). State changes are announced once via #sr-status below. -->
+    <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+    <main id="messages" class="messages">
+      <!-- v4.2 — Welcome card. Always shows on session start when there's
+           ANY signal (yesterday recap, vocab due, recent subjects, or an
+           LLM-composed Today's Path). Was hidden until the LLM compose
+           returned a non-null plan, which silently failed for cold-start
+           users — they never saw any of it. -->
+      <div id="lesson-plan-card" class="lesson-plan-card welcome-card" hidden>
+        <div class="lesson-plan-head">
+          <span class="lesson-plan-eyebrow" id="welcome-eyebrow">Welcome back</span>
+          <button type="button" id="lesson-plan-dismiss" class="btn-dismiss" title="Dismiss" aria-label="Dismiss">×</button>
+        </div>
+
+        <!-- Recap row: yesterday's bridge, recent subjects, vocab due chip. -->
+        <div class="welcome-recap" id="welcome-recap" hidden>
+          <p class="welcome-yesterday" id="welcome-yesterday" hidden></p>
+          <div class="welcome-chips" id="welcome-chips"></div>
+        </div>
+
+        <!-- LLM-composed Today's Path (when available). -->
+        <p class="lesson-plan-headline" id="lesson-plan-headline" hidden></p>
+        <ol class="lesson-plan-steps" id="lesson-plan-steps"></ol>
+      </div>
+    </main>
+
+    <!-- "Textbook only" (per student, saved to their profile). On: a question the textbooks do not cover gets an
+         honest "not in the library" instead of a guess. Off: general answers, labelled as possibly wrong. #fast
+         always gives a quick model answer. Shown once a student signs in (chat.js setUser). -->
+    <div class="textbook-only-row" id="textbook-only-row" hidden>
+      <label class="switch">
+        <input type="checkbox" id="textbook-only" role="switch" checked aria-labelledby="textbook-only-title" aria-describedby="textbook-only-hint" />
+        <span class="slider"></span>
+      </label>
+      <label class="textbook-only-title" id="textbook-only-title" for="textbook-only">Textbook only</label>
+      <span class="textbook-only-hint" id="textbook-only-hint">On: only answers from your textbooks. Off: general answers that may be wrong.</span>
+    </div>
+    <form id="composer" class="composer" autocomplete="off">
+      <div class="composer-tools">
+        <button type="button" id="mic-btn" class="btn btn-icon" title="Tap to start/stop recording" aria-label="Tap to start or stop voice recording" disabled{% if not voice_enabled %} hidden{% endif %}>
+          <span data-icon="mic" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="scan-btn" class="btn btn-icon" title="Scan homework photo" aria-label="Scan homework photo with camera" disabled{% if not vision_enabled %} hidden{% endif %}>
+          <span data-icon="camera" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="quiz-btn" class="btn btn-icon" title="Quiz me" aria-label="Start a quiz on a concept" disabled{% if not quiz_enabled %} hidden{% endif %}>
+          <span data-icon="sparkle"></span>
+        </button>
+        <!-- No curriculum toggle: answers are textbook-grounded BY DEFAULT
+             (the production posture). A student who wants a quick general-
+             knowledge answer types `#fast` to opt out for that one turn. -->
+        <input type="file" id="scan-input" accept="image/*" capture="environment" hidden />
+      </div>
+      <div class="input-wrap">
+        <textarea
+          id="input"
+          placeholder="{% if voice_enabled %}Ask a question, or tap the mic…{% else %}Ask a question…{% endif %}"
+          title="Answers are grounded in your textbooks. Start with #fast for a quick general-knowledge answer."
+          rows="1"
+          maxlength="500"
+          required
+        ></textarea>
+      </div>
+      <button type="submit" id="send" class="btn btn-primary" disabled>
+        <span data-icon="send"></span>
+        <span>Send</span>
+      </button>
+    </form>
+    <!-- v4 — buried benchmarking link. Tiny, italic, low-contrast. Click
+         opens a stats popup (model, TPS, latency, tokens) the deployer can
+         screenshot to feed real Pi numbers back into the spec. -->
+    <div class="stats-link-row">
+      <a href="#" id="show-stats-link" class="stats-link" title="Performance stats from your last turn">
+        📊 stats
+      </a>
+    </div>
+    </div><!-- /.chat-main -->
+  </div><!-- /.shell.chat-shell -->
+
+  <!-- v4 — Benchmarking popup (per-turn perf stats) -->
+  <div id="stats-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title" style="max-width: 520px;">
+      <span class="modal-eyebrow">Performance</span>
+      <h2 class="modal-title" id="stats-modal-title">Last turn — perf stats</h2>
+      <p class="modal-sub">
+        Numbers from the most recent tutor reply on this device.
+        Useful for benchmarking; safe to screenshot.
+      </p>
+      <div id="stats-body" class="stats-body">
+        <div class="hint">No turns yet — ask a question first.</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="stats-close" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login overlay -->
+  <div id="login-overlay" class="overlay" hidden data-no-esc="1" data-no-backdrop="1">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Sign in">
+      <section id="picker-section">
+        <span class="modal-eyebrow"><span data-icon="user"></span>Sign in</span>
+        <h2 class="modal-title">Who is studying?</h2>
+        <p class="modal-hint">Tap your name, then enter your 4-digit PIN.</p>
+        <p id="picker-safety" class="hint" hidden></p>
+        <div id="student-grid" class="picker-grid"></div>
+        <button type="button" id="show-register" class="btn-link">
+          + I'm new — create an account
+        </button>
+      </section>
+
+      <section id="pin-section" hidden>
+        <span class="modal-eyebrow"><span data-icon="signIn"></span>Welcome back</span>
+        <h2 class="modal-title">Hi <span id="pin-name"></span></h2>
+        <p class="modal-hint">Enter your 4-digit PIN to start.</p>
+        <form id="pin-form">
+          <input id="pin-input" class="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="off" />
+          <div class="row row-end">
+            <button type="button" id="pin-back" class="btn-link">Back</button>
+            <button type="submit" class="btn btn-primary">
+              <span data-icon="signIn"></span>
+              <span>Sign in</span>
+            </button>
+          </div>
+        </form>
+        <p id="pin-error" class="error" hidden></p>
+      </section>
+
+      <section id="register-section" hidden>
+        <span class="modal-eyebrow"><span data-icon="sparkle"></span>Welcome</span>
+        <h2 class="modal-title">Tell me about you</h2>
+        <p class="modal-hint">A little context helps me teach you the way you learn best.</p>
+        <p id="reg-safety" class="hint" hidden></p>
+        <form id="register-form">
+          <div class="field">
+            <label class="field-label" for="reg-name">Your name</label>
+            <input id="reg-name" class="input" type="text" maxlength="40" required autocomplete="off" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="reg-grade">Grade</label>
+              <input id="reg-grade" class="input" type="text" maxlength="10" autocomplete="off" placeholder="7" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="reg-pin">4-digit PIN</label>
+              <input id="reg-pin" class="input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="off" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="reg-country">Country</label>
+              <input id="reg-country" class="input" type="text" maxlength="60" autocomplete="off" placeholder="Your country" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="reg-region">Region or city</label>
+              <input id="reg-region" class="input" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Nairobi" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="reg-about">About me</label>
+            <textarea id="reg-about" class="textarea" rows="3" maxlength="400" placeholder="What do you like? What's hard for you? What do you want to be one day?"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="reg-style">How do you like to be taught?</label>
+            <select id="reg-style" class="select">
+              <option value="">No preference</option>
+              <option value="balanced">Balanced (default)</option>
+              <option value="step-by-step">Step by step</option>
+              <option value="real-life-examples">Real-life examples</option>
+            </select>
+          </div>
+          <div class="row row-end">
+            <button type="button" id="reg-back" class="btn-link">Back</button>
+            <button type="submit" class="btn btn-primary">
+              <span data-icon="check"></span>
+              <span>Create account</span>
+            </button>
+          </div>
+        </form>
+        <p id="reg-error" class="error" hidden></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Profile editor overlay -->
+  <!-- v4 Tier-2 Projects modal: pick an active project, create a new one,
+       or advance the current stage. Active project context flows into
+       every chat turn via the system prompt. -->
+  <div id="projects-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title" style="max-width: 600px;">
+      <span class="modal-eyebrow"><span data-icon="sparkle"></span>Projects</span>
+      <h2 class="modal-title" id="projects-modal-title">Long-form learning projects</h2>
+      <p class="modal-sub">
+        Big assignments that take more than one chat — book reports, science fair
+        write-ups, model essays, presentations. The tutor breaks them into stages
+        ("research → outline → first draft → revise"), remembers your progress
+        across days, and stays on the project's topic during every turn.
+      </p>
+      <details class="projects-help" id="projects-help">
+        <summary>How is this different from a regular chat?</summary>
+        <ul>
+          <li><b>Stays on topic:</b> the tutor keeps the project's goal in every reply, even days later — no reminders needed.</li>
+          <li><b>Stages, not turns:</b> you advance one milestone at a time, and the tutor tracks which stage you're on.</li>
+          <li><b>Resumes anywhere:</b> open the project from this menu on any day to pick up where you left off.</li>
+          <li><b>Examples to try:</b> "Plan a 3-page report on the water cycle"; "Help me build a presentation on Newton's laws"; "Research a festival from my town for a class project".</li>
+        </ul>
+      </details>
+      <div id="projects-list" class="projects-list">
+        <div class="hint">Loading…</div>
+      </div>
+      <div class="projects-create">
+        <label class="field-label" for="proj-prompt">Start a new project</label>
+        <textarea id="proj-prompt" class="textarea" rows="2"
+          placeholder="e.g., Build a 3-page report on the water cycle. Or: Make a presentation about Newton's laws of motion."></textarea>
+        <div class="modal-actions">
+          <button type="button" id="proj-propose" class="btn btn-primary">Propose stages</button>
+        </div>
+        <div id="proj-proposal" class="proj-proposal" hidden></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="proj-close" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profile-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <span class="modal-eyebrow"><span data-icon="pencil"></span>Profile</span>
+      <h2 class="modal-title" id="profile-modal-title">Your profile</h2>
+      <p class="modal-hint">Update what the tutor knows about you.</p>
+      <form id="profile-form">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="prof-country">Country</label>
+            <input id="prof-country" class="input" type="text" maxlength="60" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="prof-region">Region or city</label>
+            <input id="prof-region" class="input" type="text" maxlength="60" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="prof-about">About me</label>
+          <textarea id="prof-about" class="textarea" rows="3" maxlength="400"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="prof-style">Preferred teaching style</label>
+          <select id="prof-style" class="select">
+            <option value="">No preference</option>
+            <option value="balanced">Balanced (default)</option>
+            <option value="step-by-step">Step by step</option>
+            <option value="real-life-examples">Real-life examples</option>
+          </select>
+        </div>
+        <div class="row row-end">
+          <button type="button" id="prof-cancel" class="btn-link">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span data-icon="check"></span>
+            <span>Save</span>
+          </button>
+        </div>
+        <p id="prof-error" class="error" hidden></p>
+      </form>
+      <p class="modal-hint">
+        <a href="/api/me/export.json" download class="btn-link">Download my data</a><br>
+        <small>Saves a file on this device. On a shared device, delete it afterwards.</small>
+      </p>
+    </div>
+  </div>
+
+  <!-- v4.2.2 — Multi-question instant Quiz. Three stages within one
+       overlay: SETUP → TAKE → RESULTS. The setup form asks topic +
+       difficulty + count; backend generates N questions via the existing
+       exams.generate_questions() pipeline (RAG-grounded), the take stage
+       renders them as a single form, submit auto-grades each via the
+       LLM, the results stage shows correct answer + per-question score
+       + total. -->
+  <div id="quiz-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Quiz" style="max-width: 700px; max-height: 90vh; overflow-y: auto;">
+      <span class="modal-eyebrow"><span data-icon="sparkle" aria-hidden="true"></span>Quiz</span>
+
+      <!-- Stage 1: SETUP -->
+      <div id="quiz-stage-setup">
+        <h2 class="modal-title">Generate a quiz</h2>
+        <p class="modal-hint" id="quiz-setup-hint">Pick a topic, choose difficulty, and how many questions. The tutor will write them grounded in your curriculum, then auto-grade your answers.</p>
+        <form id="quiz-setup-form">
+          <div class="field">
+            <label class="field-label" for="quiz-topic">Topic</label>
+            <input id="quiz-topic" class="input" type="text" maxlength="80" required
+                   placeholder="e.g. fractions, photosynthesis, World War II" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="quiz-difficulty">Difficulty (1 = easy, 5 = hard)</label>
+              <select id="quiz-difficulty" class="select">
+                <option value="1">1 — easy</option>
+                <option value="2">2</option>
+                <option value="3" selected>3 — medium</option>
+                <option value="4">4</option>
+                <option value="5">5 — hard</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="quiz-n">How many questions</label>
+              <select id="quiz-n" class="select">
+                <option value="3">3 — quick</option>
+                <option value="5" selected>5 — typical</option>
+                <option value="7">7</option>
+                <option value="10">10 — max</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:6px; font-size:12px;">
+            The tutor will write your questions and grade your answers on this device. Click Generate quiz and the questions will appear when they're ready.
+          </p>
+          <div class="row row-end mt-3">
+            <button type="button" id="quiz-cancel-btn" class="btn-link">Cancel</button>
+            <button type="submit" id="quiz-start-btn" class="btn btn-primary">
+              <span data-icon="sparkle" aria-hidden="true"></span><span>Generate quiz</span>
+            </button>
+          </div>
+          <p id="quiz-setup-error" class="error" hidden></p>
+        </form>
+      </div>
+
+      <!-- Stage 2: TAKE — populated by JS once questions arrive -->
+      <div id="quiz-stage-take" hidden>
+        <h2 class="modal-title" id="quiz-take-title">Quiz</h2>
+        <p class="modal-hint" id="quiz-take-meta"></p>
+        <form id="quiz-take-form">
+          <div id="quiz-questions"></div>
+          <div class="row row-end mt-3">
+            <button type="button" id="quiz-take-cancel" class="btn-link">Cancel</button>
+            <button type="submit" id="quiz-submit-btn" class="btn btn-primary">
+              <span data-icon="check" aria-hidden="true"></span><span>Submit for grading</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Stage 3: RESULTS — populated by JS after grade -->
+      <div id="quiz-stage-results" hidden>
+        <h2 class="modal-title">Quiz results</h2>
+        <div id="quiz-score-banner" class="quiz-score-banner"></div>
+        <div id="quiz-results-list"></div>
+        <div class="row row-end mt-3">
+          <button type="button" id="quiz-results-close" class="btn btn-ghost">Close</button>
+          <button type="button" id="quiz-results-retry" class="btn btn-primary">
+            <span data-icon="sparkle" aria-hidden="true"></span><span>Take another quiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Generic loading splash -->
+      <div id="quiz-stage-loading" hidden>
+        <h2 class="modal-title" id="quiz-loading-title">Generating questions…</h2>
+        <p class="modal-hint" id="quiz-loading-hint">Pulling curriculum chunks and writing your questions on this device. They'll appear when they're ready.</p>
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mock exams: pending list + take-exam + result -->
+  <div id="exams-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exams-modal-title" style="max-width:760px; max-height:85vh; overflow-y:auto;">
+      <span class="modal-eyebrow"><span data-icon="bookOpen"></span>Mock exams</span>
+      <h2 class="modal-title" id="exams-modal-title">Your exams</h2>
+      <p class="modal-hint" id="exams-modal-hint">Exams assigned by your teacher.</p>
+      <div id="exams-modal-body"></div>
+      <div class="row row-end mt-3">
+        <button type="button" id="exams-modal-close" class="btn-link">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/thermal.js') }}"></script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Set your own key — {{ brand.title_suffix }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=polish44" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}?v=polish44" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <style>
+    body.app-setup { min-height: 100vh; margin: 0; background: linear-gradient(135deg, var(--bg) 0%, var(--surface-alt) 100%); }
+    .act-wrap { display: flex; justify-content: center; padding: var(--space-6); }
+    .act-card { max-width: 560px; width: 100%; background: var(--surface); border: 1px solid var(--border);
+                border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-lg); }
+    .act-card h1 { margin: 0 0 var(--space-3); font-size: 1.5em; }
+    .act-card p { line-height: 1.5; }
+    .act-card label { display: block; font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
+    .act-card input[type=password], .act-card input[type=text] { width: 100%; box-sizing: border-box; padding: var(--space-3);
+                font-size: 1em; font-family: inherit; border: 1px solid var(--control-border); border-radius: var(--radius-md);
+                background: var(--bg); color: var(--ink-900); }
+    .act-card label.check { display: flex; gap: var(--space-2); align-items: flex-start; font-weight: 600; }
+    .act-card label.check input { margin-top: 0.25em; }
+    .act-card button { margin-top: var(--space-6); padding: var(--space-3) var(--space-6); font-size: 1em; font-weight: 700;
+                border: 0; border-radius: var(--radius-md); background: var(--primary-700); color: #fff; cursor: pointer; }
+    .act-card button:disabled { opacity: 0.6; cursor: wait; }
+    .act-error { color: #b00020; font-weight: 600; margin-top: var(--space-4); }
+    .act-key { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.15em; letter-spacing: 0.04em;
+               word-break: break-all; padding: var(--space-4); border: 2px dashed #b00020; border-radius: var(--radius-md);
+               background: var(--bg); margin: var(--space-4) 0; }
+    .act-hint { font-size: 0.9em; color: var(--ink-500); }
+  </style>
+</head>
+<body class="app-setup">
+  <div class="act-wrap"><main class="act-card" aria-labelledby="act-title">
+    <h1 id="act-title">Set your own encryption key</h1>
+    <p>This box was shipped with a factory starter key. Its maker knows that key, so it does not protect student data. Replace it now: until you do, the teacher console and student chat stay locked.</p>
+
+    {% if who == "signin" %}
+    <form id="activate-signin" autocomplete="off">
+      <p><strong>Sign in as the master teacher</strong> (the account created in setup).</p>
+      <label for="act-name">Name</label>
+      <input type="text" id="act-name" autocomplete="username" required />
+      <label for="act-pin">Password</label>
+      <input type="password" id="act-pin" autocomplete="current-password" required />
+      <button type="submit">Sign in</button>
+      <p class="act-error" id="act-signin-error" role="alert" hidden></p>
+    </form>
+    {% elif who == "not_master" %}
+    <p id="activate-not-master"><strong>Only the master teacher can do this.</strong> Ask the master teacher to sign in here.</p>
+    <button type="button" id="act-signout">Sign out</button>
+    {% else %}
+    <form id="activate-form" autocomplete="off">
+      <label for="act-p1">New passphrase</label>
+      <input type="password" id="act-p1" autocomplete="new-password" minlength="10" maxlength="128" required />
+      <p class="act-hint">Four unrelated words, or three words and at least 16 characters. Not the starter key.</p>
+      <label for="act-p2">Type it again</label>
+      <input type="password" id="act-p2" autocomplete="new-password" minlength="10" maxlength="128" required />
+      <label class="check"><input type="checkbox" id="activate-confirm" required />
+        <span>I have changed the starter key and recorded my new passphrase and recovery key</span></label>
+      <p class="act-hint">From now on the box asks for this passphrase when it starts, unless a school USB key stick is plugged in.</p>
+      <button type="submit" id="act-submit">Replace the starter key</button>
+      <p class="act-error" id="act-error" role="alert" hidden></p>
+    </form>
+    <section id="activate-done" hidden>
+      <h2>Your recovery key (shown once)</h2>
+      <p>Write it down now and keep it apart from the box. It is not stored anywhere and will not be shown again. It opens the box if the passphrase is lost.</p>
+      <div class="act-key" id="act-key" data-no-i18n></div>
+      <form id="activate-ack" autocomplete="off">
+        <label for="act-last4">Type the last four characters of the key to confirm you wrote it down</label>
+        <input type="text" id="act-last4" maxlength="9" autocapitalize="characters" spellcheck="false" required />
+        <button type="submit" id="act-ack-submit">Confirm</button>
+        <p class="act-error" id="act-ack-error" role="alert" hidden></p>
+      </form>
+    </section>
+    {% endif %}
+  </main></div>
+  <script src="{{ url_for('static', filename='js/activate.js') }}"></script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+[Unit]
+Description=OKAE encrypted volume: unlock with the school USB stick
+Documentation=https://github.com/bharathsrivats/open-edtech-ai-kit/blob/main/docs/KEY_MANAGEMENT.md
+# Skipped on the very first boot (nothing is provisioned yet; okae-firstboot creates the volume) and on any device
+# that was not built with OKAE_ENCRYPT=1 (the unit is not even installed there).
+ConditionPathExists=/etc/okae/vault.json
+# After first boot, which may already have opened the volume (unlock-auto is then a no-op): the two never race.
+After=local-fs.target systemd-udevd.service okae-firstboot.service
+Before=okae-vault-ready.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Waits up to 20 s for a USB stick to enumerate. Exit 1 = no stick opened the volume: that is not a failure of this
+# unit, it means "stay locked", which okae-vault-ready then reports.
+ExecStart=/usr/local/sbin/okae-vault unlock-auto --wait 20
+SuccessExitStatus=1
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

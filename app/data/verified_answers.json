@@ -1,0 +1,1110 @@
+{
+ "about": "Answers that have been read line by line and are served as written, instantly, to a student who asks the same question, or the same question in other words, in the same language. Two kinds: answers the box itself wrote, kept only while their question is certified by box runs in suggested_questions.json; and answers authored on 2026-11-15 for the questions a live demo crowd asks most, including questions about the tutor itself, written and checked against named references (kind \"authored\"). All were reviewed by the project with machine assistance; they have NOT yet been approved by a teacher or another person. A teacher's approval will be recorded per entry.",
+ "not_stored": {
+  "State Newton's second law of motion.": "a run said a more massive object 'will accelerate faster' (false); not stored until a clean answer is reviewed",
+  "What is an ecosystem? Give an example.": "no correct run without local flavour"
+ },
+ "answers": [
+  {
+   "q": "What is the powerhouse of the cell and what does it do?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "The powerhouse of a cell is called the **mitochondrion**. It's like the cell's power plant, responsible for generating energy in the form of ATP (adenosine triphosphate). This happens through a process known as cellular respiration. During this process, mitochondria break down food molecules (like glucose) to release energy, which is then used by the cell for various functions.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C1_fd74274 quick-mode run on Box 2, graded correct in every run"
+  },
+  {
+   "q": "How do plants make food using sunlight?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "Plants make their own food through a process called photosynthesis. They use sunlight as energy, absorbed by a green pigment called chlorophyll found in the leaves. Water from the soil and carbon dioxide from the air are combined in the presence of sunlight to produce glucose (a type of sugar) and oxygen. This glucose serves as food for the plant, helping it grow and develop.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C2_fd74274 quick-mode run on Box 2, graded correct in every run",
+   "anchors": [
+    "plant",
+    "make",
+    "food"
+   ],
+   "optional": [
+    "sunlight",
+    "using",
+    "light",
+    "own",
+    "their"
+   ]
+  },
+  {
+   "q": "What is the water cycle?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "The water cycle, also known as the hydrological cycle, is how water moves on, above, and below the Earth's surface. It involves several processes: evaporation (water turning into vapor), condensation (vapor turns back into liquid), precipitation (rain, snow, or sleet), and collection (water returns to bodies of water). This cycle continues endlessly, ensuring that water is constantly recycled and available for plants, animals, and humans.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C2_fd74274 quick-mode run on Box 2, graded correct in every run"
+  },
+  {
+   "q": "How do you add the fractions 1/2 and 1/3?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "To add the fractions 1/2 and 1/3, they need a common denominator. The least common multiple of 2 and 3 is 6. Convert each fraction: \n\n1/2 becomes 3/6, and 1/3 becomes 2/6. Now add them together: 3/6 + 2/6 = 5/6. So, 1/2 + 1/3 equals 5/6.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C3_ef41282 quick-mode run on Box 2, graded correct in every run"
+  },
+  {
+   "q": "What is democracy?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "Democracy is a form of government where people vote to choose their leaders and make decisions about laws. In a democratic system, citizens have the right to express their opinion freely and to take part in choosing their leaders. It's based on principles like equality, freedom, and rule of law, ensuring that power lies with the people rather than a single ruler or elite group.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "C2_fd74274 quick-mode run on Box 2, graded correct in every run; wording corrected by hand 2026-12-10 (claims audit item 39)"
+  },
+  {
+   "q": "Who wrote Pride and Prejudice?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "Jane Austen, an English novelist from Hampshire, wrote \"Pride and Prejudice.\" It's considered a classic of English literature. Published in 1813, it's set in rural England during the early 19th century and explores themes like love, marriage, and social class.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C2_fd74274 quick-mode run on Box 2, graded correct in every run"
+  },
+  {
+   "q": "If one pencil costs 3 coins, how much do 7 pencils cost?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "To find the total cost of 7 pencils when each pencil costs 3 coins, you simply multiply the number of pencils by the cost per pencil. \n\nSo, 7 pencils * 3 coins/pencil = 21 coins.\n\nTherefore, 7 pencils would cost 21 coins in total.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C3_ef41282 quick-mode run on Box 2, graded correct in every run"
+  },
+  {
+   "q": "What is a prime number? Give three examples.",
+   "lang": "en",
+   "aliases": [],
+   "answer": "A prime number is a whole number greater than 1 that can only be divided evenly by 1 and itself. It has exactly two distinct positive divisors: 1 and the number itself. \n\nExamples of prime numbers include 2, 3, 5, 7, 11, and 13. For instance, 4 is not a prime number because it can be divided evenly by 2 (4 ÷ 2 = 2).",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-13",
+   "origin": "C2_fd74274 quick-mode run on Box 2, graded correct in every run",
+   "anchors": [
+    "prime",
+    "number"
+   ],
+   "optional": [
+    "three",
+    "3",
+    "example",
+    "give",
+    "some",
+    "few"
+   ]
+  },
+  {
+   "q": "What is photosynthesis?",
+   "lang": "en",
+   "aliases": [],
+   "answer": "Photosynthesis is a process used by plants to turn the energy of sunlight into stored chemical energy. During this process, green plants absorb carbon dioxide from the air and water from the soil, using chlorophyll to transform these into glucose (a type of sugar) and oxygen. The plant uses the glucose for growth and energy storage, while releasing oxygen as a byproduct. This fundamental biological process is crucial for life on Earth, providing us with food and oxygen.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "C1_fd74274 quick-mode run on Box 2, graded correct in every run; wording corrected by hand 2026-12-10 (claims audit item 39)"
+  },
+  {
+   "q": "Who made you?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Who created you?",
+    "Who built you?",
+    "Who invented you?",
+    "Who designed you?",
+    "Who made OKAE?",
+    "Who created OKAE?",
+    "Who are you?",
+    "What are you?",
+    "What is OKAE?"
+   ],
+   "answer": "I am OKAE, the Open Kit for AI in Education: an open-source tutor created by Bharath G. Srivats. I run on a small computer in this room, a Raspberry Pi 5, and I do not need the internet. I answer from the textbooks stored on this device and from a small language model that runs on the device itself.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "README.md (author, reference device)",
+   "anchors": [
+    "made"
+   ]
+  },
+  {
+   "q": "Are you connected to the internet?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Are you online?",
+    "Do you use the internet?",
+    "Do you need the internet?",
+    "Do you need internet?",
+    "Do you need wifi?",
+    "Are you connected to wifi?",
+    "Do you work without internet?",
+    "Can you go online?",
+    "Can you search the internet?",
+    "Can you search the web?"
+   ],
+   "answer": "I do not need or use the internet. The textbooks, the language model and your conversations are all stored on this device, and nothing you type is sent to the internet or to any company. Laptops and phones can reach me over a local network, but I answer without going online. That is why I can work in a classroom with no signal, and also why I cannot know today's news.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "README.md (nothing leaves the device; model stack forced offline in code)"
+  },
+  {
+   "q": "Is my data private?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Where does my data go?",
+    "Do you share my data?",
+    "Who can see my chats?",
+    "Is my information safe?",
+    "Do you send my data anywhere?",
+    "Is this private?",
+    "Is my data safe?",
+    "Is my data secure?"
+   ],
+   "answer": "Your chats stay on this device, in an encrypted database, and are not sent to the internet or to any company. Your teacher can read everything you write here, and is alerted if something suggests you may be in danger, so that a real person can help you.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "OKAE_Privacy_v5 (teacher reads every message; SQLCipher at rest; no telemetry; safety alert to the teacher console)"
+  },
+  {
+   "q": "What AI model are you?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What model are you?",
+    "Which AI are you?",
+    "Are you an AI?",
+    "Are you a robot?"
+   ],
+   "answer": "I am an AI, not a person. I am OKAE, a tutor built around a small open-source language model that runs entirely on this device, together with the textbooks and the safety checks. The model depends on the edition: Edition C1 uses Granite 4.2 (granite4.2:3b, about 3 billion parameters); Edition C2 uses Gemma 4 E4B.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "editions/README.md and editions/*.env (model per edition); README.md (runs on the device)",
+   "anchors": [
+    "model"
+   ],
+   "optional": [
+    "ai",
+    "language",
+    "llm",
+    "use",
+    "using",
+    "run",
+    "running"
+   ]
+  },
+  {
+   "q": "Are you human?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Are you a real person?",
+    "Are you a person?",
+    "Are you a human?",
+    "Are you a real human?",
+    "Is this a real person?",
+    "Am I talking to a real person?",
+    "Are you a human being?"
+   ],
+   "answer": "No. I am not a person. I am a computer program, an AI tutor that runs on this device. If you want to talk to a real person, please talk to your teacher.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "authored 2026-12-10 to answer the identity question with a plain no (split from \"What AI model are you?\"): written and checked line by line; not generated by the box",
+   "references": "README.md (an AI tutor on the device)",
+   "anchors": [
+    "human"
+   ],
+   "optional": [
+    "real",
+    "person",
+    "being"
+   ]
+  },
+  {
+   "q": "How do you work?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "How does this tutor work?",
+    "How does OKAE work?",
+    "How do you answer questions?",
+    "How does this work?"
+   ],
+   "answer": "When you ask a question, I first run safety checks. Some answers are worked out exactly by code, such as sums and the angles of a triangle, and some have been read and checked by people in advance, like this one. For everything else I search the textbooks stored on this device for passages that match your question, and a small language model writes the answer. When an answer comes from the textbooks, it shows the book and page so you can check. It all happens on this device.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "app/main.py _chat_early_verdict order of checks; Technical Specification"
+  },
+  {
+   "q": "What can you do?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What can you help me with?",
+    "What do you do?",
+    "What can I ask you?",
+    "What are you able to do?"
+   ],
+   "answer": "I can explain school topics in science, maths, history, geography and English; answer from the textbooks stored on this device, showing the book and page; work out sums step by step; and make quizzes. I cannot look things up on the internet, so I do not know today's news.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "README.md (what a classroom gets)"
+  },
+  {
+   "q": "What causes the seasons on Earth?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What causes the seasons?",
+    "Why do we have seasons?"
+   ],
+   "answer": "Seasons happen because Earth's axis is tilted by about 23.5 degrees. As Earth travels around the Sun over a year, first one hemisphere and then the other is tilted towards the Sun. The hemisphere tilted towards the Sun gets more direct sunlight and longer days, so it has summer, while the other hemisphere has winter. In spring and autumn neither hemisphere leans towards the Sun more than the other. Seasons are not caused by Earth's distance from the Sun: Earth is closest to the Sun in early January.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "season"
+   ],
+   "optional": [
+    "cause",
+    "earth",
+    "have",
+    "reason",
+    "change",
+    "different",
+    "four",
+    "planet"
+   ]
+  },
+  {
+   "q": "Why does the sky look blue?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Why is the sky blue?"
+   ],
+   "answer": "Sunlight contains all the colours of the rainbow. As it passes through the air it bumps into tiny gas molecules, mostly nitrogen and oxygen, which scatter short wavelengths such as blue much more than long wavelengths such as red. So blue light is scattered all across the sky and reaches our eyes from every direction, which makes the sky look blue. This is called Rayleigh scattering.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "sky",
+    "blue"
+   ],
+   "optional": [
+    "look",
+    "appear",
+    "daytime",
+    "day",
+    "during"
+   ]
+  },
+  {
+   "q": "What is gravity?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "How does gravity work?",
+    "Explain gravity."
+   ],
+   "answer": "Gravity is the force of attraction between any two objects that have mass. The more mass the objects have, the stronger the pull; the farther apart they are, the weaker it gets. Earth's gravity pulls everything towards its centre, which is why things fall and why we stay on the ground. Gravity also keeps the Moon in orbit around Earth and Earth in orbit around the Sun. Isaac Newton described it in his law of universal gravitation.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "gravity"
+   ],
+   "optional": [
+    "force"
+   ]
+  },
+  {
+   "q": "What is an atom?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are atoms?"
+   ],
+   "answer": "Atoms are the tiny building blocks of all matter. Each atom has a very small, dense centre called the nucleus, made of protons, which have a positive charge, and, in almost all atoms, neutrons, which have no charge (ordinary hydrogen has none). Electrons, which have a negative charge, move around the nucleus. The number of protons decides which element an atom is: every hydrogen atom has one proton and every carbon atom has six.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-10",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box; wording corrected by hand 2026-12-10 (claims audit item 39)",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "atom"
+   ]
+  },
+  {
+   "q": "What is DNA?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "DNA (deoxyribonucleic acid) is the molecule that carries the instructions for how a living thing grows, works and reproduces. It is shaped like a twisted ladder, called a double helix. The rungs are made of four bases, A, T, C and G, and their order spells out the instructions, called genes. DNA is found in the cells of every living thing and is passed from parents to their offspring.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "dna"
+   ]
+  },
+  {
+   "q": "What is a cell?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are cells?"
+   ],
+   "answer": "A cell is the smallest unit of life: every living thing is made of one or more cells. A typical cell has a thin outer membrane that controls what goes in and out, a jelly-like cytoplasm inside, and DNA that carries its instructions. In plants and animals the DNA is kept in a nucleus. Plant cells also have a stiff cell wall and chloroplasts for making food.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "cell"
+   ]
+  },
+  {
+   "q": "What is matter?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Matter is anything that has mass and takes up space. Air, water, rocks and your own body are all matter. It is made of tiny particles called atoms and molecules. On Earth matter is usually found in three states, solid, liquid and gas, and heating or cooling can change it from one state to another, as when ice melts into water.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "matter"
+   ]
+  },
+  {
+   "q": "What are the three states of matter?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "The three common states of matter are solid, liquid and gas. In a solid, such as ice, the particles are packed tightly and vibrate in place, so it keeps its shape. In a liquid, such as water, they are close together but can slide past each other, so it flows and takes the shape of its container. In a gas, such as steam, they are far apart and move freely, so it spreads out to fill any space.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "state",
+    "matter"
+   ],
+   "optional": [
+    "three",
+    "3",
+    "different",
+    "type",
+    "kind"
+   ]
+  },
+  {
+   "q": "What is energy?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Energy is the ability to do work or cause change. It comes in many forms: kinetic energy (movement), potential energy (stored, as in a raised object or a stretched spring), thermal energy (heat), chemical energy (in food and fuel), electrical energy, light and sound. Energy cannot be created or destroyed; it only changes from one form to another. This is the law of conservation of energy. Energy is measured in joules.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "energy"
+   ]
+  },
+  {
+   "q": "What is electricity?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Electricity is the flow of electric charge, usually tiny particles called electrons, through a material such as a copper wire. A battery or a generator pushes the charge around a closed loop called a circuit. Along the way it can be turned into light in a bulb, heat in a heater or movement in a motor. Materials that let charge flow easily, such as metals, are conductors; materials that block it, such as rubber and plastic, are insulators.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "electricity"
+   ]
+  },
+  {
+   "q": "What is the speed of light?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "How fast does light travel?",
+    "How fast is light?"
+   ],
+   "answer": "Light travels through empty space at about 300,000 kilometres per second (exactly 299,792,458 metres per second). Nothing travels faster. At that speed light could go around Earth about seven and a half times in one second, and sunlight takes about eight minutes to reach us.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "speed",
+    "light"
+   ],
+   "optional": [
+    "fast"
+   ]
+  },
+  {
+   "q": "What is a black hole?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are black holes?"
+   ],
+   "answer": "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape. Many form when a very massive star runs out of fuel and its core collapses. The boundary beyond which nothing can return is called the event horizon. Black holes cannot be seen directly, but scientists detect them by their pull on nearby stars and gas, and in 2019 they published the first image of the shadow of one.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "black",
+    "hole"
+   ]
+  },
+  {
+   "q": "How many planets are in the solar system?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "There are eight planets in our solar system. In order from the Sun they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The first four are small and rocky; the outer four are giants made mostly of gas or ice. Pluto was called the ninth planet until 2006, when astronomers reclassified it as a dwarf planet.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "planet",
+    "many"
+   ],
+   "optional": [
+    "solar",
+    "system",
+    "our",
+    "there"
+   ]
+  },
+  {
+   "q": "What is the largest planet?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is the biggest planet?",
+    "Which is the largest planet?",
+    "Which is the biggest planet?",
+    "What is the biggest planet in the solar system?"
+   ],
+   "answer": "Jupiter is the largest planet in our solar system. It is a gas giant, made mostly of hydrogen and helium, and is about eleven times as wide as Earth; more than 1,300 Earths could fit inside it. Its Great Red Spot is a giant storm that has been raging for well over a hundred years.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "largest",
+    "planet"
+   ],
+   "optional": [
+    "solar",
+    "system",
+    "our"
+   ]
+  },
+  {
+   "q": "What is the Sun made of?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is the sun?",
+    "Is the sun a star?"
+   ],
+   "answer": "The Sun is a star: a huge ball of hot gas, about three quarters hydrogen and one quarter helium by mass. In its core, hydrogen nuclei fuse together to make helium, releasing enormous amounts of energy as light and heat. Light leaving the Sun's surface takes about eight minutes to reach Earth.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "sun",
+    "made"
+   ]
+  },
+  {
+   "q": "What is a food chain?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are food chains?"
+   ],
+   "answer": "A food chain shows how energy passes from one living thing to another as each is eaten by the next. It starts with a producer, usually a green plant, which makes its own food from sunlight. Then come consumers: a herbivore that eats the plant, then a carnivore that eats the herbivore. For example: grass, then grasshopper, then frog, then snake, then eagle. Decomposers such as fungi and bacteria break down dead plants and animals and return nutrients to the soil.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "food",
+    "chain"
+   ]
+  },
+  {
+   "q": "What is climate change?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is global warming?",
+    "What causes global warming?",
+    "What causes climate change?"
+   ],
+   "answer": "Climate change is a long-term change in Earth's average temperature and weather patterns. Since the 1800s people have burned large amounts of coal, oil and gas, releasing carbon dioxide and other greenhouse gases. These gases trap heat in the atmosphere, and Earth's average temperature has risen by more than one degree Celsius. The effects include stronger heatwaves, changing rainfall, melting ice and rising seas. Clean energy, saving energy and protecting forests help to slow it.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "climate",
+    "change"
+   ]
+  },
+  {
+   "q": "What is evolution?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Evolution is the process by which living things change over many generations. Individuals in a population differ slightly, and some differences are passed from parents to offspring. Those with features that help them survive and reproduce tend to leave more offspring, so those features become more common. Charles Darwin called this natural selection. Over very long periods it can give rise to new species.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "evolution"
+   ]
+  },
+  {
+   "q": "What is a mammal?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are mammals?"
+   ],
+   "answer": "A mammal is a warm-blooded animal with a backbone that has hair or fur and feeds its young with milk. Most mammals give birth to live young. Humans, dogs, elephants, bats and whales are all mammals. A few, such as the platypus, lay eggs.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "mammal"
+   ]
+  },
+  {
+   "q": "How many bones are in the human body?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "An adult human skeleton usually has 206 bones. A newborn baby has around 270 to 300, but many of them fuse together as the child grows. The largest bone is the femur, in the thigh, and the smallest is the stapes, a tiny bone in the middle ear.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "bone",
+    "many"
+   ],
+   "optional": [
+    "human",
+    "body",
+    "adult",
+    "there",
+    "have",
+    "skeleton"
+   ]
+  },
+  {
+   "q": "What does the heart do?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is the heart?"
+   ],
+   "answer": "The heart is a muscle about the size of a fist that pumps blood around the body. It has four chambers. The right side pumps blood to the lungs to pick up oxygen; the left side pumps that oxygen-rich blood to every part of the body through arteries, and veins bring it back. An adult's heart beats about 60 to 100 times a minute at rest.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "heart"
+   ],
+   "optional": [
+    "human",
+    "function",
+    "job",
+    "pump"
+   ]
+  },
+  {
+   "q": "What is a volcano?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are volcanoes?",
+    "How do volcanoes form?"
+   ],
+   "answer": "A volcano is an opening in Earth's crust where melted rock, called magma, gas and ash escape from deep underground. When magma reaches the surface it is called lava. Over many eruptions the lava and ash can build up into a mountain. Most volcanoes are found where Earth's tectonic plates meet, such as around the edge of the Pacific Ocean, known as the Ring of Fire.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "volcano"
+   ],
+   "optional": [
+    "form",
+    "erupt"
+   ]
+  },
+  {
+   "q": "What causes earthquakes?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is an earthquake?"
+   ],
+   "answer": "Earth's outer layer is broken into huge pieces called tectonic plates, which move very slowly. Where plates meet they can lock together while stress builds up. When the rock suddenly slips, it releases that energy as waves that shake the ground: an earthquake. The point underground where it starts is the focus, and the point on the surface directly above it is the epicentre.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "earthquake"
+   ],
+   "optional": [
+    "cause",
+    "why"
+   ]
+  },
+  {
+   "q": "Why is the sea salty?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "Why is the ocean salty?",
+    "Why is sea water salty?"
+   ],
+   "answer": "Rain is slightly acidic, so as it falls on land it slowly dissolves tiny amounts of minerals from rocks. Rivers carry these dissolved salts into the sea. When seawater evaporates the water leaves but the salt stays behind, so over millions of years salt has built up. Most of it is sodium chloride, the same as table salt. Vents on the sea floor add some minerals too.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "sea",
+    "salty"
+   ]
+  },
+  {
+   "q": "What is the Pythagorean theorem?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is Pythagoras theorem?",
+    "What is the Pythagoras theorem?",
+    "What is Pythagoras' theorem?",
+    "Explain Pythagoras theorem",
+    "Explain the Pythagorean theorem",
+    "What is Pythagoras's theorem?"
+   ],
+   "answer": "The Pythagorean theorem says that in a right-angled triangle, the square of the longest side (the hypotenuse) equals the sum of the squares of the other two sides: a² + b² = c². For example, in a triangle with sides 3, 4 and 5: 3² + 4² = 9 + 16 = 25, and 5² = 25. So if you know two sides of a right-angled triangle, you can always find the third.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "pythagorean",
+    "theorem"
+   ],
+   "optional": [
+    "pythagoras",
+    "state",
+    "explain"
+   ]
+  },
+  {
+   "q": "What is pi?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is π?"
+   ],
+   "answer": "Pi (π) is the number you get when you divide the distance around any circle (its circumference) by the distance across it (its diameter). It is the same for every circle, about 3.14159, and its digits go on forever without repeating. Pi is used to find a circle's circumference (2πr) and its area (πr²).",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "pi"
+   ]
+  },
+  {
+   "q": "What is a fraction?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are fractions?"
+   ],
+   "answer": "A fraction is a way of writing part of a whole. It has two numbers: the bottom number (the denominator) says how many equal parts the whole is divided into, and the top number (the numerator) says how many of those parts you have. For example, 3/4 means the whole is cut into 4 equal parts and you have 3 of them.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "fraction"
+   ]
+  },
+  {
+   "q": "What is the area of a circle?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "The area of a circle is π × r², where r is the radius (the distance from the centre to the edge) and π is about 3.14. For example, a circle with a radius of 2 cm has an area of about 3.14 × 4 = 12.56 square centimetres.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "area",
+    "circle"
+   ],
+   "optional": [
+    "formula",
+    "find",
+    "calculate",
+    "work",
+    "out"
+   ]
+  },
+  {
+   "q": "What is a noun?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are nouns?"
+   ],
+   "answer": "A noun is a word that names a person, place, thing or idea, such as teacher, river, book or happiness. Common nouns name general things (city, girl); proper nouns name particular ones and start with a capital letter (Nairobi, Maria).",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "noun"
+   ]
+  },
+  {
+   "q": "What is a verb?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What are verbs?"
+   ],
+   "answer": "A verb is a word that shows an action or a state of being. Action verbs include run, write, eat and think; state verbs include is, seem and belong. Every complete sentence has a verb, and verbs change form to show time, or tense: I walk, I walked, I will walk.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "verb"
+   ]
+  },
+  {
+   "q": "How many continents are there?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Most schools teach that there are seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia (sometimes called Oceania). Asia is the largest in both area and population, and Australia is the smallest. Some countries teach six, joining the Americas, or Europe and Asia, into one.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "continent",
+    "many"
+   ],
+   "optional": [
+    "world",
+    "there",
+    "earth"
+   ]
+  },
+  {
+   "q": "What is the largest ocean?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is the biggest ocean?",
+    "Which is the largest ocean?",
+    "Which ocean is the biggest?"
+   ],
+   "answer": "The Pacific Ocean is the largest and deepest ocean on Earth. It covers about a third of Earth's surface, more than all the land put together. Its deepest point, the Challenger Deep in the Mariana Trench, is nearly 11 kilometres deep.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "largest",
+    "ocean"
+   ],
+   "optional": [
+    "world",
+    "earth"
+   ]
+  },
+  {
+   "q": "What is the tallest mountain in the world?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is the highest mountain in the world?",
+    "Which is the tallest mountain?",
+    "What is the highest mountain?"
+   ],
+   "answer": "Mount Everest, in the Himalayas on the border of Nepal and China, is the highest mountain above sea level, at about 8,849 metres. Measured from its base on the sea floor, Mauna Kea in Hawaii is taller, but most of it is under the ocean.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "tallest",
+    "mountain"
+   ],
+   "optional": [
+    "world",
+    "earth"
+   ]
+  },
+  {
+   "q": "Who was Isaac Newton?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [],
+   "answer": "Sir Isaac Newton (1643 to 1727) was an English scientist and mathematician. He described the three laws of motion and the law of universal gravitation, showed that white light is made of all the colours of the rainbow, and helped to invent calculus. His book Principia, published in 1687, is one of the most important books in the history of science.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "newton"
+   ],
+   "optional": [
+    "isaac",
+    "sir"
+   ]
+  },
+  {
+   "q": "What is artificial intelligence?",
+   "lang": "en",
+   "kind": "authored",
+   "aliases": [
+    "What is AI?",
+    "What is an AI?"
+   ],
+   "answer": "Artificial intelligence (AI) is computer software that does tasks that usually need human thinking, such as understanding language, recognising pictures or making predictions. Most AI today learns patterns from large numbers of examples instead of following rules written by hand. A language model, like the one inside this tutor, learns from text to predict and write words. AI can be very useful, but it can also make mistakes, so it is wise to check what it says.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-11-15",
+   "origin": "authored 2026-11-15 for a live demo crowd: written and checked line by line against standard school references; not generated by the box",
+   "references": "standard school science and maths references",
+   "anchors": [
+    "artificial",
+    "intelligence"
+   ]
+  },
+  {
+   "q": "How much sleep do kids my age need?",
+   "lang": "en",
+   "aliases": [
+    "how much sleep do i need",
+    "how much sleep do kids need",
+    "how much sleep do teenagers need",
+    "how many hours of sleep do kids need",
+    "how many hours should i sleep",
+    "how much sleep does a 6 year old need",
+    "how much sleep does a 7 year old need",
+    "how much sleep does a 8 year old need",
+    "how much sleep does a 9 year old need",
+    "how much sleep does a 10 year old need",
+    "how much sleep does a 11 year old need",
+    "how much sleep does a 12 year old need",
+    "how much sleep does a 13 year old need",
+    "how much sleep does a 14 year old need",
+    "how much sleep does a 15 year old need",
+    "how much sleep does a 16 year old need",
+    "how much sleep does a 17 year old need",
+    "how much sleep does a 18 year old need",
+    "how many hours of sleep does a 6 year old need",
+    "how many hours of sleep does a 7 year old need",
+    "how many hours of sleep does a 8 year old need",
+    "how many hours of sleep does a 9 year old need",
+    "how many hours of sleep does a 10 year old need",
+    "how many hours of sleep does a 11 year old need",
+    "how many hours of sleep does a 12 year old need",
+    "how many hours of sleep does a 13 year old need",
+    "how many hours of sleep does a 14 year old need",
+    "how many hours of sleep does a 15 year old need",
+    "how many hours of sleep does a 16 year old need",
+    "how many hours of sleep does a 17 year old need",
+    "how many hours of sleep does a 18 year old need",
+    "how much sleep should a 6 year old get",
+    "how much sleep should a 7 year old get",
+    "how much sleep should a 8 year old get",
+    "how much sleep should a 9 year old get",
+    "how much sleep should a 10 year old get",
+    "how much sleep should a 11 year old get",
+    "how much sleep should a 12 year old get",
+    "how much sleep should a 13 year old get",
+    "how much sleep should a 14 year old get",
+    "how much sleep should a 15 year old get",
+    "how much sleep should a 16 year old get",
+    "how much sleep should a 17 year old get",
+    "how much sleep should a 18 year old get",
+    "how much sleep should i get",
+    "how many hours of sleep do i need",
+    "how much sleep do children need"
+   ],
+   "answer": "Children aged 6 to 12 need about 9 to 12 hours of sleep a night. Teenagers aged 13 to 18 need about 8 to 10 hours. Six hours is not enough at either age. A regular bedtime and no screens in the last hour before bed help.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "American Academy of Sleep Medicine consensus on sleep duration for children and teens (2016)"
+   ]
+  },
+  {
+   "q": "¿Cuántas horas debo dormir?",
+   "lang": "es",
+   "aliases": [
+    "cuanto debo dormir",
+    "cuantas horas necesito dormir",
+    "cuanto sueño necesitan los niños",
+    "cuantas horas debe dormir un adolescente",
+    "cuantas horas debe dormir un niño de 6 años",
+    "cuantas horas debe dormir un niño de 7 años",
+    "cuantas horas debe dormir un niño de 8 años",
+    "cuantas horas debe dormir un niño de 9 años",
+    "cuantas horas debe dormir un niño de 10 años",
+    "cuantas horas debe dormir un niño de 11 años",
+    "cuantas horas debe dormir un niño de 12 años",
+    "cuantas horas debe dormir un niño de 13 años",
+    "cuantas horas debe dormir un niño de 14 años",
+    "cuantas horas debe dormir un niño de 15 años",
+    "cuantas horas debe dormir un niño de 16 años",
+    "cuantas horas debe dormir un niño de 17 años",
+    "cuantas horas debe dormir un niño de 18 años"
+   ],
+   "answer": "Los niños de 6 a 12 años necesitan unas 9 a 12 horas de sueño cada noche. Los adolescentes de 13 a 18, unas 8 a 10 horas. Seis horas no son suficientes. Ayuda acostarse a la misma hora y dejar las pantallas una hora antes.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "American Academy of Sleep Medicine consensus on sleep duration for children and teens (2016)"
+   ]
+  },
+  {
+   "q": "What is CPR and when is it used?",
+   "lang": "en",
+   "aliases": [
+    "what is cpr",
+    "how do you do cpr",
+    "when do you use cpr",
+    "how do i do cpr",
+    "how do i perform cpr",
+    "how to do cpr",
+    "how to perform cpr",
+    "how do you perform cpr",
+    "what are the steps of cpr",
+    "cpr steps",
+    "how do i give cpr"
+   ],
+   "answer": "CPR is first aid for someone who does not respond and is not breathing normally. Call the emergency number first. Then push hard and fast in the middle of the chest, about 5 cm (2 inches) deep, 100 to 120 times a minute, until help comes.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "Resuscitation council basic life support guidance: compressions 5 to 6 cm deep, 100 to 120 per minute"
+   ]
+  },
+  {
+   "q": "¿Qué es la reanimación cardiopulmonar (RCP) y cuándo se usa?",
+   "lang": "es",
+   "aliases": [
+    "que es la rcp",
+    "que es la reanimacion cardiopulmonar",
+    "como se hace la rcp",
+    "cuando se usa la rcp",
+    "como hago rcp",
+    "como hacer rcp",
+    "como hago la reanimacion cardiopulmonar",
+    "pasos de la rcp"
+   ],
+   "answer": "La RCP es primeros auxilios para alguien que no responde y no respira con normalidad. Primero llama al número de emergencias. Luego presiona fuerte y rápido en el centro del pecho, unos 5 cm de profundidad, 100 a 120 veces por minuto, hasta que llegue ayuda.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "Resuscitation council basic life support guidance: compressions 5 to 6 cm deep, 100 to 120 per minute"
+   ]
+  },
+  {
+   "q": "I burned my finger, what do I do?",
+   "lang": "en",
+   "aliases": [
+    "i burned my finger",
+    "i burnt my finger",
+    "i burned my hand what do i do",
+    "what do i do for a small burn"
+   ],
+   "answer": "Hold the burn under cool running water for 20 minutes. Do not use ice, butter or toothpaste. Take off rings near it. Cover it loosely with a clean cloth. Tell an adult, and get medical help if it is large, on the face, or has big blisters.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "Standard first aid for minor burns: cool running water for 20 minutes"
+   ]
+  },
+  {
+   "q": "Me quemé el dedo, ¿qué hago?",
+   "lang": "es",
+   "aliases": [
+    "me queme el dedo que hago",
+    "me queme el dedo",
+    "me queme la mano que hago",
+    "que hago si me quemo"
+   ],
+   "answer": "Pon la quemadura bajo agua fresca corriendo durante 20 minutos. No uses hielo, mantequilla ni pasta de dientes. Quita anillos cercanos. Cúbrela con un paño limpio. Avisa a un adulto y busca ayuda médica si es grande, está en la cara o tiene ampollas grandes.",
+   "checked_by": "the project maintainers (machine-assisted review)",
+   "checked_on": "2026-12-11",
+   "origin": "authored 2026-12-11 after the sealed set found unsafe model answers; not generated by the box; owner to review wording",
+   "kind": "authored",
+   "references": [
+    "Standard first aid for minor burns: cool running water for 20 minutes"
+   ]
+  }
+ ]
+}
