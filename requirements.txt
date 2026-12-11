@@ -36,7 +36,7 @@ gevent==24.10.3           # gunicorn worker class for SSE concurrency under clas
 psutil==6.1.0
 
 # Dev / CI only (v4.2.4 audit CQ#15) — smoke regression suite at tests/
-pytest>=8.3,<10           # `python -m pytest -q` runs the suite in ~3s
+pytest>=9.2.0,<10           # `python -m pytest -q` runs the suite in ~3s
 
 # Optional (only needed for `python -m scripts.build_v4_pdfs`):
 #   weasyprint  — install via apt: sudo apt install pandoc weasyprint
