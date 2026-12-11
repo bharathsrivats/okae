@@ -14,7 +14,7 @@ sentence-transformers==3.3.1
 # forward, accept 2.6-2.9 on aarch64-py313, and 2.2-2.4 on x86_64-py311.
 torch>=2.2,<2.10          # transitive via sentence-transformers
 Pillow>=13.0,<14          # used by vision pipeline (image read/encode)
-numpy>=1.26,<3            # transitive via torch + chromadb; widened for py313 numpy 2.x
+numpy>=2.5.5,<3            # transitive via torch + chromadb; widened for py313 numpy 2.x
 faster-whisper==1.2.1
 av==18.1.0                # faster-whisper 1.2.1 passes av.open(metadata_errors=...), removed in
                           # PyAV 19.0.0: an unpinned fresh install (Box 2, 2026-11-03) got 19.0.2 and
