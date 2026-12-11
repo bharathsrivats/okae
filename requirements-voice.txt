@@ -1,2 +1,2 @@
 # Optional read-aloud add-on. piper-tts is GPL-3.0-or-later; skip it to avoid GPL Python code.
-piper-tts==1.4.2
+piper-tts==1.9.0
