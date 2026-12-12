@@ -1,0 +1,8 @@
+{# Branding overrides for the <head> — favicon and optional CSS overlay.
+   Templates include this AFTER the base stylesheet link so a partner
+   color overlay can win the cascade. The `brand` dict is populated
+   by `_inject_brand` in app/main.py. #}
+<link rel="icon" type="image/x-icon" href="{{ brand.favicon or '/static/favicon.ico' }}">
+{% if brand.css_overrides %}
+<link rel="stylesheet" href="{{ brand.css_overrides }}?v={{ brand.id }}">
+{% endif %}

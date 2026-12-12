@@ -1,0 +1,131 @@
+[Unit]
+Description=Open EdTech AI Kit - tutor web app
+Documentation=https://github.com/bharathsrivats/open-edtech-ai-kit
+After=network-online.target ollama.service okae-firstboot.service
+Wants=network-online.target ollama.service
+# v4.3 fleet-imaging — fail CLOSED on first-boot provisioning. okae-firstboot
+# generates this device's UNIQUE db.key and seeds the encrypted database on the
+# first boot of a flashed clone; without Requires= the app would start anyway
+# and, on a provisioning failure, run permanently unseeded (no teacher login,
+# empty DB) with no on-site way to notice or fix it. Requires+After makes the
+# tutor refuse to start until provisioning has succeeded. okae-firstboot only
+# drops its success sentinel on a clean run, so a failure retries next boot
+# rather than latching a half-provisioned device.
+Requires=okae-firstboot.service
+# Crash-loop recovery: without this, systemd's default start limit
+# (5 starts / 10s) + RestartSec below would latch the unit `failed`
+# PERMANENTLY after a boot-time crash-loop (Ollama not ready, corrupt WAL,
+# OOM storm) — leaving the tutor dark for the whole school day with no admin
+# to run `systemctl reset-failed`. Widen the window so it keeps retrying.
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+WorkingDirectory=@@REPO@@
+Environment=PYTHONPATH=@@REPO@@
+Environment=ANONYMIZED_TELEMETRY=False
+# Model cache lives inside the repo (setup.sh prefetches the embedder and the
+# Whisper models there). Without these two lines the app looks in ~/.cache, finds
+# nothing, and every grounded question fails offline with a Hugging Face error.
+Environment=HF_HOME=@@REPO@@
+Environment=HF_HUB_CACHE=@@REPO@@/hub
+# v4.2 audit fix (perf-critical): switched from `python -m app.main`
+# (Werkzeug dev server) to gunicorn-gevent for production. Dev server is
+# fine for ≤5 concurrent students but GIL-contends on SSE streaming under
+# classroom load. gevent gives proper coroutine concurrency for SSE;
+# --workers=1 keeps the in-process LRU caches (system prompt, embedder,
+# library_cache) valid across requests. Falls back to the dev server if
+# gunicorn isn't installed (offline / minimal install).
+# Wait (up to 30s) for Ollama to actually answer before we start, so the first
+# students after a power-cycle don't hit a cold backend. Non-blocking: proceeds
+# anyway after 30s (the app's own retry + circuit breaker cover the rest), so a
+# missing Ollama never wedges boot.
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do curl -fsS http://127.0.0.1:11434/api/version >/dev/null 2>&1 && exit 0; sleep 1; done; exit 0'
+ExecStart=/bin/sh -c 'if [ -x @@REPO@@/.venv/bin/gunicorn ]; then exec @@REPO@@/.venv/bin/gunicorn -c @@REPO@@/gunicorn.conf.py "app.main:app"; else exec @@REPO@@/.venv/bin/python -m app.main; fi'
+# Restart=always (not on-failure): combined with the StartLimit above, keep
+# retrying a boot-time crash-loop instead of latching `failed` forever.
+Restart=always
+RestartSec=5
+# The Pi's user runs the app; root only owns the install.
+# v4.2.5 audit Deploy#1+#2+#3 — the v4.2.4 L5 hardening pass was overly
+# aggressive: ProtectHome=read-only blocks the DB write at /home/pi/okae,
+# MemoryDenyWriteExecute breaks gevent + torch + ChromaDB JIT mmaps,
+# SystemCallFilter=@system-service blocks clone3 / sched_setaffinity that
+# gevent + sentence-transformers need on aarch64 glibc 2.36+. Reverted to
+# the protections that actually work alongside the Python ML stack and
+# explicitly allow-list the data + logs paths the app legitimately writes.
+# Optional EnvironmentFile lets the deployer add OKAE_* knobs without
+# editing this unit (see deploy/pi/README.md "Configuration knobs").
+# User=/Group= are rewritten by setup.sh to the actual install user (the Pi
+# Imager first-user may be any name, not 'pi'). The literals below are just a
+# safe default for a stock 'pi' image if the unit is ever installed by hand.
+User=pi
+Group=pi
+EnvironmentFile=-/etc/okae/tutor.env
+# Explicit allow-list for the only paths the app writes. ProtectHome=read-only
+# keeps the code, the textbooks and the home directory unwritable while
+# ReadWritePaths opens exactly three folders. ProtectHome=tmpfs does NOT work
+# here: on systemd 257 it hides the repo, so the namespace fails with status
+# 226 and the app never starts. Measured on a clean install 2026-11-03 against
+# ProtectHome=off: read-only passes every write and read check and is stricter.
+ProtectHome=read-only
+ReadWritePaths=@@REPO@@/data @@REPO@@/logs @@REPO@@/curriculum/uploads
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+# Kernel + cgroup tuning is off-limits to a web app — these don't break
+# Python and add real defense-in-depth.
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+# Lock down namespaces and ptrace so a compromised worker can't pivot.
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+# Network: only standard sockets — no raw, no Bluetooth, no NETLINK.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Architectures filter — denies 32-bit / x32 syscalls that aren't needed.
+SystemCallArchitectures=native
+# Drop all capabilities; the Pi userland app needs none.
+CapabilityBoundingSet=
+AmbientCapabilities=
+# v4.2.5 round-6 audit Sec#8 — additional hardening that doesn't
+# conflict with gevent / torch / ChromaDB (unlike the Memory and
+# SystemCallFilter knobs we had to revert in v4.2.4 L5):
+#  - PrivateDevices: hides /dev/mem, /dev/kmem, raw /dev/input devices
+#    (a compromised worker can't sniff a Pi-attached USB keyboard).
+#  - RemoveIPC: System V / POSIX IPC primitives created by the worker
+#    are removed when it exits (no leaks across restarts).
+#  - ProtectProc: /proc is invisible except to the worker's own pids.
+#  - ProcSubset=all: keep the non-pid /proc files (meminfo, cpuinfo)
+#    READABLE. ProcSubset=pid hid them, which broke two things on the Pi:
+#    (1) the memory-pressure monitor (psutil.virtual_memory() reads
+#    /proc/meminfo) logged "No such file" every 60s and never evicted the
+#    model under RAM pressure — the exact 8GB-Pi workload it exists for;
+#    (2) onnxruntime couldn't read /proc/cpuinfo and fell back to scalar
+#    math for the embedding model. ProtectProc=invisible still hides every
+#    OTHER process's /proc/<pid>, so this exposes only world-readable
+#    system-stat files, not process information.
+#  - UMask 0077: every file the worker writes is 0600 (logs, exports).
+PrivateDevices=true
+RemoveIPC=true
+ProtectProc=invisible
+ProcSubset=all
+UMask=0077
+# v4.2.5 Deploy#2 — MemoryDenyWriteExecute REMOVED. gevent uses CFFI
+# trampolines with W+X, torch JITs dispatch tables with mmap(PROT_W|PROT_X),
+# ChromaDB's HNSW lib does the same. Setting this kills the worker on
+# import. The remaining protections still block raw/cap escalation.
+# v4.2.5 Deploy#3 — SystemCallFilter REMOVED. @system-service excludes
+# resource-tuning syscalls (sched_setaffinity used by torch) AND the
+# clone3 path glibc 2.36+ uses for thread creation on aarch64; both
+# legitimate for our stack. Re-introducing this requires a per-version
+# allow-list test against `gunicorn -k gevent` + sentence-transformers.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Open EdTech AI Kit - Wi-Fi hotspot (hostapd + dnsmasq)
+After=network.target
+Before=network-online.target
+Wants=hostapd.service dnsmasq.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/sbin/ifdown wlan0
+ExecStart=/sbin/ifup wlan0
+ExecStart=/bin/systemctl restart hostapd
+ExecStart=/bin/systemctl restart dnsmasq
+ExecStop=/sbin/ifdown wlan0
+
+[Install]
+WantedBy=multi-user.target

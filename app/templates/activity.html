@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Activity &amp; Sign-in Log — {{ brand.title_suffix }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=polish44" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}?v=polish44" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <style>
+    body.app-activity { padding: var(--space-6); max-width: 1040px; margin: 0 auto;
+      background: transparent; color: var(--ink-900); min-height: 100vh; }
+    .act-top { display: flex; align-items: baseline; justify-content: space-between;
+      gap: var(--space-4); margin-bottom: var(--space-2); flex-wrap: wrap; }
+    .act-top h1 { margin: 0; font-size: 1.5em; }
+    .act-top a { color: var(--label-fg, var(--primary-700)); text-decoration: none; font-weight: 600;
+      display: inline-flex; align-items: center; min-height: 32px; }
+    .act-sub { color: var(--ink-500); margin: 0 0 var(--space-6); line-height: 1.5; }
+    .act-section { margin-bottom: var(--space-8); }
+    .act-section h2 { font-size: 1.1em; margin: 0 0 var(--space-3);
+      padding-bottom: var(--space-2); border-bottom: 2px solid var(--primary-700); }
+    table.act { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+    table.act th { text-align: left; padding: var(--space-2) var(--space-3);
+      color: var(--ink-500); font-weight: 600; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: var(--bg); }
+    table.act td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+    table.act tr:hover td { background: var(--surface-alt); }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.86em; font-weight: 600; }
+    .pill.teacher { background: rgba(125,100,39,0.18); color: var(--label-fg, var(--primary-700)); }
+    .pill.student { background: rgba(19,122,98,0.16); color: var(--label-fg, var(--primary-700)); }
+    .pill.action { background: var(--surface-alt); color: var(--ink-500); }
+    .muted { color: var(--ink-500); }
+    .scroll { max-height: 460px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: var(--radius-md); }
+    .empty { padding: var(--space-6); text-align: center; color: var(--ink-500); }
+  </style>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-activity">
+  <div class="act-top">
+    <h1>Activity &amp; Sign-in Log</h1>
+    <a href="/admin">&larr; Back to dashboard</a>
+  </div>
+  <p class="act-sub">The audit trail for this device — every sign-in (students and teachers),
+    every teacher action, and each student&rsquo;s usage. Separate from the teaching analytics.
+    All of it stays on this device; nothing leaves the Pi.</p>
+
+  <div class="act-section">
+    <h2>Student usage</h2>
+    <div class="scroll">
+      <table class="act" id="students-tbl">
+        <thead><tr><th>Student</th><th>Grade</th><th>Sessions today</th><th>Sessions total</th>
+          <th>Questions asked</th><th>Last signed in</th></tr></thead>
+        <tbody><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="act-section">
+    <h2>Sign-ins &amp; teacher actions</h2>
+    <div class="scroll">
+      <table class="act" id="events-tbl">
+        <thead><tr><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Detail</th><th>From (IP)</th></tr></thead>
+        <tbody><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script nonce="{{ csp_nonce }}">
+    function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function when(ts){ if(!ts) return '<span class="muted">never</span>'; return esc(ts); }
+    function rolePill(role){ const r = (role||"").toLowerCase();
+      const cls = r === "admin" ? "teacher" : (r === "student" ? "student" : "action");
+      const label = r === "admin" ? "teacher" : (r || "—");
+      return '<span class="pill '+cls+'">'+esc(label)+'</span>'; }
+
+    (async function () {
+      let data;
+      try {
+        const r = await fetch("/api/admin/activity-log");
+        if (r.status === 403) { window.location.href = "/admin"; return; }
+        data = await r.json();
+      } catch (e) { return; }
+
+      const sb = document.querySelector("#students-tbl tbody");
+      sb.innerHTML = (data.students && data.students.length) ? data.students.map(s =>
+        "<tr><td>"+esc(s.name)+"</td><td>"+esc(s.grade||"—")+"</td><td>"+(s.sessions_today||0)+
+        "</td><td>"+(s.sessions_total||0)+"</td><td>"+(s.questions_asked||0)+"</td><td>"+
+        when(s.last_login)+"</td></tr>").join("")
+        : '<tr><td colspan="6" class="empty">No students yet.</td></tr>';
+
+      const eb = document.querySelector("#events-tbl tbody");
+      eb.innerHTML = (data.events && data.events.length) ? data.events.map(e =>
+        "<tr><td class='muted'>"+when(e.created_at)+"</td><td>"+esc(e.actor_name||"—")+"</td><td>"+
+        rolePill(e.actor_role)+"</td><td><span class='pill action'>"+esc(e.action)+"</span></td><td class='muted'>"+
+        esc(e.target_name||"")+"</td><td class='muted'>"+esc(e.remote_addr||"")+"</td></tr>").join("")
+        : '<tr><td colspan="6" class="empty">No activity recorded yet.</td></tr>';
+    })();
+  </script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

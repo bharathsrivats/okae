@@ -1,0 +1,19 @@
+# Installed only on an encrypted build, by install_vault.sh (called by build_image.sh).
+# The teacher console's one way to root: replace the factory starter key. The tutor runs unprivileged under
+# NoNewPrivileges=true with an empty capability bounding set, so it cannot use sudo; it connects here instead.
+# Root-owned, group = the tutor's group (filled at install), mode 0660: no other local user can connect.
+# Each connection runs okae-vault-activate@.service, one at a time.
+[Unit]
+Description=OKAE: replace the factory starter key (teacher console request socket)
+Documentation=https://github.com/bharathsrivats/open-edtech-ai-kit/blob/main/docs/KEY_MANAGEMENT.md
+
+[Socket]
+ListenStream=/run/okae-vault-activate.sock
+SocketUser=root
+SocketGroup=@@APPGROUP@@
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+
+[Install]
+WantedBy=sockets.target

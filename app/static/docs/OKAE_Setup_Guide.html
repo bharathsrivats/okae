@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKAE Setup Guide</title>
+<style>
+  :root{
+    --night:#091411; --green:#0D6A55; --cream:#FAF7F1; --gold:#A98947;
+    --gold-soft:#E2D2A8; --ink:#10261F; --ink-2:#2F4A41; --dim:#5E756C;
+    --hair:#DDD5C3; --panel:#F1ECDF; --mist:#C9DDD4;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Avenir Next","Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
+  }
+  @page{ size:letter; margin:0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#D9D4C7; color:var(--ink); font-family:var(--sans);
+    font-size:9.6pt; line-height:1.48;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    width:8.5in; height:11in; margin:0.3in auto; background:var(--cream);
+    display:flex; flex-direction:column; overflow:hidden; position:relative;
+    box-shadow:0 10px 30px rgba(9,20,17,0.18);
+    page-break-after:always; break-after:page;
+  }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  .pad{ padding-left:0.72in; padding-right:0.72in; }
+  p{ margin:0; }
+
+  .label{
+    font-size:7pt; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold); margin:0 0 0.09in;
+  }
+  h2{
+    font-family:var(--serif); font-weight:400; font-size:17pt; line-height:1.15;
+    letter-spacing:-0.005em; margin:0 0 0.1in; color:var(--ink);
+  }
+  h3{ font-family:var(--sans); font-size:9.6pt; font-weight:700; margin:0 0 0.04in; color:var(--green); }
+
+  /* ---------- page 1 ---------- */
+  .hero{ background:var(--night); color:var(--cream); padding-top:0.46in; padding-bottom:0.4in; }
+  .mark{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:0.34in; }
+  .mark .name{ font-family:var(--serif); font-size:15pt; letter-spacing:0.22em; color:var(--cream); }
+  .mark .kind{ font-size:7pt; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); }
+  h1{
+    font-family:var(--serif); font-weight:400; font-size:35pt; line-height:1.06;
+    letter-spacing:-0.012em; margin:0 0 0.2in;
+  }
+  h1 em{ font-style:italic; color:var(--gold-soft); }
+  .deck{ font-size:12pt; line-height:1.5; color:var(--mist); max-width:6.2in; }
+  .deck b{ color:var(--cream); font-weight:600; }
+  .rule{ height:4px; background:var(--gold); }
+
+  .two{ display:flex; gap:0.5in; padding-top:0.28in; }
+  .two > div{ flex:1 1 0; }
+  .two p{ font-size:10.2pt; line-height:1.52; color:var(--ink-2); }
+  .src{ display:block; margin-top:0.06in; font-size:7.4pt; color:var(--dim); }
+
+  .how{ padding-top:0.2in; }
+  .diagram{ display:block; width:7.06in; height:1.86in; }
+
+  .gets{ display:flex; gap:0.34in; padding-top:0.16in; }
+  .gets > div{ flex:1 1 0; border-top:1.5pt solid var(--green); padding-top:0.11in; }
+  .gets ul, .safe ul, .limits ul{ list-style:none; margin:0; padding:0; }
+  .gets li{ font-size:9.1pt; line-height:1.42; color:var(--ink-2); padding-left:0.13in; position:relative; margin-bottom:0.045in; }
+  .gets li::before{ content:""; position:absolute; left:0; top:0.062in; width:4px; height:4px; background:var(--gold); border-radius:50px; }
+
+  .foot{
+    margin-top:auto; padding-top:0.12in; padding-bottom:0.3in;
+    display:flex; justify-content:space-between; font-size:7.2pt; letter-spacing:0.04em; color:var(--dim);
+  }
+  .foot b{ color:var(--ink); letter-spacing:0.14em; }
+
+  /* ---------- page 2 ---------- */
+  .top{ background:var(--green); color:var(--cream); padding-top:0.16in; padding-bottom:0.14in;
+        display:flex; justify-content:space-between; align-items:baseline; }
+  .top .name{ font-family:var(--serif); font-size:12pt; letter-spacing:0.22em; }
+  .top .kind{ font-size:7pt; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); }
+
+  .ed{ padding-top:0.22in; }
+  table{ border-collapse:collapse; width:7.06in; }
+  .ed th{
+    text-align:left; font-size:7pt; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--dim); padding:0 0.12in 0.06in 0; border-bottom:1pt solid var(--ink);
+  }
+  .ed td{ vertical-align:top; padding:0.052in 0.12in 0.052in 0; border-bottom:0.5pt solid var(--hair); font-size:9.1pt; line-height:1.4; color:var(--ink-2); }
+  .ed td.e{ font-family:var(--serif); font-size:17pt; line-height:1; color:var(--green); width:0.62in; padding-top:0.05in; }
+  .ed td.m{ width:0.72in; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .ed td.l{ width:1.75in; }
+  .ed .note{ font-size:8pt; color:var(--dim); margin-top:0.07in; }
+
+  .safe{ padding-top:0.19in; }
+  .safe .cols{ display:flex; gap:0.34in; }
+  .safe .cols > div{ flex:1 1 0; }
+  .safe p{ font-size:9.1pt; line-height:1.43; color:var(--ink-2); }
+
+  .pair{ display:flex; gap:0.34in; padding-top:0.19in; align-items:stretch; }
+  .results{ flex:1 1 0; border:1pt solid var(--gold); padding:0.15in 0.18in 0.14in; background:#FFFDF8; }
+  .results table{ width:auto; }
+  .results td{ padding:0.03in 0; font-size:9pt; color:var(--ink-2); border:0; }
+  .results td.k{ width:0.95in; font-weight:600; color:var(--ink); }
+  .results td.v{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:8.4pt; color:var(--green); }
+  .results .n{ margin-top:0.07in; padding-top:0.07in; border-top:0.5pt solid var(--hair); font-size:8.2pt; color:var(--dim); }
+  .results .n span{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; color:var(--green); }
+  .limits{ flex:1.25 1 0; background:var(--panel); padding:0.15in 0.2in 0.13in; }
+  .limits li{ font-size:9.1pt; line-height:1.42; color:var(--ink-2); margin-bottom:0.05in; padding-left:0.13in; position:relative; }
+  .limits li::before{ content:""; position:absolute; left:0; top:0.062in; width:4px; height:4px; background:var(--green); border-radius:50px; }
+  .limits li b{ color:var(--ink); font-weight:600; }
+
+  .ask{ margin-top:0.2in; background:var(--night); color:var(--mist); padding-top:0.22in; padding-bottom:0.22in; }
+  .ask a{ color:var(--cream); text-decoration:none; border-bottom:0.75pt solid var(--gold); }
+  .ask .label{ color:var(--gold-soft); }
+  .ask h2{ color:var(--cream); margin-bottom:0.12in; }
+  .ask .steps{ display:flex; gap:0.34in; }
+  .ask .steps > div{ flex:1 1 0; border-top:1pt solid var(--gold); padding-top:0.1in; }
+  .ask h3{ color:var(--cream); }
+  .ask p{ font-size:9.1pt; line-height:1.43; }
+  .ask .contact{ margin-top:0.15in; font-size:9.4pt; color:var(--cream); display:flex; justify-content:space-between; gap:0.3in; }
+  .ask .contact span.c{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; color:var(--gold-soft); }
+
+  @media print{
+    body{ background:var(--cream); }
+    .page{ margin:0; box-shadow:none; }
+  }
+
+  .hero{padding-top:0.3in;padding-bottom:0.24in}
+  .hero .mark{margin-bottom:0.14in}
+  .hero h1{font-size:25pt;margin:0 0 0.07in}
+  .hero .deck{font-size:10.4pt;max-width:none}
+  .sec{padding-top:0.22in}
+  .foot a{color:var(--green);text-decoration:none}
+  .sec p{font-size:9.6pt !important}
+  ol li{font-size:9.6pt !important}
+  .sec h2{font-size:15pt;margin-bottom:0.07in}
+  .sec p{font-size:9.3pt;line-height:1.42;color:var(--ink-2);margin-bottom:0.055in}
+  .sec a, .box a{color:var(--green);text-decoration:none;border-bottom:0.75pt solid var(--gold);overflow-wrap:anywhere}
+  .ed td{font-size:9pt}
+  .ed td.k{width:1.55in;font-weight:600;color:var(--ink)}
+  ol{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol li{counter-increment:s;position:relative;padding-left:0.27in;margin-bottom:0.05in;font-size:9.3pt;line-height:1.4;color:var(--ink-2)}
+  ol li::before{content:counter(s);position:absolute;left:0;top:0;width:0.17in;height:0.17in;border-radius:50%;background:var(--green);color:var(--cream);font-size:7.4pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+  li b,.sec p b{color:var(--ink);font-weight:600}
+  .split{display:flex;gap:0.26in}
+  .split > div{flex:1 1 0}
+  .split > figure{flex:1 1 0;margin:0}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:7.4pt;color:var(--dim);margin-top:0.04in;line-height:1.35}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:8.8pt;color:var(--ink);background:var(--panel);padding:0 3px;border-radius:3px;overflow-wrap:anywhere}
+  .addr{display:flex;gap:0.26in;margin:0.1in 0 0.08in}
+  .addr div{flex:1;border:1pt solid var(--gold);background:#FFFDF8;padding:0.09in 0.14in}
+  .addr span{display:block;font-size:7pt;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);margin-bottom:0.03in}
+  .addr strong{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5pt;color:var(--green);font-weight:600}
+  .ph{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--gold-soft);color:var(--ink);padding:0 3px;font-weight:700}
+  .box{margin:0.2in 0.72in 0;background:var(--panel);border-top:2pt solid var(--green);padding:0.14in 0.2in 0.09in}
+  .box dl{display:grid;grid-template-columns:1fr 1fr;gap:0.09in 0.26in;margin:0}
+  .box dt{font-weight:700;font-size:9.3pt;color:var(--ink)}
+  .box dd{margin:0;font-size:9pt;line-height:1.4;color:var(--ink-2)}
+  .small{font-size:8.2pt !important;color:var(--dim) !important}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="hero pad">
+    <div class="mark"><span class="name"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:1.3em;height:1.3em;vertical-align:-0.25em;margin-right:0.4em"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg>OKAE</span><span class="kind">Open Kit for AI in Education &nbsp;·&nbsp; Setup guide</span></div>
+    <h1>From parts to a working tutor.</h1>
+    <p class="deck">For teachers and partners. No programming. Four steps: <b>buy, fit the cooler, write the card, connect.</b> The finished box makes its own Wi-Fi and needs no internet in the classroom.</p>
+  </header>
+  <div class="rule"></div>
+
+  <div class="sec ed pad">
+    <p class="label">Step 1</p>
+    <h2>What to buy</h2>
+    <p><b>One order:</b> a Raspberry Pi 5 kit with power supply and active cooler, in the memory size of your edition.</p>
+    <table>
+      <thead><tr><th>Edition</th><th>What to choose</th></tr></thead>
+      <tbody>
+        <tr><td class="k">C1</td><td>Raspberry Pi 5, 8 GB, kit with power supply and active cooler</td></tr>
+        <tr><td class="k">C2</td><td>Raspberry Pi 5, 16 GB, kit with power supply and active cooler</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.08in"><b>A typical kit also has:</b> a 128 GB microSD card, a USB card reader, micro HDMI cables and a case. If the kit does not include the official Raspberry Pi 5 Active Cooler, order it separately.</p>
+    <p><b>Also needed:</b> a computer to write the card, and a phone or laptop to connect.</p>
+    <p class="small">Any Raspberry Pi 5 of the right memory with the official Active Cooler and 27 W USB-C supply works equally.</p>
+  </div>
+
+  <div class="sec pad">
+    <p class="label">Step 2</p>
+    <h2>Fit the Active Cooler, with the power off</h2>
+    <div class="split">
+      <div style="flex:1 1 0">
+      <p>The Active Cooler <b>replaces the kit's heat sink and fan</b>. Leave those two in their box.</p>
+      <ol>
+        <li><b>Unplug the power.</b> Work on a dry, non-metal table.</li>
+        <li><b>Peel the backing paper</b> off the thermal pads under the cooler.</li>
+        <li>Hold the cooler over the board so its <b>two white spring pins</b> line up with the two matching holes. The picture on its box shows which way round.</li>
+        <li><b>Press both pins down together</b>, evenly, until they click.</li>
+        <li>Plug the fan cable into the socket marked <b>FAN</b>. Push it fully down. If it resists, stop and check which way round it is.</li>
+        <li><b>Leave it on.</b> Removing it damages the pins and pads.</li>
+      </ol>
+      <p style="margin-top:0.08in"><b>The kit's case:</b> the board goes into it with the Active Cooler fitted, and the lid closes. Leave the case's own fan unplugged, because the Active Cooler uses the board's one fan socket.</p>
+      </div>
+      <figure><svg viewBox="0 0 300 214" role="img" aria-label="Top view of a Raspberry Pi 5. The Active Cooler sits over the middle of the board, held by two spring pins at opposite corners. Its cable plugs into the connector labelled FAN.">
+<rect x="14" y="30" width="262" height="166" rx="10" fill="#0D6A55"/>
+<g fill="#E2D2A8"><circle cx="28" cy="44" r="4.5"/><circle cx="222" cy="44" r="4.5"/><circle cx="28" cy="182" r="4.5"/><circle cx="222" cy="182" r="4.5"/></g>
+<rect x="44" y="35" width="150" height="14" rx="2" fill="#091411"/>
+<g fill="#F1ECDF" stroke="#10261F" stroke-width="1"><rect x="238" y="42" width="48" height="40" rx="2"/><rect x="238" y="90" width="48" height="40" rx="2"/><rect x="236" y="140" width="50" height="46" rx="2"/><rect x="40" y="186" width="30" height="16" rx="3"/></g>
+<path d="M60 62h140v26l-14 14v52h-62l-26 24H60z" fill="#DDD5C3" stroke="#10261F" stroke-width="1.4"/>
+<g stroke="#A98947" stroke-width="2"><path d="M68 72v92M76 72v92M84 72v92M92 72v86M100 72v80"/></g>
+<rect x="108" y="70" width="76" height="76" rx="4" fill="#FAF7F1" stroke="#10261F" stroke-width="1.2"/>
+<circle cx="146" cy="108" r="29" fill="#091411"/><circle cx="146" cy="108" r="12" fill="#2F4A41"/>
+<g fill="#FAF7F1" stroke="#10261F" stroke-width="1.6"><circle cx="60" cy="176" r="8"/><circle cx="200" cy="62" r="8"/></g>
+<path d="M180 72C196 40 214 44 224 58" fill="none" stroke="#A98947" stroke-width="3"/>
+<rect x="216" y="57" width="17" height="11" rx="2" fill="#FAF7F1" stroke="#10261F" stroke-width="1.2"/>
+<g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#10261F">
+<text x="14" y="14" font-weight="700">1  Spring pin</text><text x="206" y="14" font-weight="700">2  Plug into FAN</text>
+<text x="78" y="212">power (unplugged)</text><text x="112" y="212" fill="none"></text></g>
+<path d="M62 20L196 56M30 20L56 168M244 18L226 56" stroke="#A98947" stroke-width="1" fill="none"/>
+</svg>
+        <figcaption>Top view, schematic, not to scale. Official instructions: <a href="https://datasheets.raspberrypi.com/cooling/raspberry-pi-active-cooler-product-brief.pdf">Raspberry Pi Active Cooler product brief</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer class="foot pad"><span><b>OKAE</b> &nbsp;Open Kit for AI in Education &nbsp;·&nbsp; <a href="https://github.com/bharathsrivats/okae">github.com/bharathsrivats/okae</a></span><span>Setup guide &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; 1 of 2</span></footer>
+</section>
+
+<section class="page">
+  <header class="top pad"><span class="name"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:1.3em;height:1.3em;vertical-align:-0.25em;margin-right:0.4em"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg>OKAE</span><span class="kind">Write the card &nbsp;·&nbsp; First start &nbsp;·&nbsp; Help</span></header>
+
+  <div class="sec pad">
+    <p class="label">Step 3</p>
+    <h2>Write the card, on your computer</h2>
+    <p>Card image: <a href="https://github.com/bharathsrivats/okae/releases/tag/v1.0-c1">github.com/bharathsrivats/okae/releases/tag/v1.0-c1</a>. It comes in five parts. Download <code>okae-c1.img.xz.part-01</code> to <code>part-05</code>, <code>SHA256SUMS-parts.txt</code> and <code>okae-c1.img.xz.sha256</code> into one folder. Do not unzip anything.</p>
+    <p><b>Join and check</b> (every check must say OK, or on Windows show the same number as the .sha256 file). Mac or Linux, in Terminal: <code>shasum -a 256 -c SHA256SUMS-parts.txt</code>, then <code>cat okae-c1.img.xz.part-0* &gt; okae-c1.img.xz</code>, then <code>shasum -a 256 -c okae-c1.img.xz.sha256</code>. Windows, in Command Prompt: <code>copy /b okae-c1.img.xz.part-01+okae-c1.img.xz.part-02+okae-c1.img.xz.part-03+okae-c1.img.xz.part-04+okae-c1.img.xz.part-05 okae-c1.img.xz</code>, then <code>certutil -hashfile okae-c1.img.xz SHA256</code>.</p>
+    <ol>
+      <li>Install <b>Raspberry Pi Imager</b> from <a href="https://www.raspberrypi.com/software/">raspberrypi.com/software</a> and open it.</li>
+      <li>Put the microSD card in the reader and plug it into the computer. <b>Everything on the card will be erased</b>, including any system the kit put there.</li>
+      <li><b>Device:</b> choose Raspberry Pi 5.</li>
+      <li><b>OS:</b> scroll to the bottom, choose <b>Use custom</b>, and pick the joined file <code>okae-c1.img.xz</code> (leave it compressed).</li>
+      <li><b>Storage:</b> choose the microSD card. Check the name and size.</li>
+      <li><b>Customisation:</b> change nothing. If the screen appears, choose <b>Skip customisation</b>.</li>
+      <li><b>Write</b>, then confirm. Wait for writing and checking to finish, then <b>eject</b> the card.</li>
+    </ol>
+    <p class="small" style="margin-top:0.04in">Official help: <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">getting started</a> and <a href="https://www.raspberrypi.com/documentation/computers/imager.html">Raspberry Pi Imager</a>.</p>
+  </div>
+
+  <div class="sec pad">
+    <p class="label">Step 4</p>
+    <h2>First start and connecting</h2>
+    <ol>
+      <li>With the power unplugged, push the card into the slot on the Pi. Then plug in the power.</li>
+      <li><b>Wait a few minutes.</b> The first start sets the box up and makes its own keys. Do not unplug it.</li>
+      <li>On a phone or laptop, join the box's Wi-Fi. <b>Name and password: the file <code>OKAE-CREDENTIALS.txt</code>, which the box writes to the card's boot drive at first start</b> (unplug, then read it on a computer). A "no internet" warning is expected.</li>
+      <li>Open a web browser and type the address in full.</li>
+      <li><b>Activate.</b> A red banner shows until the school sets its own passphrase, and the teacher console stays locked until then. Type the passphrase twice, tick the acknowledgement and write down the 69-character recovery key, shown once.</li>
+      <li><b>After every restart</b> the box shows a locked page. Type the passphrase and the tutor opens in about 20 seconds, with student data intact.</li>
+    </ol>
+    <div class="addr">
+      <div><span>Everyone</span><strong>http://192.168.4.1:3000</strong></div>
+      <div><span>Teachers</span><strong>http://192.168.4.1:3000/admin</strong></div>
+    </div>
+    <p><b>Teachers, first time:</b> sign in as <code>teacher</code> with the password from <code>OKAE-CREDENTIALS.txt</code>, set your own password when asked (at least 12 characters, with a letter and a number) and keep it safe, because the box cannot email a reset. Then enter your school's help lines under <b>Safety contacts</b>. Sign-up starts closed: turn on <b>New student signups</b> for your class. The library is empty unless your image includes a curriculum. <b>Textbook only</b> starts on for every student: the tutor answers from the textbooks and declines otherwise.</p>
+  </div>
+
+  <div class="box">
+    <p class="label">If something does not work</p>
+    <dl>
+      <div><dt>The box's Wi-Fi is not in the list</dt><dd>Wait a few minutes after power-on, then refresh the list. On the very first start, wait longer.</dd></div>
+      <div><dt>The page does not open</dt><dd>Check you are on the box's Wi-Fi, not mobile data. Type the address with <code>http://</code> and <code>:3000</code>.</dd></div>
+      <div><dt>Answers are very slow</dt><dd>A textbook answer is careful and slow: its first word takes about 20 to 100 seconds (measured on the 8 GB reference box). A question that starts with <code>#fast</code> begins in about 5 to 18 seconds, skips the textbook search and can be wrong. The first new question takes longest. If answers are slower still, check that the fan can run and nothing covers it.</dd></div>
+      <div><dt>The box seems stuck</dt><dd>Unplug it, wait 10 seconds, plug it in again and wait a few minutes.</dd></div>
+    </dl>
+  </div>
+  <footer class="foot pad"><span><b>OKAE</b> &nbsp;Open Kit for AI in Education &nbsp;·&nbsp; <a href="https://github.com/bharathsrivats/okae">github.com/bharathsrivats/okae</a></span><span>Setup guide &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; 2 of 2</span></footer>
+</section>
+</body>
+</html>

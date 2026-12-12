@@ -1,0 +1,19 @@
+<!-- OKAE evergreen mark — 3 stacked tiers + gold trunk. Default brand. -->
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="brand-mark-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="currentColor" stop-opacity="1"/>
+      <stop offset="100%" stop-color="currentColor" stop-opacity="0.78"/>
+    </linearGradient>
+  </defs>
+  <path d="M 20 4
+           L 27 13 L 23 13
+           L 30 22 L 25 22
+           L 33 32 L 7 32
+           L 15 22 L 10 22
+           L 17 13 L 13 13 Z"
+        fill="url(#brand-mark-grad)"
+        stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"
+        stroke-opacity="0.4"/>
+  <rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#a98947"/>
+</svg>

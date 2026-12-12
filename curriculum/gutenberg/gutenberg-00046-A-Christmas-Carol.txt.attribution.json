@@ -1,0 +1,15 @@
+{
+  "title": "A Christmas Carol",
+  "author": "Charles Dickens",
+  "source": "Project Gutenberg",
+  "publisher": "Project Gutenberg",
+  "license": "Public Domain (U.S.)",
+  "license_short": "Public Domain",
+  "source_url": "https://www.gutenberg.org/ebooks/46",
+  "pdf_url": "https://www.gutenberg.org/cache/epub/46/pg46.txt",
+  "subjects": [
+    "literature",
+    "english"
+  ],
+  "language": "English"
+}

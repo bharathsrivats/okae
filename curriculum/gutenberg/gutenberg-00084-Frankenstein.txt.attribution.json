@@ -1,0 +1,15 @@
+{
+  "title": "Frankenstein",
+  "author": "Mary Shelley",
+  "source": "Project Gutenberg",
+  "publisher": "Project Gutenberg",
+  "license": "Public Domain (U.S.)",
+  "license_short": "Public Domain",
+  "source_url": "https://www.gutenberg.org/ebooks/84",
+  "pdf_url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+  "subjects": [
+    "literature",
+    "english"
+  ],
+  "language": "English"
+}

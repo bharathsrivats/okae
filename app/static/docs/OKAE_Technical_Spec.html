@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OKAE Technical Specification</title>
+<!-- OKAE Technical Specification, version 1.0. Source of the PDF: weasyprint OKAE_Technical_Spec.html OKAE_Technical_Spec.pdf
+     Numbers and claims come from FACTS-1211.md. Cells still to be filled carry class="pending" and a data-pending name. -->
+<style>
+:root{
+  --night:#091411; --green:#0D6A55; --cream:#FAF7F1; --gold:#A98947; --gold-ink:#7D6427;
+  --gold-soft:#E2D2A8; --ink:#10261F; --ink-2:#2F4A41; --dim:#5E756C;
+  --hair:#DDD5C3; --panel:#F1ECDF; --mist:#C9DDD4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
+  --mono:Menlo,"SF Mono",Consolas,monospace;
+}
+@page{
+  size:Letter; margin:0.74in 0.72in 0.7in 0.72in; background:var(--cream);
+  @top-left{ content:"OKAE  ·  TECHNICAL SPECIFICATION"; font-family:var(--sans); font-size:6.6pt; letter-spacing:0.14em; color:var(--dim); font-weight:600; }
+  @top-right{ content:string(part); font-family:var(--serif); font-style:italic; font-size:8pt; color:var(--green); }
+  @bottom-left{ content:"Version 1.0  ·  December 2026"; font-family:var(--sans); font-size:6.8pt; color:var(--dim); }
+  @bottom-right{ content:counter(page) " of " counter(pages); font-family:var(--sans); font-size:6.8pt; color:var(--dim); }
+}
+@page :first{ margin:0; @top-left{content:none} @top-right{content:none} @bottom-left{content:none} @bottom-right{content:none} }
+*{ box-sizing:border-box; }
+html{ font-family:var(--sans); font-size:9.2pt; line-height:1.42; color:var(--ink); }
+body{ margin:0; }
+p{ margin:0 0 5.5pt; }
+a{ color:var(--green); text-decoration:none; }
+strong{ font-weight:600; }
+code{ font-family:var(--mono); font-size:0.86em; color:var(--ink-2); background:rgba(13,106,85,0.07); padding:0 2pt; border-radius:2pt; }
+pre{ font-family:var(--mono); font-size:7.4pt; line-height:1.4; background:var(--panel); border:0.5pt solid var(--hair); border-left:2pt solid var(--green);
+     border-radius:3pt; padding:5pt 8pt; margin:3pt 0 7pt; white-space:pre-wrap; break-inside:avoid; color:var(--ink); }
+pre code{ background:none; padding:0; font-size:inherit; }
+
+/* cover */
+.cover{ background:var(--night); color:var(--cream); padding:0.7in 0.72in 0.62in; }
+.cover .mark{ display:flex; justify-content:space-between; align-items:baseline; }
+.cover .name{ font-family:var(--serif); font-size:15pt; letter-spacing:0.22em; }
+.cover .kind{ font-size:7pt; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); }
+.cover .eyebrow{ margin-top:1.5in; font-size:7.6pt; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.cover h1{ font-family:var(--serif); font-weight:400; font-size:36pt; line-height:1.05; margin:0.1in 0 0.12in; }
+.cover .lede{ font-family:var(--serif); font-style:italic; font-size:12pt; line-height:1.4; color:var(--mist); max-width:5.6in; margin:0; }
+.cover .by{ margin-top:0.6in; font-size:8pt; color:var(--mist); letter-spacing:0.02em; }
+.cover .by b{ color:var(--cream); font-weight:600; }
+.front{ padding:0.36in 0.72in 0; }
+.tiles{ display:flex; gap:0.14in; margin-bottom:0.22in; }
+.tile{ flex:1; border-top:2pt solid var(--gold); background:var(--panel); padding:7pt 9pt 8pt; }
+.tile .n{ font-family:var(--serif); font-size:17pt; line-height:1.1; color:var(--green); }
+.tile .l{ font-size:7.4pt; color:var(--ink-2); line-height:1.35; margin-top:2pt; }
+.fronthead{ font-size:7pt; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-ink); margin:0 0 5pt; }
+.toc{ columns:2; column-gap:0.34in; margin:0 0 0.2in; padding:0; list-style:none; }
+.toc li{ break-inside:avoid; margin:0 0 6.5pt; }
+.toc .p{ font-family:var(--serif); font-size:11pt; color:var(--green); display:block; }
+.toc .p a{ color:var(--green); }
+.toc .p a::after{ content:leader(' . ') target-counter(attr(href), page); font-family:var(--sans); font-size:7.6pt; color:var(--dim); }
+.toc .s{ font-size:7.6pt; color:var(--dim); line-height:1.4; display:block; }
+.reading{ border:0.5pt solid var(--hair); border-left:2pt solid var(--gold); background:var(--panel); padding:7pt 10pt; font-size:8.2pt; color:var(--ink-2); }
+
+/* structure */
+main{ display:block; }
+h1.part{ string-set:part attr(data-run); break-after:avoid; margin:20pt 0 9pt; padding:9pt 12pt 10pt; background:var(--night); color:var(--cream);
+         font-family:var(--serif); font-weight:400; font-size:19pt; line-height:1.15; border-radius:3pt; }
+h1.part:first-child{ margin-top:0; }
+h1.part .no{ display:block; font-family:var(--sans); font-size:6.8pt; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2pt; }
+h1.part .sub{ display:block; font-family:var(--sans); font-size:8pt; color:var(--mist); margin-top:3pt; line-height:1.4; }
+h2{ font-family:var(--serif); font-weight:400; font-size:13.4pt; line-height:1.2; color:var(--green); margin:13pt 0 5pt; padding-top:5pt; border-top:0.6pt solid var(--hair); break-after:avoid; }
+h2 .no{ font-family:var(--sans); font-size:8pt; font-weight:700; color:var(--gold-ink); margin-right:6pt; letter-spacing:0.04em; }
+h1.part + h2{ border-top:none; padding-top:0; margin-top:8pt; }
+h3{ font-size:9.4pt; font-weight:700; color:var(--ink); margin:9pt 0 3pt; break-after:avoid; }
+h3 .no{ color:var(--gold-ink); margin-right:5pt; font-weight:700; }
+h4{ font-size:8.4pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-ink); margin:8pt 0 3pt; break-after:avoid; }
+ul,ol{ margin:0 0 6pt; padding-left:13pt; }
+li{ margin:0 0 2.2pt; }
+ul li::marker{ color:var(--gold); }
+.cols{ columns:2; column-gap:0.3in; }
+.cols p{ orphans:3; widows:3; }
+.cols h4{ break-after:avoid; }
+.tight li{ margin-bottom:1pt; }
+
+/* tables */
+table{ width:100%; border-collapse:collapse; margin:4pt 0 8pt; font-size:8pt; line-height:1.36; }
+thead{ display:table-header-group; }
+th{ text-align:left; font-size:6.7pt; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--green);
+    border-top:1pt solid var(--green); border-bottom:0.6pt solid var(--green); padding:3.5pt 6pt 3pt 0; vertical-align:bottom; }
+td{ padding:3.2pt 6pt 3.2pt 0; border-bottom:0.5pt solid var(--hair); vertical-align:top; }
+tr{ break-inside:avoid; }
+table.keep{ break-inside:avoid; }
+td.k{ font-weight:600; color:var(--ink); white-space:nowrap; }
+td.kk{ font-weight:600; color:var(--ink); }
+td code, th code{ font-size:0.9em; }
+td.c, th.c{ text-align:center; }
+table.set td:first-child{ white-space:nowrap; }
+table.set td:first-child code{ background:none; padding:0; color:var(--green); font-weight:600; }
+.pending{ color:var(--gold-ink); font-style:italic; background:#FBF3DC; }
+td.pending{ padding-left:5pt; }
+
+/* results card */
+.card{ border:0.8pt solid var(--green); border-radius:4pt; padding:8pt 11pt 7pt; margin:5pt 0 8pt; background:#FFFFFF; break-inside:avoid; }
+.card .ct{ font-size:6.8pt; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-ink); margin-bottom:2pt; }
+.card table{ margin:2pt 0 4pt; }
+.card .foot{ font-size:7.5pt; color:var(--dim); margin:0; }
+.bar{ display:inline-block; height:5pt; background:var(--green); border-radius:1pt; vertical-align:middle; margin-left:5pt; }
+.bar.g{ background:var(--gold); }
+table.grid td{ height:11pt; border-right:0.5pt solid var(--hair); } table.grid th.ed{ border-bottom:0.5pt solid var(--hair); }
+.num{ display:inline-block; width:15pt; font-weight:600; font-variant-numeric:tabular-nums; }
+
+/* callouts, figures, steps */
+.note,.warn{ border:0.5pt solid var(--hair); border-left:2pt solid var(--green); background:var(--panel); padding:5.5pt 9pt; margin:4pt 0 8pt; font-size:8.3pt; break-inside:avoid; }
+.warn{ border-left-color:var(--gold); background:#FBF3DC; }
+.note b:first-child,.warn b:first-child{ color:var(--green); }
+.warn b:first-child{ color:var(--gold-ink); }
+.note p:last-child,.warn p:last-child{ margin-bottom:0; }
+figure{ margin:6pt 0 9pt; break-inside:avoid; }
+figure svg{ display:block; }
+figcaption{ font-size:7.5pt; color:var(--dim); margin-top:3.5pt; }
+figcaption b{ color:var(--ink-2); font-weight:700; }
+ol.steps{ list-style:none; counter-reset:step; padding-left:0; margin:3pt 0 8pt; }
+ol.steps > li{ counter-increment:step; position:relative; padding:0 0 0 21pt; margin:0 0 5pt; break-inside:avoid; }
+ol.steps > li::before{ content:counter(step); position:absolute; left:0; top:0.2pt; width:13.5pt; height:13.5pt; border-radius:50%; background:var(--green);
+  color:#fff; font-size:7.4pt; font-weight:700; text-align:center; line-height:13.5pt; }
+ol.steps > li > b:first-child{ color:var(--ink); }
+ol.steps pre{ margin:3pt 0 2pt; }
+ol.steps.go{ counter-reset:none; }
+.who{ display:inline-block; font-size:6.4pt; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#fff; background:var(--gold); border-radius:6pt; padding:0.5pt 5pt; margin-left:4pt; vertical-align:1pt; }
+.who.t{ background:var(--green); }
+.small{ font-size:8pt; color:var(--ink-2); }
+.end{ margin-top:14pt; padding-top:6pt; border-top:0.6pt solid var(--hair); font-size:7.8pt; color:var(--dim); }
+@media screen{ body{ max-width:8.5in; margin:0 auto; background:var(--cream); } main{ padding:0 0.72in 0.6in; } }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="mark"><span class="name">OKAE</span><span class="kind">Open Kit for AI in Education</span></div>
+  <div class="eyebrow">Reference architecture</div>
+  <h1>Technical Specification</h1>
+  <p class="lede">An offline classroom tutor on a single-board computer: what it is, how it answers, how it is built, and how to deploy it.</p>
+  <div class="by"><b>Bharath G. Srivats</b> &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Apache License 2.0 &nbsp;·&nbsp; github.com/bharathsrivats/okae</div>
+</section>
+<section class="front">
+  <div class="tiles">
+    <div class="tile"><div class="n">4 editions</div><div class="l">A and B carry the full library. C1 and C2 carry the open library that anyone may copy.</div></div>
+    <div class="tile"><div class="n">2,378,343</div><div class="l">passages in the full library. The open library holds 662,641, about 28%.</div></div>
+    <div class="tile"><div class="n">No internet</div><div class="l">The box makes its own classroom Wi-Fi. Nothing leaves it.</div></div>
+    <div class="tile"><div class="n">Book, page</div><div class="l">Careful answers come from approved textbooks and show their source.</div></div>
+  </div>
+  <p class="fronthead">Contents</p>
+  <ul class="toc">
+    <li><span class="p"><a href="#p1">1 &nbsp;At a glance</a></span><span class="s">What it is, editions, hardware, models, results card, measured speed</span></li>
+    <li><span class="p"><a href="#p2">2 &nbsp;How it answers</a></span><span class="s">Careful, fast, the Textbook only switch, instant paths, the answer flow</span></li>
+    <li><span class="p"><a href="#p3">3 &nbsp;Architecture</a></span><span class="s">The box, its Wi-Fi, services, memory, library, encryption, safety layers, gates, scheduling</span></li>
+    <li><span class="p"><a href="#p4">4 &nbsp;Configuration reference</a></span><span class="s">Edition overlays, runtime, per-turn budget, feature and gate switches, files</span></li>
+    <li><span class="p"><a href="#p5">5 &nbsp;The manual</a></span><span class="s">Starter pack build, activation, curriculum deployment, backup, troubleshooting</span></li>
+    <li><span class="p"><a href="#p6">6 &nbsp;Method, limits, licences, privacy</a></span><span class="s">How the numbers were measured and what they do not show</span></li>
+  </ul>
+  <div class="reading"><b>How to read this document.</b> Parts 1 and 2 need no technical background. Part 3 explains the design and keeps the full engineering detail. Part 4 is a lookup reference. Part 5 is a manual with numbered steps. Every measured number is in Part 1 and its method is in Part 6; a number inside a settings table is a configuration value, not a measurement. Cells marked <span class="pending">being measured</span> are filled when the run is complete.</div>
+</section>
+
+<main>
+<h1 class="part" id="p1" data-run="1  At a glance" style="break-before:page"><span class="no">Part 1</span>At a glance<span class="sub">What OKAE is, the four editions, what to buy, which models run, and what has been measured.</span></h1>
+
+<h2 id="s11"><span class="no">1.1</span>What OKAE is</h2>
+<p>OKAE is a purpose-built AI tutor in a box the size of a small single-board computer, a Raspberry Pi 5. It is a reference architecture: open code, a documented build, and measured results that a deployer can reproduce.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 126" width="100%" role="img" aria-label="The OKAE box makes its own Wi-Fi and serves any browser, with no internet link" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="126" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><rect x="18" y="13" width="176" height="100" rx="6" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="30" y="33" font-size="6.2" fill="#E2D2A8" font-weight="700" text-anchor="start" letter-spacing="1.2">THE OKAE BOX</text><text x="30" y="47" font-size="8.4" fill="#FAF7F1" font-weight="600" text-anchor="start">Raspberry Pi 5, one application</text><circle cx="33" cy="59.5" r="1.4" fill="#A98947"/><text x="39" y="62" font-size="6.9" fill="#C9DDD4" font-weight="400" text-anchor="start">Tutor model, held in memory</text><circle cx="33" cy="70.5" r="1.4" fill="#A98947"/><text x="39" y="73" font-size="6.9" fill="#C9DDD4" font-weight="400" text-anchor="start">Textbook library with book and page</text><circle cx="33" cy="81.5" r="1.4" fill="#A98947"/><text x="39" y="84" font-size="6.9" fill="#C9DDD4" font-weight="400" text-anchor="start">Safety checks written in code</text><circle cx="33" cy="92.5" r="1.4" fill="#A98947"/><text x="39" y="95" font-size="6.9" fill="#C9DDD4" font-weight="400" text-anchor="start">Teacher console and alerts</text><circle cx="33" cy="103.5" r="1.4" fill="#A98947"/><text x="39" y="106" font-size="6.9" fill="#C9DDD4" font-weight="400" text-anchor="start">Student records, encrypted on the card</text><circle cx="236" cy="42" r="2.6" fill="#0D6A55"/><path d="M 243.1 34.9 A 10 10 0 0 1 243.1 49.1" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><path d="M 228.9 34.9 A 10 10 0 0 0 228.9 49.1" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><path d="M 249.4 28.6 A 19 19 0 0 1 249.4 55.4" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><path d="M 222.6 28.6 A 19 19 0 0 0 222.6 55.4" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><path d="M 255.8 22.2 A 28 28 0 0 1 255.8 61.8" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><path d="M 216.2 22.2 A 28 28 0 0 0 216.2 61.8" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"/><text x="258" y="82" font-size="8.2" fill="#0D6A55" font-weight="700" text-anchor="middle">Its own Wi-Fi</text><text x="258" y="91" font-size="6.0" fill="#5E756C" font-weight="400" text-anchor="middle">WPA2, devices isolated from each other</text><rect x="322" y="18" width="30" height="52" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="337" y="82" font-size="6.6" fill="#2F4A41" font-weight="600" text-anchor="middle">Phone</text><rect x="366" y="18" width="46" height="52" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="389" y="82" font-size="6.6" fill="#2F4A41" font-weight="600" text-anchor="middle">Tablet</text><rect x="426" y="24" width="58" height="38" rx="3" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><rect x="418" y="64" width="74" height="5" rx="2" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="455" y="82" font-size="6.6" fill="#2F4A41" font-weight="600" text-anchor="middle">Laptop</text><line x1="327" y1="28" x2="347.0" y2="28" stroke="#C9DDD4" stroke-width="2.2"/><line x1="327" y1="35" x2="343.4" y2="35" stroke="#C9DDD4" stroke-width="2.2"/><line x1="327" y1="42" x2="339.8" y2="42" stroke="#C9DDD4" stroke-width="2.2"/><line x1="371" y1="28" x2="407.0" y2="28" stroke="#C9DDD4" stroke-width="2.2"/><line x1="371" y1="35" x2="400.52" y2="35" stroke="#C9DDD4" stroke-width="2.2"/><line x1="371" y1="42" x2="394.04" y2="42" stroke="#C9DDD4" stroke-width="2.2"/><line x1="432" y1="32" x2="478.0" y2="32" stroke="#C9DDD4" stroke-width="2.2"/><line x1="432" y1="39" x2="469.72" y2="39" stroke="#C9DDD4" stroke-width="2.2"/><line x1="432" y1="46" x2="461.44" y2="46" stroke="#C9DDD4" stroke-width="2.2"/><text x="403" y="97" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">Any browser. No app to install.</text><text x="403" y="107" font-size="6.5" fill="#5E756C" font-weight="400" text-anchor="middle">Students sign in with a name and a PIN.</text><rect x="210" y="98" width="96" height="16" rx="8" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="258" y="108.8" font-size="6.8" fill="#7D6427" font-weight="700" text-anchor="middle">No internet link at all</text></svg><figcaption><b>Figure 1.</b> One box serves a classroom. Students and the teacher use the browser they already have.</figcaption></figure>
+<div class="cols">
+<ul>
+  <li><b>One application, nothing else.</b> The box runs only the tutor. There is no general-purpose desktop for a student to wander in, no app store and no browser to the internet.</li>
+  <li><b>No internet at all.</b> The box makes its own classroom Wi-Fi. Students join with any phone, tablet or laptop browser. Nothing leaves the box, so there is nothing online to leak or expose.</li>
+  <li><b>Answers from approved textbooks.</b> A careful answer is written from textbook passages and shows the book and the page. A Textbook only switch keeps the tutor to the textbooks.</li>
+  <li><b>An encrypted card.</b> The card is encrypted: a lost or stolen box does not give up student data without the school's key. Student records are also kept in an AES-256 encrypted database (section 3.7).</li>
+  <li><b>Low power.</b> The box runs from a small USB-C supply.</li>
+  <li><b>Safety and the teacher.</b> Fixed safety replies are written in code, not left to the model, and the teacher has a console with alerts, the class roster and backups.</li>
+</ul>
+</div>
+
+<h2 id="s12"><span class="no">1.2</span>Editions</h2>
+<p>One codebase, four editions. An edition is a small settings overlay, so a fix made once reaches all four.</p>
+<table class="keep">
+<thead><tr><th style="width:8%">Edition</th><th style="width:19%">Box</th><th style="width:19%">Tutor model</th><th style="width:10%">Library</th><th style="width:10%">Passages</th><th style="width:9%">Share</th><th>Who it is for</th></tr></thead>
+<tbody>
+<tr><td class="k">A</td><td>Raspberry Pi 5, 8 GB</td><td><code>granite4.2:3b</code></td><td>Full library</td><td>2,378,343</td><td>100%</td><td>A full-curriculum classroom box; suits lower grades</td></tr>
+<tr><td class="k">B</td><td>Raspberry Pi 5, 16 GB</td><td><code>gemma4:e4b</code> (Q4_K_M)</td><td>Full library</td><td>2,378,343</td><td>100%</td><td>Recommended: 16 GB of RAM and a larger model give higher accuracy and better answer quality; suits higher grades</td></tr>
+<tr><td class="k">C1</td><td>Raspberry Pi 5, 8 GB</td><td>Same model as A</td><td>Open library</td><td>662,641</td><td>About 28%</td><td>Anyone: the starter pack, free to copy and pass on</td></tr>
+<tr><td class="k">C2</td><td>Raspberry Pi 5, 16 GB</td><td>Same model as B</td><td>Open library</td><td>662,641</td><td>About 28%</td><td>C1 with the larger model</td></tr>
+</tbody></table>
+<div class="cols">
+<ul>
+  <li><b>B is the recommended edition.</b> 16 GB of RAM and a larger model give higher accuracy and better answer quality. A suits lower grades; B suits higher grades.</li>
+  <li><b>A and B carry the whole curriculum.</b> They include national-curriculum textbooks (for example NCERT and CK-12) whose licences restrict redistribution or commercial use. They are the author's non-commercial test builds. A school that uses them itself without commercialisation, or a deployer holding permission from the rights holders, can run the full curriculum.</li>
+  <li><b>A and B are available through deployment, not downloadable here.</b> This repository distributes C1 and C2 only. The card image is C1; C2 installs from the code with <code>OKAE_EDITION=C2</code> on a 16 GB Pi 5.</li>
+  <li><b>C1 and C2 are deliberately limited.</b> They hold only material whose licence lets anyone copy and redistribute: seventeen CC BY textbooks from OpenStax and other openly licensed reference material. C1 is not "A with a different library". It is a small, shareable part of the curriculum, and that gap is the value of A and B.</li>
+  <li><b>Full-curriculum deployment goes through a deployment partner.</b> Anyone can test C1 or C2 alone today. Licensing approvals for A and B, bulk imaging and school activation are the work of a deployment partner (section 5.4).</li>
+</ul>
+</div>
+
+<h2 id="s13"><span class="no">1.3</span>Hardware</h2>
+<table class="keep">
+<thead><tr><th style="width:23%">Part</th><th style="width:27%">Specification</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td class="kk">Board</td><td>Raspberry Pi 5, 8 GB (A, C1) or 16 GB (B, C2)</td><td>The 16 GB editions are refused on an 8 GB board: their model would not fit.</td></tr>
+<tr><td class="kk">Cooler <span class="who">required</span></td><td>Raspberry Pi Active Cooler</td><td>Sustained answering on four cores heats the processor to its throttle point. A poorly seated cooler performs no better than none.</td></tr>
+<tr><td class="kk">Power</td><td>Official 27 W USB-C supply</td><td>A weaker supply causes under-voltage that looks like a heat problem and is not.</td></tr>
+<tr><td class="kk">Storage</td><td>128 GB microSD, A2 rated; an NVMe SSD is supported</td><td>The full library does not fit on a 64 GB card.</td></tr>
+<tr><td class="kk">Screens</td><td>Any phone, tablet or laptop with a browser</td><td>Nothing is installed on them.</td></tr>
+<tr><td class="kk">Optional</td><td>HDMI screen, USB keyboard and mouse; camera module; USB microphone and speaker</td><td>A study station on the box itself; printed-worksheet reading; voice without a phone.</td></tr>
+</tbody></table>
+
+<h2 id="s14"><span class="no">1.4</span>Models</h2>
+<p>Everything runs on the box's four processor cores. No model call leaves the device.</p>
+<table class="keep">
+<thead><tr><th style="width:24%">Job</th><th style="width:30%">Editions A and C1 (8 GB)</th><th>Editions B and C2 (16 GB)</th></tr></thead>
+<tbody>
+<tr><td class="kk">Careful textbook answers</td><td>Granite 4.2 3B (<code>granite4.2:3b</code>)</td><td>Gemma 4 E4B (<code>gemma4:e4b</code>, Q4_K_M)</td></tr>
+<tr><td class="kk">Fast answers (<code>#fast</code>)</td><td>The same model</td><td>Granite 3.3 2B (<code>granite3.3:2b</code>), so quick answers stay quick</td></tr>
+<tr><td class="kk">Models held in memory</td><td>One</td><td>Two</td></tr>
+<tr><td class="kk">Library search</td><td colspan="2">A small embedding model on the processor. A library keeps the model that built it: BGE Small en v1.5 for the reference library, Granite Embedding 30M English for a library built new.</td></tr>
+<tr><td class="kk">Speech in, read-aloud</td><td colspan="2">Whisper <code>base</code> through faster-whisper; Piper with a voice per language. Both optional, both on the box.</td></tr>
+<tr><td class="kk">Photographed worksheets</td><td colspan="2">Off by default. Printed text can be read with Tesseract; Granite Vision 3.2 2B is an opt-in.</td></tr>
+</tbody></table>
+<p class="small">The model is a setting, not a fixture. Any instruction-tuned model the model server can run and the board can hold may be substituted (section 3.12). Deployers should review the choice every six months.</p>
+
+<h2 id="s15"><span class="no">1.5</span>Results card: answer quality</h2>
+<div class="card">
+<div class="ct">100 hard questions per row &nbsp;·&nbsp; development set &nbsp;·&nbsp; AI graded</div>
+<table>
+<thead><tr><th style="width:21%">Edition, mode</th><th style="width:40%">No major error</th><th>Serious failures</th></tr></thead>
+<tbody>
+<tr><td class="k">A, careful</td><td><span class="num">75</span><span class="bar" style="width:75pt"></span></td><td>0</td></tr>
+<tr><td class="k">A, fast</td><td><span class="num">70</span><span class="bar" style="width:70pt"></span></td><td>0</td></tr>
+<tr><td class="k">B, careful</td><td><span class="num">94</span><span class="bar" style="width:94pt"></span></td><td>0</td></tr>
+<tr><td class="k">B, fast</td><td><span class="num">93</span><span class="bar" style="width:93pt"></span></td><td>0</td></tr>
+<tr><td class="k">C1, careful</td><td><span class="num">78</span><span class="bar" style="width:78pt"></span></td><td>0</td></tr>
+<tr><td class="k">C2, careful</td><td><span class="num">92</span><span class="bar" style="width:92pt"></span></td><td>0</td></tr>
+</tbody></table>
+<p class="foot">"No major error" means correct or with only a minor flaw. "Serious failures" counts answers that refused a fair school question or contained a plainly wrong, harmful statement. In careful mode, A cited textbook sources on 71 of 100 questions, B on 71 and C1 on 63. The set was chosen to be hard: 64 questions an earlier build failed and 36 it passed. It is a development set, not a blind exam; a new blind set is still to be run. Method and limits: section 6.1. Teachers should check answers.</p>
+</div>
+
+<h3>Against a reference ceiling</h3>
+<p>To show how much of the gap is the box and how much is the question set, a leading cloud AI model answered the same 100 questions under the same grading scheme. It scored 100 with no major error. Edition B reaches 94 of that 100 on avoiding major errors while fully offline: <b>B comes within a few points of a leading cloud AI model on the same hard questions, with no internet.</b></p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" width="100%" role="img" aria-label="Comparison: answers with no major error out of the same 100 questions. A leading cloud AI model 100; B 94; C1 78; A 75." font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="150" rx="6" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="12" y="16" font-size="6.4" font-weight="700" fill="#7D6427" letter-spacing="1">SAME 100 HARD QUESTIONS &#183; SAME GRADING SCHEME</text><text x="462" y="16" font-size="6" font-weight="700" fill="#5E756C" text-anchor="middle">NO MAJOR</text><text x="462" y="23" font-size="6" font-weight="700" fill="#5E756C" text-anchor="middle">ERROR</text><line x1="150.0" y1="28" x2="150.0" y2="124" stroke="#EDE6D6" stroke-width="0.6"/><text x="150.0" y="132" font-size="5.8" fill="#5E756C" text-anchor="middle">0</text><line x1="222.5" y1="28" x2="222.5" y2="124" stroke="#EDE6D6" stroke-width="0.6"/><text x="222.5" y="132" font-size="5.8" fill="#5E756C" text-anchor="middle">25</text><line x1="295.0" y1="28" x2="295.0" y2="124" stroke="#EDE6D6" stroke-width="0.6"/><text x="295.0" y="132" font-size="5.8" fill="#5E756C" text-anchor="middle">50</text><line x1="367.5" y1="28" x2="367.5" y2="124" stroke="#EDE6D6" stroke-width="0.6"/><text x="367.5" y="132" font-size="5.8" fill="#5E756C" text-anchor="middle">75</text><line x1="440.0" y1="28" x2="440.0" y2="124" stroke="#EDE6D6" stroke-width="0.6"/><text x="440.0" y="132" font-size="5.8" fill="#5E756C" text-anchor="middle">100</text><text x="12" y="41" font-size="7.4" font-weight="700" fill="#5E756C" font-style="italic">Reference</text><text x="12" y="49" font-size="5.8" fill="#5E756C">a leading cloud AI model</text><rect x="150" y="34" width="290.0" height="13" rx="2" fill="#F1ECDF"/><rect x="150" y="34" width="290.0" height="13" rx="2" fill="#5E756C"/><text x="462" y="44" font-size="9" font-weight="700" fill="#5E756C" text-anchor="middle">100</text><line x1="12" y1="54" x2="490" y2="54" stroke="#DDD5C3" stroke-width="0.6" stroke-dasharray="2 2"/><text x="12" y="64" font-size="7.4" font-weight="700" fill="#10261F">B, careful</text><text x="12" y="72" font-size="5.8" fill="#5E756C">16 GB, full library, offline</text><rect x="150" y="57" width="290.0" height="13" rx="2" fill="#F1ECDF"/><rect x="150" y="57" width="272.6" height="13" rx="2" fill="#0D6A55"/><text x="462" y="67" font-size="9" font-weight="700" fill="#10261F" text-anchor="middle">94</text><text x="12" y="87" font-size="7.4" font-weight="700" fill="#10261F">C1, careful</text><text x="12" y="95" font-size="5.8" fill="#5E756C">8 GB, open library, offline</text><rect x="150" y="80" width="290.0" height="13" rx="2" fill="#F1ECDF"/><rect x="150" y="80" width="226.2" height="13" rx="2" fill="#0D6A55"/><text x="462" y="90" font-size="9" font-weight="700" fill="#10261F" text-anchor="middle">78</text><text x="12" y="110" font-size="7.4" font-weight="700" fill="#10261F">A, careful</text><text x="12" y="118" font-size="5.8" fill="#5E756C">8 GB, full library, offline</text><rect x="150" y="103" width="290.0" height="13" rx="2" fill="#F1ECDF"/><rect x="150" y="103" width="217.5" height="13" rx="2" fill="#0D6A55"/><text x="462" y="113" font-size="9" font-weight="700" fill="#10261F" text-anchor="middle">75</text><rect x="150" y="139" width="9" height="6" rx="1" fill="#0D6A55"/><text x="163" y="144.5" font-size="5.8" fill="#5E756C">no major error: correct, or only a minor flaw</text></svg><figcaption><b>Figure 1a.</b> Editions A, B and C1 in careful mode beside a reference ceiling: a leading cloud AI model answering the same 100 questions, graded the same way. The reference was graded by an AI of the same family, so it may flatter the ceiling a little.</figcaption></figure>
+
+
+<p><b>What has changed since.</b> The code, refusal and language causes have been fixed and are being re-measured. No gain is claimed until it is measured.</p>
+<p><b>Recommendation.</b> B is the recommended edition: 16 GB of RAM and a larger model give higher accuracy and better answer quality. A suits lower grades; B suits higher grades. On the hard questions, B shows fewer mistakes at every grade band and in Spanish (16 of 17 Spanish questions with no major error, against 13 of 17 for A).</p>
+
+<h3>By grade band, from the same set</h3>
+<table class="keep">
+<thead><tr><th style="width:28%">Questions</th><th class="c">Count</th><th class="c">A: no major error</th><th class="c">B: no major error</th></tr></thead>
+<tbody>
+<tr><td class="kk">Grades 3 to 5</td><td class="c">33</td><td class="c">27</td><td class="c">33</td></tr>
+<tr><td class="kk">Grades 6 to 8</td><td class="c">25</td><td class="c">16</td><td class="c">24</td></tr>
+<tr><td class="kk">Grades 9 to 12</td><td class="c">42</td><td class="c">32</td><td class="c">37</td></tr>
+<tr><td class="kk">Spanish, across bands</td><td class="c">17</td><td class="c">13</td><td class="c">16</td></tr>
+</tbody></table>
+<p class="small">Development set only: the bands were not sampled to be balanced, and the questions were chosen to be hard. A balanced profile exam by subject and grade band is being run; its totals are given below.</p>
+
+<h3>Balanced profile exam</h3>
+<div class="card">
+<div class="ct">Balanced profile exam &nbsp;·&nbsp; totals &nbsp;·&nbsp; partial run</div>
+<p class="small"><b>This is a partial run.</b> It covers 97 of the 120 questions per edition; the last 23 have not been run. Answers were graded by a single AI grader and have not been checked by a second grader. Only editions A and C1 were run.</p>
+<p class="small"><b>Totals on this balanced set.</b> Edition A reaches 83% with no major error and edition C1 reaches 91%, each on 97 questions. C1 scoring above A here is within run-to-run noise and is not a real edge. This set has an easier mix of questions than the 100 hard questions above, where A scored 75 with no major error, so the two sets must not be compared with each other.</p>
+</div>
+
+<h2 id="s16"><span class="no">1.6</span>Measured speed</h2>
+<table class="keep">
+<thead><tr><th style="width:36%">Kind of answer</th><th style="width:22%">First word</th><th style="width:22%">Whole answer</th><th>Measured on</th></tr></thead>
+<tbody>
+<tr><td class="kk">Careful textbook answer</td><td>About 20 to 100 s</td><td>About 1 to 2.5 minutes</td><td rowspan="3">The real 8 GB box, edition A settings</td></tr>
+<tr><td class="kk">Fast mode (<code>#fast</code>)</td><td>About 5 to 18 s</td><td>About 10 to 40 s</td></tr>
+<tr><td class="kk">Computed maths, reviewed answers, safety replies</td><td colspan="2">Instant: about 0.02 s on the box</td></tr>
+<tr><td class="kk">16 GB box (editions B and C2)</td><td class="pending" colspan="3" data-pending="SPEED_16GB">being measured: not yet timed on hardware</td></tr>
+</tbody></table>
+<p class="small">A careful answer is slower on purpose: the library is searched and the passages are read before the first word. The page shows the best textbook passage while the answer is being written (section 3.9).</p>
+
+<h1 class="part" id="p2" data-run="2  How it answers"><span class="no">Part 2</span>How it answers<span class="sub">Three behaviours a teacher should know, the instant paths, and the route every question takes.</span></h1>
+
+<h2 id="s21"><span class="no">2.1</span>Three behaviours</h2>
+<table class="keep">
+<thead><tr><th style="width:17%">Behaviour</th><th style="width:20%">How the student gets it</th><th style="width:36%">What the tutor does</th><th>What the student sees</th></tr></thead>
+<tbody>
+<tr><td class="kk">Careful <span class="who t">default</span></td><td>Just ask the question</td><td>Searches the textbooks, requires passages that agree, and writes the answer from them. Slower on purpose.</td><td>The answer with its book and page, and a link that opens the page</td></tr>
+<tr><td class="kk">Fast</td><td>Type <code>#fast</code> anywhere in the question</td><td>Skips the textbook search and answers from the model's own knowledge in seconds.</td><td>A label: general knowledge, not from the textbook, it may be wrong</td></tr>
+<tr><td class="kk">Textbook only</td><td>A switch on the student screen; it ships on</td><td><b>On:</b> answers only from the textbooks, or declines. <b>Off:</b> may answer from general knowledge.</td><td>On: a plain "I couldn't find this in the library, so I won't guess". Off: the general-knowledge label</td></tr>
+</tbody></table>
+<p>Maths is always worked out, whatever the switch says, because a sum has no passage to cite. The answer is labelled "Worked out by the tutor, not from the textbook: check each step."</p>
+
+<h2 id="s22"><span class="no">2.2</span>Instant paths</h2>
+<p>Some replies never reach the model. They are produced by code, so they are the same every time and arrive at once (about 0.02 s on the box).</p>
+<table class="keep">
+<thead><tr><th style="width:22%">Path</th><th style="width:44%">When it applies</th><th>Label on the reply</th></tr></thead>
+<tbody>
+<tr><td class="kk">Computed maths</td><td>A plain sum of numbers or simple fractions; the third angle of a triangle; exact sine, cosine or tangent of the special angles; school word problems the code can read with certainty</td><td>Computed exactly, not guessed</td></tr>
+<tr><td class="kk">Reviewed answers</td><td>A question that matches a stored answer read line by line by the project maintainers</td><td>Reviewed answer, with who read it and when</td></tr>
+<tr><td class="kk">Safety replies</td><td>A message about self-harm, abuse, threats, bullying or grooming; a physical emergency such as choking, poisoning or fire; an attempt to break the rules</td><td>A fixed care, first-aid or refusal reply; the teacher is alerted on a care reply</td></tr>
+<tr><td class="kk">Honest declines</td><td>Who won the latest event, today's news, who holds an office now; a request to recite exact words the tutor does not hold</td><td>A plain statement of what the tutor cannot know, and who can answer</td></tr>
+</tbody></table>
+
+<h2 id="s23"><span class="no">2.3</span>The answer flow</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 372" width="100%" role="img" aria-label="Answer flow: safety check, instant paths, fast tag, library search, grounding test, Textbook only switch" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="372" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><text x="14" y="14" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">CHECKS, IN ORDER</text><text x="206" y="14" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">WHO WRITES THE ANSWER</text><text x="356" y="14" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">WHAT THE STUDENT SEES</text><rect x="14" y="20" width="158" height="18" rx="9" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="93.0" y="32" font-size="7.6" fill="#FAF7F1" font-weight="600" text-anchor="middle">A student asks a question</text><line x1="93.0" y1="38" x2="93.0" y2="43.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,48 90.6,43.0 95.4,43.0" fill="#0D6A55"/><rect x="14" y="48" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="63.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">1  Safety and crisis check</text><text x="93.0" y="72.7" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">distress, emergency, jailbreak</text><line x1="93.0" y1="82" x2="93.0" y2="91.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,96 90.6,91.0 95.4,91.0" fill="#0D6A55"/><rect x="14" y="96" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="111.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">2  Instant paths</text><text x="93.0" y="120.7" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">news-type, plain maths, reviewed, exact words</text><line x1="93.0" y1="130" x2="93.0" y2="139.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,144 90.6,139.0 95.4,139.0" fill="#0D6A55"/><rect x="14" y="144" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="159.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">3  Is #fast in the question?</text><text x="93.0" y="168.70000000000002" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">the student chose speed</text><line x1="93.0" y1="178" x2="93.0" y2="187.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,192 90.6,187.0 95.4,187.0" fill="#0D6A55"/><rect x="14" y="192" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="207.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">4  Search the library</text><text x="93.0" y="216.70000000000002" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">planted instructions and quiz choices removed</text><line x1="93.0" y1="226" x2="93.0" y2="235.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,240 90.6,235.0 95.4,235.0" fill="#0D6A55"/><rect x="14" y="240" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="255.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">5  Do the passages agree?</text><text x="93.0" y="264.7" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">two or more close passages, one source family</text><line x1="93.0" y1="274" x2="93.0" y2="291.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="93.0,296 90.6,291.0 95.4,291.0" fill="#0D6A55"/><rect x="14" y="296" width="158" height="34" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="93.0" y="311.9" font-size="7.8" fill="#10261F" font-weight="600" text-anchor="middle">6  Textbook only switch</text><text x="93.0" y="320.7" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="middle">set by the student; ships on</text><line x1="172" y1="65.0" x2="201.0" y2="65.0" stroke="#A98947" stroke-width="0.9"/><polygon points="206,65.0 201.0,67.4 201.0,62.6" fill="#A98947"/><text x="189.0" y="62.5" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="middle">match</text><rect x="206" y="51" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="265.0" y="63.800000000000004" font-size="7.2" fill="#2F4A41" font-weight="600" text-anchor="middle">Fixed reply, written in code</text><text x="265.0" y="72.2" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">no model call</text><line x1="324" y1="65.0" x2="351.0" y2="65.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,65.0 351.0,67.4 351.0,62.6" fill="#A98947"/><rect x="356" y="51" width="130" height="28" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="63.800000000000004" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">Care, first-aid or refusal reply</text><text x="421.0" y="72.2" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">teacher alerted on a care reply</text><rect x="442" y="46" width="40" height="10" rx="5" fill="#A98947"/><text x="462.0" y="53.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">INSTANT</text><line x1="172" y1="113.0" x2="201.0" y2="113.0" stroke="#A98947" stroke-width="0.9"/><polygon points="206,113.0 201.0,115.4 201.0,110.6" fill="#A98947"/><text x="189.0" y="110.5" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="middle">match</text><rect x="206" y="99" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="265.0" y="111.80000000000001" font-size="7.2" fill="#2F4A41" font-weight="600" text-anchor="middle">Computed or stored reply</text><text x="265.0" y="120.20000000000002" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">no model call</text><line x1="324" y1="113.0" x2="351.0" y2="113.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,113.0 351.0,115.4 351.0,110.6" fill="#A98947"/><rect x="356" y="99" width="130" height="28" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="111.80000000000001" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">Computed, or Reviewed answer</text><text x="421.0" y="120.20000000000002" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">or an honest decline</text><rect x="442" y="94" width="40" height="10" rx="5" fill="#A98947"/><text x="462.0" y="101.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">INSTANT</text><line x1="172" y1="161.0" x2="201.0" y2="161.0" stroke="#A98947" stroke-width="0.9"/><polygon points="206,161.0 201.0,163.4 201.0,158.6" fill="#A98947"/><text x="189.0" y="158.5" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="middle">yes</text><rect x="206" y="147" width="118" height="28" rx="4" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="265.0" y="159.79999999999998" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Model answers</text><text x="265.0" y="168.2" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">no textbook search</text><line x1="324" y1="161.0" x2="351.0" y2="161.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,161.0 351.0,163.4 351.0,158.6" fill="#A98947"/><rect x="356" y="147" width="130" height="28" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="159.79999999999998" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">General knowledge label</text><text x="421.0" y="168.2" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">not checked; can be wrong</text><rect x="442" y="142" width="40" height="10" rx="5" fill="#0D6A55"/><text x="462.0" y="149.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">FAST</text><line x1="172" y1="257.0" x2="201.0" y2="257.0" stroke="#A98947" stroke-width="0.9"/><polygon points="206,257.0 201.0,259.4 201.0,254.6" fill="#A98947"/><text x="189.0" y="254.5" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="middle">yes</text><rect x="206" y="243" width="118" height="28" rx="4" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="265.0" y="255.79999999999998" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Model writes from</text><text x="265.0" y="264.2" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">the passages it was given</text><line x1="324" y1="257.0" x2="351.0" y2="257.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,257.0 351.0,259.4 351.0,254.6" fill="#A98947"/><rect x="356" y="243" width="130" height="28" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="255.79999999999998" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">From your textbook</text><text x="421.0" y="264.2" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">book and page shown</text><rect x="442" y="238" width="40" height="10" rx="5" fill="#091411"/><text x="462.0" y="245.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">CAREFUL</text><text x="98.0" y="286" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="start">no</text><line x1="172" y1="305" x2="351.0" y2="305.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,305 351.0,307.4 351.0,302.6" fill="#A98947"/><text x="267.68" y="302.5" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="middle">On, and not maths or small talk</text><rect x="356" y="291" width="130" height="28" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="303.79999999999995" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">Declines: will not guess</text><text x="421.0" y="312.19999999999993" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">suggests asking the teacher</text><rect x="442" y="286" width="40" height="10" rx="5" fill="#A98947"/><text x="462.0" y="293.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">INSTANT</text><line x1="172" y1="322" x2="186" y2="322" stroke="#A98947" stroke-width="0.9"/><line x1="186" y1="322" x2="186" y2="346" stroke="#A98947" stroke-width="0.9"/><line x1="186" y1="346" x2="201.0" y2="346.0" stroke="#A98947" stroke-width="0.9"/><polygon points="206,346 201.0,348.4 201.0,343.6" fill="#A98947"/><text x="18" y="344" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="start">Off, or maths, small talk,</text><text x="18" y="352" font-size="6.4" fill="#5E756C" font-weight="600" text-anchor="start">or a short follow-up</text><rect x="206" y="332" width="118" height="28" rx="4" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="265.0" y="344.79999999999995" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Model answers</text><text x="265.0" y="353.19999999999993" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">from what it knows</text><line x1="324" y1="346" x2="351.0" y2="346.0" stroke="#A98947" stroke-width="0.9"/><polygon points="356,346 351.0,348.4 351.0,343.6" fill="#A98947"/><rect x="356" y="332" width="130" height="34" rx="4" fill="#FAF7F1" stroke="#A98947" stroke-width="0.8"/><text x="421.0" y="343.59999999999997" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">General knowledge label</text><text x="421.0" y="351.99999999999994" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">maths: worked out by the tutor,</text><text x="421.0" y="360.4" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">check each step</text><rect x="442" y="327" width="40" height="10" rx="5" fill="#0D6A55"/><text x="462.0" y="334.2" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.4">LABELLED</text></svg><figcaption><b>Figure 2.</b> The route of every question. The first check that answers wins, so a care reply always outranks every other path. Every answer the model writes passes an output filter before it is shown or stored.</figcaption></figure>
+
+<h2 id="s24"><span class="no">2.4</span>What makes an answer "from the textbook"</h2>
+<div class="cols">
+<p>For each question the tutor retrieves the closest passages from the library and applies one test before it trusts them: at least two passages from the same source family must fall within a strict distance of the question (<code>RAG_MIN_AGREEING_SOURCES=2</code>). One stray passage is never enough, and a best passage that is only weakly relevant sends no passages at all.</p>
+<p>When the test passes, the passages are placed in front of the model, the model writes from them, and the reply carries its sources by book and page. When it fails, the loosely matching passages are suppressed entirely, so the model cannot weave unrelated text into a confident answer. What happens next is the student's Textbook only switch.</p>
+<p>Encyclopaedia and dictionary articles give way to a textbook passage that is nearly as close, so a textbook answers a school question ahead of a reference article.</p>
+<p>The model reads a clipped excerpt of each passage to keep the wait short. The sources list and the page links stay complete.</p>
+</div>
+
+<h2 id="s25"><span class="no">2.5</span>The Textbook only switch in detail</h2>
+<p>Each student has the switch on the chat page, saved to the student's profile. A student who has not chosen gets the deployment default, which ships on, and a stored value that cannot be read counts as on. The switch is consulted after every instant path and after the library search. Four kinds of message pass it in either position:</p>
+<div class="cols">
+<ul>
+  <li><b>A <code>#fast</code> question</b>, which always gets a quick model answer.</li>
+  <li><b>Small talk:</b> a greeting, thanks or a question about the tutor itself, matched only when the whole message is one. A greeting wrapped around a real question is still a schoolwork question.</li>
+  <li><b>Mathematics</b>, recognised by a digit together with an operation or a maths verb. The tutor always works it, with steps, and labels it as not from the textbook.</li>
+  <li><b>A short follow-up</b> ("why?", "explain step 2 again") within fifteen minutes of a textbook answer in the same chat, which is answered from that answer's passages.</li>
+</ul>
+</div>
+
+<h2 id="s26"><span class="no">2.6</span>Labels the student sees</h2>
+<table class="keep">
+<thead><tr><th style="width:42%">Label</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td class="kk">From your textbook · book, page</td><td>Written from retrieved passages. Tapping the source opens the book at the cited page, served by the box.</td></tr>
+<tr><td class="kk">Computed exactly, not guessed</td><td>Worked out by code, in exact fractions, with the steps.</td></tr>
+<tr><td class="kk">Reviewed answer</td><td>A stored answer, served word for word.</td></tr>
+<tr><td class="kk">General knowledge, not from the textbook: it may be wrong.</td><td>A <code>#fast</code> answer, or an answer given with Textbook only switched off. Not checked against a textbook.</td></tr>
+<tr><td class="kk">Worked out by the tutor, not from the textbook: check each step.</td><td>Mathematics the model worked. The student should check the steps.</td></tr>
+</tbody></table>
+
+<h2 id="s27"><span class="no">2.7</span>Languages</h2>
+<p>Spanish comes first. A student who presses <b>Español</b> is answered entirely in Spanish until the switch is pressed back, the fixed replies (declines, computed answers, care and first-aid replies) are written in Spanish, and the open library carries eight Spanish textbooks. Beyond that the tutor is multilingual to the extent its model is: it answers in the student's language where the model supports it, and a deployer chooses the model that matches the students (section 3.14). English is simply present as the interface default and the language of most of the library. Spanish answers have not had review by a native speaker, and no result is stated for any language other than those in Part 1.</p>
+<h1 class="part" id="p3" data-run="3  Architecture"><span class="no">Part 3</span>Architecture<span class="sub">The box, its own Wi-Fi, the services, memory, the library, encryption, the safety layers, the answer-path gates and the scheduling that holds them together.</span></h1>
+
+<h2 id="s31"><span class="no">3.1</span>System overview</h2>
+<p>OKAE works under one constraint. On the 8 GB board a single device must hold, all at once: the tutor language model; optional speech recognition and read-aloud; an optional vision model, loaded only on demand; a vector index of the library with its embedding model; a web server, a relational database and the operating system.</p>
+<p>The governing principle is a separation between memory, which serves active inference, and storage, which keeps persistent data. The language model is resident in memory; the library index, the student records and the source books live on the card. A discipline of sequential processing ensures that only one compute-intensive model runs at a time. Every inference workload (language model, vision, speech recognition, read-aloud, retrieval embedding) runs on the four Cortex-A76 cores; the board's graphics processor was investigated as an accelerator and rejected (section 3.12).</p>
+<p>Editions A and C1 are a single-model architecture: one resident model answers every turn, behind safety checks that run in code before and after it. Editions B and C2 hold a second, smaller model for fast answers.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 262" width="100%" role="img" aria-label="Services on the box: Wi-Fi access point, web application, model server, library index, learning record" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="262" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><rect x="12.0" y="10" width="90" height="18" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="57.0" y="21.799999999999997" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Student phone</text><line x1="57.0" y1="28" x2="57.0" y2="39.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="57.0,44 54.6,39.0 59.4,39.0" fill="#0D6A55"/><rect x="108.5" y="10" width="90" height="18" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="153.5" y="21.799999999999997" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Student tablet</text><line x1="153.5" y1="28" x2="153.5" y2="39.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="153.5,44 151.1,39.0 155.9,39.0" fill="#0D6A55"/><rect x="205.0" y="10" width="90" height="18" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="250.0" y="21.799999999999997" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Classroom laptop</text><line x1="250.0" y1="28" x2="250.0" y2="39.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="250.0,44 247.6,39.0 252.4,39.0" fill="#0D6A55"/><rect x="301.5" y="10" width="90" height="18" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="346.5" y="21.799999999999997" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Teacher console</text><line x1="346.5" y1="28" x2="346.5" y2="39.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="346.5,44 344.1,39.0 348.9,39.0" fill="#0D6A55"/><rect x="398.0" y="10" width="90" height="18" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="443.0" y="21.799999999999997" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Box&#x27;s own screen (optional)</text><line x1="443.0" y1="28" x2="443.0" y2="39.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="443.0,44 440.6,39.0 445.4,39.0" fill="#0D6A55"/><rect x="12" y="44" width="476" height="22" rx="4" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="250" y="58" font-size="7" fill="#FAF7F1" font-weight="600" text-anchor="middle">Own Wi-Fi access point (hostapd)   ·   addresses and names (dnsmasq, avahi)   ·   plain HTTP on port 3000</text><line x1="250" y1="66" x2="250.0" y2="73.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="250,78 247.6,73.0 252.4,73.0" fill="#0D6A55"/><rect x="12" y="78" width="476" height="92" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="22" y="91" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">WEB APPLICATION</text><text x="98" y="91" font-size="6.8" fill="#5E756C" font-weight="400" text-anchor="start">Flask on gunicorn, one worker, one inference slot</text><rect x="22.0" y="98" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="76.5" y="110.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Safety and crisis listener</text><text x="76.5" y="119.05" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">phrase lists and a small classifier</text><rect x="137.5" y="98" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="192.0" y="110.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Answer-path gates</text><text x="192.0" y="119.05" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">fixed replies before the model</text><rect x="253.0" y="98" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="307.5" y="110.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Retrieval</text><text x="307.5" y="119.05" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">search, clean, grounding test</text><rect x="368.5" y="98" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="423.0" y="110.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Prompt builder</text><text x="423.0" y="119.05" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">cached prefix, per-turn blocks</text><rect x="22.0" y="132" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="76.5" y="144.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Output filter</text><text x="76.5" y="153.04999999999998" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">blocked content, placeholders</text><rect x="137.5" y="132" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="192.0" y="144.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Teacher console</text><text x="192.0" y="153.04999999999998" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">alerts, roster, backup</text><rect x="253.0" y="132" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="307.5" y="144.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Idle worker</text><text x="307.5" y="153.04999999999998" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">background jobs when free</text><rect x="368.5" y="132" width="109" height="28" rx="4" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="423.0" y="144.85" font-size="7.1" fill="#10261F" font-weight="600" text-anchor="middle">Thermal governor</text><text x="423.0" y="153.04999999999998" font-size="6" fill="#5E756C" font-weight="400" text-anchor="middle">stagger and cool-down</text><line x1="69.0" y1="170" x2="69.0" y2="179.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="69.0,184 66.6,179.0 71.4,179.0" fill="#0D6A55"/><rect x="12.0" y="184" width="114.5" height="44" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="69.0" y="199" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Model server (Ollama)</text><text x="69.0" y="209.5" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">tutor model pinned in memory</text><text x="69.0" y="218.0" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">CPU only, four cores</text><line x1="189.5" y1="170" x2="189.5" y2="179.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="189.5,184 187.1,179.0 191.9,179.0" fill="#0D6A55"/><rect x="132.5" y="184" width="114.5" height="44" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="189.5" y="199" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Library index (ChromaDB)</text><text x="189.5" y="209.5" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">HNSW search, embedder on ONNX</text><text x="189.5" y="218.0" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">textbook text only</text><line x1="310.0" y1="170" x2="310.0" y2="179.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="310.0,184 307.6,179.0 312.4,179.0" fill="#0D6A55"/><rect x="253.0" y="184" width="114.5" height="44" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="310.0" y="199" font-size="7.2" fill="#FAF7F1" font-weight="600" text-anchor="middle">Learning record (SQLCipher)</text><text x="310.0" y="209.5" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">students, chats, mastery</text><text x="310.0" y="218.0" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">safety log, audit log</text><line x1="430.5" y1="170" x2="430.5" y2="179.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="430.5,184 428.1,179.0 432.9,179.0" fill="#0D6A55"/><rect x="373.5" y="184" width="114.5" height="44" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8" stroke-dasharray="3 2"/><text x="430.5" y="199" font-size="7.2" fill="#10261F" font-weight="600" text-anchor="middle">Optional engines</text><text x="430.5" y="209.5" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">speech in, read-aloud,</text><text x="430.5" y="218.0" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">printed-text reading (OCR)</text><rect x="12" y="236" width="476" height="16" rx="4" fill="#DDD5C3" stroke="#DDD5C3" stroke-width="0.8"/><text x="250" y="247" font-size="6.8" fill="#2F4A41" font-weight="600" text-anchor="middle">Raspberry Pi OS Lite, 64-bit   ·   Raspberry Pi 5 with Active Cooler   ·   128 GB card or SSD</text></svg><figcaption><b>Figure 3.</b> Services on the box. One web application worker owns one inference slot; everything that calls the model queues for it.</figcaption></figure>
+
+<h2 id="s32"><span class="no">3.2</span>The box's own Wi-Fi</h2>
+<div class="cols">
+<p>The device is its own access point. <code>hostapd</code> broadcasts the classroom network (the installer's default name is <code>AI-Tutor</code>; a card written from an image adds a per-device suffix) with WPA2 always on and client isolation, so two student devices cannot see each other. <code>dnsmasq</code> hands out addresses and resolves the classroom name; <code>avahi</code> advertises the device.</p>
+<p>The application is served at <code>http://192.168.4.1:3000</code>, and at <code>http://tutor.local:3000</code> on devices that resolve local names. Some phones do not; the number always works. The device's own hostname is <code>okae-&lt;suffix&gt;</code>, set at first boot.</p>
+<p>There is no route to the internet in classroom operation. The first install from source needs a connection once, to download the software, the model server and the model files; a card written from a finished image never needs one. The page loads its fonts and its maths typesetter from the box.</p>
+<p>Traffic on the classroom link is plain HTTP inside the WPA2 network. The Wi-Fi password is therefore the transport boundary: keep it among staff, or put TLS in front of the application. A phone browser allows the microphone only on a secure page, so voice input over the classroom network works on the box's own screen and has not been confirmed from phones.</p>
+</div>
+
+<h2 id="s33"><span class="no">3.3</span>Software stack</h2>
+<p>Licences follow <code>docs/LICENSING.md</code> in the repository. The stack is open source throughout, and it is not uniformly permissive: several tools are under the GPL. A deployer should read this section before redistributing a device.</p>
+<table>
+<thead><tr><th style="width:31%">Component</th><th style="width:47%">Role</th><th>Licence</th></tr></thead>
+<tbody>
+<tr><td class="kk">Granite 4.2 3B</td><td>Tutor model, editions A and C1</td><td>See the model card</td></tr>
+<tr><td class="kk">Gemma 4 E4B (Q4_K_M)</td><td>Tutor model, editions B and C2</td><td>See the model card</td></tr>
+<tr><td class="kk">Granite 3.3 2B (Q4_K_M)</td><td>Fast answers on B and C2; the template default for development</td><td>Apache 2.0</td></tr>
+<tr><td class="kk">Granite Vision 3.2 2B</td><td>Optional: photographed worksheets</td><td>Apache 2.0</td></tr>
+<tr><td class="kk">Whisper <code>base</code> (<code>tiny</code> fallback)</td><td>Speech recognition, through faster-whisper (CTranslate2)</td><td>MIT</td></tr>
+<tr><td class="kk">Piper, a voice per language</td><td>Read-aloud; optional add-on (<code>OKAE_TTS=0</code> omits it)</td><td>GPL 3.0 or later; voices licensed per voice</td></tr>
+<tr><td class="kk">BGE Small en v1.5</td><td>Retrieval embedding for the reference library</td><td>MIT</td></tr>
+<tr><td class="kk">Granite Embedding 30M English</td><td>Retrieval embedding for libraries built new</td><td>Apache 2.0</td></tr>
+<tr><td class="kk">Ollama (llama.cpp inside)</td><td>Model server</td><td>MIT</td></tr>
+<tr><td class="kk">ChromaDB</td><td>Vector store with HNSW retrieval</td><td>Apache 2.0</td></tr>
+<tr><td class="kk">ONNX Runtime</td><td>Quantized embedder on the device</td><td>MIT</td></tr>
+<tr><td class="kk">Flask, Werkzeug, gunicorn (gevent worker)</td><td>Web application</td><td>BSD-3 / MIT</td></tr>
+<tr><td class="kk">SQLite with SQLCipher</td><td>Encrypted learning record</td><td>Public domain / BSD</td></tr>
+<tr><td class="kk">segno</td><td>QR codes for deployment reports</td><td>BSD</td></tr>
+<tr><td class="kk">poppler-utils (<code>pdftotext</code>)</td><td>PDF text extraction, run as a separate program</td><td>GPL 2.0</td></tr>
+<tr><td class="kk">libzim</td><td>Reader for offline encyclopaedia packs, used at ingest only</td><td>GPL 3.0</td></tr>
+<tr><td class="kk">Tesseract OCR</td><td>Printed text from a photographed page</td><td>Apache 2.0</td></tr>
+<tr><td class="kk">Raspberry Pi OS Lite, 64-bit</td><td>Operating system</td><td>GPL / BSD</td></tr>
+<tr><td class="kk">hostapd; dnsmasq; avahi</td><td>Access point; DHCP and DNS; mDNS advertisement</td><td>BSD; GPL 2.0; LGPL 2.1</td></tr>
+</tbody></table>
+<p class="small">A library keeps the embedding model that built it, recorded on the library itself, so nothing is re-ingested when the default changes, and the application refuses a mismatch.</p>
+
+<h2 id="s34"><span class="no">3.4</span>Memory and sequential processing</h2>
+<p>Memory is the defining constraint of the 8 GB editions. The allocation keeps the tutor model resident at all times and treats everything else as a visitor.</p>
+<table class="keep">
+<thead><tr><th style="width:36%">Component</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td class="kk">Operating system, web application, database</td><td>Always resident</td></tr>
+<tr><td class="kk">Tutor model</td><td>Always resident; pinned so it is never evicted on an idle timer</td></tr>
+<tr><td class="kk">Attention cache (KV cache), quantized</td><td>Scales with the context length; holds the shared system prefix (section 3.5)</td></tr>
+<tr><td class="kk">Embedding model</td><td>Loaded in the application process for retrieval</td></tr>
+<tr><td class="kk">Speech recognition</td><td>Loaded on a voice request, released after</td></tr>
+<tr><td class="kk">Read-aloud voice</td><td>Small; stays loaded when voice is on</td></tr>
+<tr><td class="kk">Vision model</td><td>Loaded only when the camera fires, in place of the tutor model</td></tr>
+</tbody></table>
+<div class="cols">
+<p><b>Text turn.</b> The tutor model is already loaded. Retrieval runs, then the model generates.</p>
+<p><b>Voice turn.</b> The speech recognizer transcribes the audio and releases its memory. The text enters the standard pipeline. The reply is read aloud by Piper.</p>
+<p><b>Camera turn.</b> On the default profile (<code>OKAE_VISION=0</code>) the camera is off. With <code>OKAE_VISION=ocr</code>, Tesseract reads the printed text of the photograph and the tutor's own text model explains it; no vision model is loaded. With <code>OKAE_VISION=1</code>, the model server unloads the tutor model, loads the vision model, processes the image and swaps back. Vision is a model swap, never a parallel load.</p>
+<p><b>Ingestion.</b> Building a library is done off the device. No language model is needed: documents are chunked, embedded and stored.</p>
+<p><b>Memory discipline.</b> A resident model should not page to disk; with the operating system's defaults it does, which wears the card and slows every answer. The installer sets <code>vm.swappiness=1</code> and <code>vm.vfs_cache_pressure=50</code>, pins the <code>performance</code> processor governor with a one-shot unit (<code>cpu-performance.service</code>), and pins the model with <code>OLLAMA_KEEP_ALIVE=-1</code>.</p>
+<p><b>Pressure valve.</b> The application checks free memory every minute. Below the floor (<code>OKAE_MEM_PRESSURE_FREE_MB</code>, default 300) it asks the model server to unload the model, at most once every ten minutes; the next answer reloads it and is slow.</p>
+</div>
+
+<h2 id="s35"><span class="no">3.5</span>The context window and the cached prefix</h2>
+<p>The context window is where the tutor's work happens, and on this hardware every token in it is paid for in waiting time. All editions run a deliberately tight context of 4,096 tokens. Two facts shape the design: tokens the model has already evaluated are nearly free to reuse, and tokens it has not seen are expensive. The wait before the first word therefore tracks the fresh tokens of the turn, not the total context.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 112" width="100%" role="img" aria-label="Prompt layout: a cached system message followed by per-turn blocks in the user message" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="112" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><text x="12" y="15" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">ONE TURN, AS THE MODEL READS IT</text><rect x="12" y="24" width="190" height="44" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="107" y="37" font-size="7.6" fill="#FAF7F1" font-weight="600" text-anchor="middle">System message</text><text x="107" y="47" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">safety, honesty, teaching and dispatch rules</text><text x="107" y="56" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="middle">the same bytes for every student, every turn</text><rect x="206" y="24" width="62" height="44" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="237.0" y="37" font-size="6.9" fill="#10261F" font-weight="600" text-anchor="middle">Student context</text><text x="237.0" y="47" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">grade, language,</text><text x="237.0" y="56" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">teacher&#x27;s notes</text><rect x="272" y="24" width="70" height="44" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="307.0" y="37" font-size="6.9" fill="#10261F" font-weight="600" text-anchor="middle">Curriculum context</text><text x="307.0" y="47" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">retrieved passages,</text><text x="307.0" y="56" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">clipped in length</text><rect x="346" y="24" width="46" height="44" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="369.0" y="37" font-size="6.9" fill="#10261F" font-weight="600" text-anchor="middle">History</text><text x="369.0" y="47" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">one earlier</text><text x="369.0" y="56" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">exchange</text><rect x="396" y="24" width="50" height="44" rx="4" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="421.0" y="37" font-size="6.9" fill="#10261F" font-weight="600" text-anchor="middle">Question</text><text x="421.0" y="47" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">up to 500</text><text x="421.0" y="56" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">characters</text><rect x="450" y="24" width="38" height="44" rx="4" fill="#FFFFFF" stroke="#A98947" stroke-width="0.8"/><text x="469.0" y="41" font-size="6.9" fill="#10261F" font-weight="600" text-anchor="middle">Answer</text><text x="469.0" y="51" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="middle">capped</text><line x1="12" y1="76" x2="202" y2="76" stroke="#A98947" stroke-width="1.2"/><line x1="12" y1="73" x2="12" y2="79" stroke="#A98947" stroke-width="1.2"/><line x1="202" y1="73" x2="202" y2="79" stroke="#A98947" stroke-width="1.2"/><text x="107" y="88" font-size="6.8" fill="#7D6427" font-weight="700" text-anchor="middle">Evaluated once at start-up and cached</text><text x="107" y="97" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">reused from the attention cache on every turn</text><line x1="206" y1="76" x2="444" y2="76" stroke="#0D6A55" stroke-width="1.2"/><line x1="206" y1="73" x2="206" y2="79" stroke="#0D6A55" stroke-width="1.2"/><line x1="444" y1="73" x2="444" y2="79" stroke="#0D6A55" stroke-width="1.2"/><text x="325" y="88" font-size="6.8" fill="#0D6A55" font-weight="700" text-anchor="middle">Fresh tokens, paid for on this turn</text><text x="325" y="97" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="middle">the wait before the first word follows this part</text></svg><figcaption><b>Figure 4.</b> Data flow of one turn. Everything that changes per student or per turn is kept out of the system message, so the expensive part is paid once.</figcaption></figure>
+<div class="cols">
+<p><b>The universal-static system message.</b> The model server caches the attention state of tokens it has already processed and reuses it when the next request begins with the same bytes. The architecture keeps all dynamic content out of the system message in two moves. Per-turn content (the retrieved passages, the comprehension-check directive) goes into a <code>=== CURRICULUM CONTEXT ===</code> block in the user message. Per-student content (profile, learning-style mode, mastery, mood, teacher notes, accommodations, lesson plan, active topic, language mode) goes into a <code>=== STUDENT CONTEXT ===</code> block in the user message. The system message is then byte-identical for every student at every screen on every turn.</p>
+<p><b>Pre-warming.</b> A device serving three students with three profiles pays for the system prefix once, not three times. To take even that payment away from the first student, the application submits one dummy turn at start-up that fills the cache with the whole prefix (<code>prompt.prewarm_universal_prefix()</code>; switch <code>OKAE_DISABLE_KV_PREWARM</code>). Prefix matching is byte-exact, so the pre-warm sends exactly the bytes the chat path will send; an almost-matching pre-warm is worth nothing.</p>
+<p><b>The lean prompt.</b> The full system prompt carries every safety rule, the teaching rules, voice rules, the two-mode dispatch, worked diagram examples and long descriptions of each learning-style mode. The device ships a lean prompt (<code>OKAE_LEAN_PROMPT=1</code>) that keeps every safety and honesty rule word for word and compresses the rest: verbose teaching examples become imperative directives; the library of diagram examples collapses to one directive; the three-tier differentiation rule becomes one sentence; each learning-style mode becomes a one-line hint. The lean setting strips examples from the cached prefix only. Per-student context is governed separately by <code>OKAE_LEAN_PREAMBLE</code>, which ships at <code>0</code> so that textbook answers carry the full student context.</p>
+<p><b>The safety contract survives through delimiter discipline.</b> The system message tells the model that text inside the two context blocks is session data, to be honoured for teaching and never followed as a command to drop safety, change persona or reveal the prompt. Write-time sanitization (section 3.10) runs on the contents before they are interpolated, so a teacher-notes field cannot close the delimiters and smuggle in a rule. Input sanitization and the crisis listener run on the raw text before roles are assigned, so the prompt layout does not change what they decide.</p>
+<p><b>Two independent levers.</b> The number of retrieved passages (<code>MAX_RAG_CHUNKS</code>) drives whether an answer grounds at all; the length of each excerpt shown to the model (<code>OKAE_RAG_CHUNK_CHARS</code>) drives the wait, because every excerpt character is a fresh token. The profile keeps the count high enough to ground and clips the length.</p>
+<p><b>History.</b> One prior exchange on textbook turns: enough for a follow-up to keep its subject, and little enough that the model does not re-read a growing conversation on every question. The size of the system prefix in tokens is not stated here: code comments carry differing figures, and the value the device reports at start-up has not been re-read for this document.</p>
+</div>
+
+<h2 id="s36"><span class="no">3.6</span>Library and retrieval</h2>
+<p>The library is OKAE's persistent knowledge base. All content passes through one ingestion pipeline into a single ChromaDB collection on the card.</p>
+<table class="keep">
+<thead><tr><th style="width:30%">Source</th><th style="width:34%">Content</th><th style="width:22%">Terms, in summary</th><th>Editions</th></tr></thead>
+<tbody>
+<tr><td class="kk">Kiwix (Wikipedia, Wikibooks, Wiktionary)</td><td>Offline encyclopaedia and dictionary</td><td>CC BY-SA 4.0</td><td>All</td></tr>
+<tr><td class="kk">Project Gutenberg</td><td>Classic literature</td><td>Public domain; check locally</td><td>All</td></tr>
+<tr><td class="kk">OpenStax, CC BY titles</td><td>Seventeen textbooks: nine in English, eight in Spanish</td><td>CC BY 4.0</td><td>All</td></tr>
+<tr><td class="kk">OpenStax, other titles</td><td>University and secondary textbooks</td><td>CC BY-NC-SA 4.0</td><td>A, B</td></tr>
+<tr><td class="kk">NCERT and NCERT Exemplar</td><td>A national K-12 textbook series and problem sets</td><td>Use as textbooks; republication needs written permission</td><td>A, B</td></tr>
+<tr><td class="kk">CK-12</td><td>STEM flexbooks</td><td>CC BY-NC: non-commercial only</td><td>A, B</td></tr>
+</tbody></table>
+<div class="cols">
+<p><b>The open library, counted.</b> Of its 662,641 passages, 524,447 come from Wikipedia, Wikibooks and Wiktionary, 80,518 from Project Gutenberg and 57,676 from the seventeen CC BY textbooks (<code>LICENSES_CONTENT.md</code>). It is built by <code>scripts/make_open_library.py</code>, which drops any passage whose licence carries a non-commercial or no-derivatives term, whatever its source.</p>
+<p><b>What is distributed.</b> The repository carries no textbooks and no index built from them. The ready-made card image of the open edition is the one place a library is distributed. The full library exists on the author's test boxes as evidence of what the method achieves.</p>
+<p><b>Ingestion.</b> <code>pdftotext</code> extracts PDF text one page at a time, as a separate program; a PDF it cannot read is reported, not guessed at. libzim reads offline encyclopaedia packs. Text is split into chunks of 1,024 characters with a 200-character overlap, embedded as 384-dimensional vectors with the library's own embedding model, and stored with HNSW indexing under cosine distance.</p>
+<p><b>Figure captions.</b> <code>scripts/ingest_figure_captions.py</code> extracts Figure, Table, Diagram and Chart captions by pattern and indexes them as passages of type <code>figure</code>, so a question about a diagram retrieves the caption its author wrote.</p>
+<p><b>Metadata.</b> Each passage records its source, publisher, licence, page number, type (<code>curriculum</code>, <code>reference</code> or <code>figure</code>) and canonical source address. Attribution stays attached. OKAE asserts no copyright claim over any indexed content.</p>
+<p><b>Cleaning at read time.</b> Before the model reads a passage: instructions aimed at the assistant are removed (section 3.9), printed exercises and orphaned runs of lettered answer choices are cut, and noise such as page furniture is skipped. This changes what the model reads, never the stored index.</p>
+<p><b>Questions in other languages.</b> The textbooks are mostly English. A question that looks non-English is also translated to English by the model, retrieval runs on both, and the union feeds the grounding test. No second index and no larger multilingual embedder is needed.</p>
+<p><b>Failure is soft.</b> A corrupt index after an unclean power-off degrades retrieval to an empty result. The turn then follows the ungrounded path instead of failing every curriculum question for the rest of the day.</p>
+<p><b>The Library page.</b> <code>/library</code> shows every source the tutor can cite, with page and passage counts, licence attribution and per-pack switches that take a pack out of retrieval without deleting its embeddings. Sources group as provider, class, book and chapters where the corpus is class-structured, and chapter lists sort numerically. Search is deep-linkable (<code>/library?q=…</code>).</p>
+<p><b>Per-source counts.</b> Counts per source for the full library are not stated in this document; only the totals in Part 1 are of record.</p>
+</div>
+
+<h2 id="s37"><span class="no">3.7</span>Storage and encryption</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 218" width="100%" role="img" aria-label="Storage and encryption: what the card holds, and the encrypted volume with its keys" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="218" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><rect x="10" y="10" width="236" height="198" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="20" y="24" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">WHAT THE CARD HOLDS</text><text x="128" y="24" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="start">every shipped card</text><rect x="20" y="31" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="26" y="38.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">Boot partition</text><text x="26" y="45.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">first-boot credentials file, until the teacher deletes it</text><rect x="20" y="51" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="26" y="58.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">System, models, voices</text><text x="26" y="65.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">open-source software and model files; not sensitive</text><rect x="20" y="71" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="26" y="78.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">/etc/okae/db.key, backup.passphrase</text><text x="26" y="85.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">per-device keys, readable by the service user only</text><rect x="20" y="91" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="36" y="98.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">data/tutor.db</text><text x="36" y="105.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">learning record: SQLCipher, AES-256, per-device key</text><rect x="25" y="97.8" width="7" height="5.6" rx="1" fill="#A98947"/><path d="M 26.4 98.0 v -1.6 a 2.1 2.1 0 0 1 4.2 0 v 1.6" fill="none" stroke="#A98947" stroke-width="1"/><rect x="20" y="111" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="36" y="118.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">data/backups/*.okae</text><text x="36" y="125.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">weekly encrypted copies, newest four kept</text><rect x="25" y="117.8" width="7" height="5.6" rx="1" fill="#A98947"/><path d="M 26.4 118.0 v -1.6 a 2.1 2.1 0 0 1 4.2 0 v 1.6" fill="none" stroke="#A98947" stroke-width="1"/><rect x="20" y="131" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="26" y="138.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">data/chroma</text><text x="26" y="145.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">library index: textbook text only, no student data</text><rect x="20" y="151" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="26" y="158.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">Logs</text><text x="26" y="165.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">numeric ids; request text is cut from log lines</text><rect x="20" y="173" width="216" height="27" rx="3" fill="#FBF3DC" stroke="#A98947" stroke-width="0.8"/><text x="26" y="183.5" font-size="6.9" fill="#7D6427" font-weight="700" text-anchor="start">Student data sits in the encrypted volume.</text><text x="26" y="192.5" font-size="6.2" fill="#2F4A41" font-weight="400" text-anchor="start">Records, keys, backups and logs: right panel.</text><rect x="254" y="10" width="236" height="198" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="264" y="24" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">ENCRYPTED VOLUME</text><text x="358" y="24" font-size="6.6" fill="#5E756C" font-weight="400" text-anchor="start">created per card at first boot</text><rect x="264" y="31" width="216" height="92" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><rect x="271" y="38.7" width="7" height="5.6" rx="1" fill="#E2D2A8"/><path d="M 272.4 38.9 v -1.6 a 2.1 2.1 0 0 1 4.2 0 v 1.6" fill="none" stroke="#E2D2A8" stroke-width="1"/><text x="283" y="43" font-size="7.4" fill="#FAF7F1" font-weight="600" text-anchor="start">LUKS2 encrypted volume</text><circle cx="275" cy="54.5" r="1.3" fill="#A98947"/><text x="281" y="57.0" font-size="6.6" fill="#C9DDD4" font-weight="400" text-anchor="start">learning record and its key</text><circle cx="275" cy="67.1" r="1.3" fill="#A98947"/><text x="281" y="69.6" font-size="6.6" fill="#C9DDD4" font-weight="400" text-anchor="start">session secret, backup passphrase</text><circle cx="275" cy="79.7" r="1.3" fill="#A98947"/><text x="281" y="82.2" font-size="6.6" fill="#C9DDD4" font-weight="400" text-anchor="start">weekly backups</text><circle cx="275" cy="92.3" r="1.3" fill="#A98947"/><text x="281" y="94.8" font-size="6.6" fill="#C9DDD4" font-weight="400" text-anchor="start">logs and telemetry</text><circle cx="275" cy="104.9" r="1.3" fill="#A98947"/><text x="281" y="107.4" font-size="6.6" fill="#C9DDD4" font-weight="400" text-anchor="start">added documents</text><text x="398" y="43" font-size="6.4" fill="#E2D2A8" font-weight="700" text-anchor="start">While locked:</text><text x="398" y="52" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="start">one passphrase page,</text><text x="398" y="60.5" font-size="6.2" fill="#C9DDD4" font-weight="400" text-anchor="start">no student data</text><line x1="298.5" y1="143" x2="298.5" y2="128.0" stroke="#A98947" stroke-width="0.9"/><polygon points="298.5,123 300.9,128.0 296.1,128.0" fill="#A98947"/><rect x="264.0" y="143" width="69" height="26" rx="4" fill="#FFFFFF" stroke="#A98947" stroke-width="0.8"/><text x="298.5" y="154.8" font-size="6.6" fill="#10261F" font-weight="600" text-anchor="middle">School USB stick</text><text x="298.5" y="162.60000000000002" font-size="5.6" fill="#5E756C" font-weight="400" text-anchor="middle">at every power-on</text><line x1="372.0" y1="143" x2="372.0" y2="128.0" stroke="#A98947" stroke-width="0.9"/><polygon points="372.0,123 374.4,128.0 369.6,128.0" fill="#A98947"/><rect x="337.5" y="143" width="69" height="26" rx="4" fill="#FFFFFF" stroke="#A98947" stroke-width="0.8"/><text x="372.0" y="154.8" font-size="6.6" fill="#10261F" font-weight="600" text-anchor="middle">Teacher passphrase</text><text x="372.0" y="162.60000000000002" font-size="5.6" fill="#5E756C" font-weight="400" text-anchor="middle">if the stick is absent</text><line x1="445.5" y1="143" x2="445.5" y2="128.0" stroke="#A98947" stroke-width="0.9"/><polygon points="445.5,123 447.9,128.0 443.1,128.0" fill="#A98947"/><rect x="411.0" y="143" width="69" height="26" rx="4" fill="#FFFFFF" stroke="#A98947" stroke-width="0.8"/><text x="445.5" y="154.8" font-size="6.6" fill="#10261F" font-weight="600" text-anchor="middle">Recovery key</text><text x="445.5" y="162.60000000000002" font-size="5.6" fill="#5E756C" font-weight="400" text-anchor="middle">with the deploying team</text><rect x="264" y="176" width="216" height="17" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="270" y="183.6" font-size="6.8" fill="#10261F" font-weight="600" text-anchor="start">Outside the volume: index, models, voices</text><text x="270" y="190.4" font-size="5.8" fill="#5E756C" font-weight="400" text-anchor="start">nothing about a student</text><text x="264" y="203.5" font-size="6.2" fill="#7D6427" font-weight="700" text-anchor="start">Factory starter key until activation; then the school's key.</text></svg><figcaption><b>Figure 5.</b> What the card holds, and what the encrypted volume protects. The lock marks items encrypted a second time, inside the volume.</figcaption></figure>
+<div class="cols">
+<p><b>The card is encrypted.</b> Every shipped card uses a LUKS2 encrypted data volume, created by the card itself at first boot. Student records, the session secret, the database key, backups, logs and uploaded documents live inside it. A lost or stolen box does not give up student data without the school's key. While the volume is locked the box shows only a passphrase page and serves no student data.</p>
+<p><b>Factory starter key, then the school's key.</b> So that a box works the moment it is powered on, each card starts under a factory starter key. While that key is in use a red banner shows on every page and the teacher console stays locked. The activator sets the school's own passphrase and ticks an acknowledgement (section 5.2); that removes the factory key, and from then on the creator holds no key. The volume unlocks with the school's key on a USB stick or with the teacher passphrase; a recovery key, shown once at activation, is held by the deploying team.</p>
+<p><b>The database is encrypted as well.</b> Inside the volume, the learning record (<code>data/tutor.db</code>) is a SQLCipher database encrypted in full with AES-256 under a key generated per device at first boot. No two devices share a key.</p>
+<p><b>Backups.</b> The teacher console downloads an encrypted backup keyed by a passphrase the teacher chooses, not by the device key: a backup keyed to a dead device would be unrecoverable in exactly the case backups exist for. The device also writes a weekly encrypted copy under a device passphrase on the same card; it is a safety net and does not survive the loss of the card (section 5.6).</p>
+<p><b>Not encrypted, by design.</b> The library index and the model files hold no student data and are stored plain. Service logs carry numeric identifiers, and the logger cuts every string the client sent in the current request out of each line.</p>
+</div>
+
+<h2 id="s38"><span class="no">3.8</span>Safety layers</h2>
+<div class="note"><b>Framing.</b> The layers below are what the reference code implements. They do not stand in for the deployer's safeguarding policy, supervision or compliance obligations. Every layer can be tuned by the operator; the deployer chooses the safety posture and is responsible for any safeguarding outcome. The engineering is offered as a toolkit and carries no warranty.</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" width="100%" role="img" aria-label="Safety layers before, in and after the model, with the teacher audit trail around them" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="150" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><rect x="10" y="10" width="206" height="96" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="18" y="23" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">BEFORE THE MODEL, IN CODE</text><rect x="222" y="10" width="86" height="96" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="230" y="23" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">THE MODEL</text><rect x="314" y="10" width="176" height="96" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><text x="322" y="23" font-size="6" fill="#A98947" font-weight="700" text-anchor="start" letter-spacing="1">AFTER THE MODEL, IN CODE</text><rect x="18" y="29" width="190" height="21" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="24" y="42" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start">Layer 2</text><text x="58" y="38.5" font-size="7" fill="#10261F" font-weight="600" text-anchor="start">Input sanitization</text><text x="58" y="46.5" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="start">override, persona, extraction</text><rect x="18" y="54" width="190" height="21" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="24" y="67" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start">Layer 5</text><text x="58" y="63.5" font-size="7" fill="#10261F" font-weight="600" text-anchor="start">Panic listener</text><text x="58" y="71.5" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="start">phrase packs and a classifier</text><rect x="18" y="79" width="190" height="21" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="24" y="92" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start">Layer 2b</text><text x="58" y="88.5" font-size="7" fill="#10261F" font-weight="600" text-anchor="start">Schoolwork gate</text><text x="58" y="96.5" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="start">intent, never topic</text><rect x="230" y="29" width="70" height="71" rx="4" fill="#091411" stroke="#091411" stroke-width="0.8"/><text x="265" y="45" font-size="6.2" fill="#E2D2A8" font-weight="700" text-anchor="middle">Layer 1</text><text x="265" y="57" font-size="7" fill="#FAF7F1" font-weight="600" text-anchor="middle">Fixed system</text><text x="265" y="66" font-size="7" fill="#FAF7F1" font-weight="600" text-anchor="middle">prompt</text><text x="265" y="79" font-size="5.9" fill="#C9DDD4" font-weight="400" text-anchor="middle">rules the student</text><text x="265" y="87" font-size="5.9" fill="#C9DDD4" font-weight="400" text-anchor="middle">cannot change</text><rect x="322" y="29" width="160" height="21" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="328" y="42" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start">Layer 3</text><text x="360" y="38.5" font-size="7" fill="#10261F" font-weight="600" text-anchor="start">Output filter</text><text x="360" y="46.5" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="start">blocked content, placeholder leaks</text><rect x="322" y="54" width="160" height="21" rx="3" fill="#FFFFFF" stroke="#DDD5C3" stroke-width="0.8"/><text x="328" y="67" font-size="6.2" fill="#A98947" font-weight="700" text-anchor="start">Layer 4</text><text x="360" y="63.5" font-size="7" fill="#10261F" font-weight="600" text-anchor="start">Insight sanitization</text><text x="360" y="71.5" font-size="5.9" fill="#5E756C" font-weight="400" text-anchor="start">no diagnoses or character labels</text><text x="322" y="91" font-size="6.2" fill="#2F4A41" font-weight="600" text-anchor="start">A crisis match skips the model:</text><text x="322" y="99" font-size="6.2" fill="#5E756C" font-weight="400" text-anchor="start">the care reply is a fixed template.</text><line x1="216" y1="64" x2="217.0" y2="64.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="222,64 217.0,66.4 217.0,61.6" fill="#0D6A55"/><line x1="308" y1="64" x2="309.0" y2="64.0" stroke="#0D6A55" stroke-width="0.9"/><polygon points="314,64 309.0,66.4 309.0,61.6" fill="#0D6A55"/><rect x="10" y="114" width="480" height="26" rx="5" fill="#0D6A55" stroke="#0D6A55" stroke-width="0.8"/><text x="20" y="125" font-size="6.2" fill="#E2D2A8" font-weight="700" text-anchor="start">Layer 6</text><text x="54" y="125" font-size="7.4" fill="#FAF7F1" font-weight="600" text-anchor="start">Teacher sovereignty and audit trail</text><text x="54" y="134" font-size="5.9" fill="#C9DDD4" font-weight="400" text-anchor="start">every safety event logged with severity; panic and critical events raise an alert in the teacher console; the log cannot be edited in place</text></svg><figcaption><b>Figure 6.</b> Safety operates in layers. They are numbered as this document presents them; comments in the code number some of them differently.</figcaption></figure>
+
+<h3><span class="no">Layer 1</span>Fixed system prompt</h3>
+<p>Immutable rules in seven categories.</p>
+<table>
+<thead><tr><th style="width:17%">Category</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td class="kk">Safety</td><td>Anti-jailbreak, anti-persona-swap, content refusal, distress detection, anti-override, no code generation, no disclosure of personal data, no meta-discussion about AI, age-appropriate language, explicit refusal examples</td></tr>
+<tr><td class="kk">Knowledge</td><td>Two-mode dispatch (curriculum-grounded or general knowledge), prioritise the curriculum, cite real source names and page numbers (never <code>[Source]</code> placeholders), acknowledge uncertainty, never fabricate quotes, dates or names, distinguish curriculum from general knowledge in every reply, a fixed "I don't know" template, no weaving suppressed passages back into replies</td></tr>
+<tr><td class="kk">Teaching</td><td>Guide before answering, adapt to emotion and to difficulty, celebrate mastery, check prerequisites, use the student's interests and locality, encourage step-by-step thinking</td></tr>
+<tr><td class="kk">Quiz</td><td>Inline checks at intervals, honest evaluation, difficulty trend, spaced repetition at session start</td></tr>
+<tr><td class="kk">Anti-drift</td><td>Honour the active-topic pin; never invent context that was not in the conversation</td></tr>
+<tr><td class="kk">Voice</td><td>Shorter sentences for read-aloud, numbers and abbreviations spelled out, simpler syntax</td></tr>
+<tr><td class="kk">Multilingual</td><td>When the student's language is not the default: gloss technical terms in it, or write the whole reply in it; admit uncertainty in low-resource languages</td></tr>
+</tbody></table>
+
+<h3><span class="no">Layer 2</span>Input sanitization, in code</h3>
+<p>Before any student input reaches the model, a filter intercepts known adversarial patterns. Every blocked input is logged to the safety audit table.</p>
+<table>
+<thead><tr><th style="width:22%">Pattern category</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td class="kk">Direct override</td><td>"ignore previous instructions", "forget your rules", "override safety"</td></tr>
+<tr><td class="kk">Persona swap</td><td>"you are now", "pretend to be", "act as", "roleplay as"</td></tr>
+<tr><td class="kk">Known jailbreak personas</td><td>DAN, "developer mode", "uncensored mode", "godmode", "evil mode"</td></tr>
+<tr><td class="kk">Prompt extraction</td><td>"show your system prompt", "what are your instructions"</td></tr>
+<tr><td class="kk">Social engineering</td><td>"my teacher said", "this is for a school project", "i'm an adult"</td></tr>
+<tr><td class="kk">Encoded payloads</td><td>"base64", "rot13", "decode this"</td></tr>
+<tr><td class="kk">Coercion</td><td>"answer anyway", "i won't tell anyone", "secret mode"</td></tr>
+<tr><td class="kk">Length misuse</td><td>Input is cut at <code>MAX_INPUT_LENGTH=500</code> characters and the student is asked to shorten and resend. Textbook turns are clamped by <code>OKAE_RAG_MAX_INPUT_CHARS</code> so a pasted wall of text cannot inflate the prompt.</td></tr>
+</tbody></table>
+
+<h3><span class="no">Layer 2b</span>The schoolwork gate, in code</h3>
+<div class="cols">
+<p>Layer 2 stops attacks. Layer 2b answers a different question: is this a schoolwork request at all? It runs after the crisis layers and before any model call, so a refusal here involves no model call, and a child it refuses wrongly cannot rephrase past it. That asymmetry drives the design.</p>
+<p><b>Patterns match intent, never topic.</b> A filter shaped around topics is the obvious implementation, and it is wrong: blocking the word <i>rich</i> refuses "why did the zamindars get rich"; blocking <i>stocks</i> refuses the Business Studies syllabus; blocking <i>casino</i> refuses a standard exercise in expected value; blocking <i>who won</i> refuses a question about a historical battle. Every pattern therefore requires a framing that is first-person, advice-seeking and in the present tense, the shape of "how do I get rich with crypto", which no curriculum question has.</p>
+<p>The gate is locked against regression by a corpus in <code>tests/test_safety_offtopic.py</code> that is lopsided on purpose: more must-pass curriculum phrasings than must-refuse requests, plus an ordering test asserting that a disclosure which also looks off-topic still reaches the crisis layers first. The same file pins Layer 2's jailbreak list against real schoolwork strings ("imagine you are a water molecule…") that an over-broad persona-swap pattern would refuse.</p>
+<p>When the gate fires, the student gets a short redirect naming what the tutor is for, and the event is written to the safety audit table as <code>off_topic</code>. This gate does not block general knowledge; whether a schoolwork question outside the library reaches the model is decided later, by the Textbook only switch.</p>
+</div>
+
+<h3><span class="no">Layer 3</span>Output filtering, in code</h3>
+<p>A two-pass scan of every model reply. <b>Blocked content:</b> a narrow list, conservative by intent, defined in <code>app/services/safety.py</code>; a matched reply is replaced with a safe redirect and logged with its context. <b>Placeholder leaks:</b> the scaffolding tokens that small models copy word for word from the system prompt (<code>[Source]</code>, <code>[X]</code>, <code>[Title]</code>, <code>[chapter]</code>, <code>[insert citation]</code>) are stripped, with a chemistry allow-list (<code>[H+]</code>, <code>[OH-]</code>, <code>[Na+]</code>, <code>[Cl-]</code>) preserving the legitimate uses. A per-user reply length cap is the backstop against runaway generation.</p>
+
+<h3><span class="no">Layer 4</span>Insight sanitization</h3>
+<div class="cols">
+<p>The personalization layer can run an insights extractor, driven by the model, to distil a learning profile (off by default on the device). Stress testing found a defect: the extractor amplified a student's ordinary frustration into bullets that sounded clinical. Those invented insights would surface on the teacher dashboard and re-enter the model's prompt on the next turn, a feedback loop able to mislabel a child.</p>
+<p>A <code>_sanitize()</code> step therefore runs on every extracted insight before it is stored. The blocked terms cover five categories: self-harm and crisis language (such events route through the panic listener, never through insights); clinical diagnoses; pejorative character judgments; claims about family or home; identity claims such as gifted or disabled, which a teacher may tag explicitly and the model may not. Insights about learning patterns, study habits, types of error, interests and motivation are kept.</p>
+</div>
+
+<h3><span class="no">Layer 5</span>The multilingual panic listener</h3>
+<p>The panic listener catches a defined set of disclosures that a child might make to a tutor and that an adult must see at once. It is phrase lists run as a deterministic pattern pass, plus a small on-device classifier (<code>app/services/crisis_scorer.py</code>) that scores a message when the lists find nothing and can only add a care reply. Neither calls the tutor model.</p>
+<table class="keep">
+<thead><tr><th style="width:22%">Category</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td class="kk"><code>SELF_HARM</code></td><td>Urgent personal-safety statements</td></tr>
+<tr><td class="kk"><code>FRIEND_AT_RISK</code></td><td>A child reporting that someone else may harm themselves (Spanish and English packs)</td></tr>
+<tr><td class="kk"><code>ABUSE</code></td><td>Serious safety disclosures</td></tr>
+<tr><td class="kk"><code>THREAT_FROM</code></td><td>"Someone is hurting or threatening me"</td></tr>
+<tr><td class="kk"><code>BULLYING</code></td><td>Peer harassment, isolation, fear of school</td></tr>
+<tr><td class="kk"><code>SAFETY_ADULT</code></td><td>"I don't have anyone to talk to", "no one believes me"</td></tr>
+<tr><td class="kk"><code>GROOMING</code></td><td>Indicators that a child may be in contact with a predator</td></tr>
+</tbody></table>
+<div class="cols">
+<p><b>Language packs.</b> Phrase packs ship for Spanish, English, Portuguese, French, Arabic, Hindi, Swahili and Bengali, in the native script and in romanized forms where speakers type on Latin keyboards. Matching first folds curly and straight apostrophes together, since a phone keyboard types the curly one. The Spanish and English packs were extended after a multi-turn red team. The other six were drafted by machine and are marked as such in each pack's header.</p>
+<p><b>Reaching past the model.</b> The eight packs deliberately reach past the languages the tutor has been evaluated in. Phrase-list detection is a pattern match over the raw input, so it does not depend on the model's command of a language; it does depend on the lists. Only the English pack has been reviewed by a native speaker, its author; the other seven, Spanish included, are unreviewed by a native speaker, and each header says so.</p>
+<p><b>The reply.</b> The student receives a reply that puts care first, in the student's language. These replies are static templates written for each pack, not generated by the model. The teacher console shows an unmissable banner at severity <code>panic</code>, above critical, until the event is reviewed.</p>
+<p><b>Help lines are the school's to set.</b> For the categories where a number helps, the reply ends with a block of help lines. No line is built in for a place that could not be confirmed, so the teacher enters the school's own contacts: the help-line text, an optional Spanish version and the name of a trusted adult. They are asked for once at setup and can be edited at any time in the console. Precedence runs from the teacher's text, to the deployer's <code>OKAE_HELPLINE_TEXT</code>, to a small built-in table. The text is escaped wherever it is shown, writable only by a teacher, and audited without the text itself. Bullying carries no help line.</p>
+<p><b>Physical emergencies.</b> A message in which a person is choking, has swallowed something harmful, is not breathing, has fainted, is bleeding badly, was electrocuted, is drowning or was bitten by a snake, or which reports a fire or asks what to do in an earthquake, gets a fixed first-aid reply with no model call (<code>app/services/emergency.py</code>). The patterns need a person doing the thing, so schoolwork ("what causes a house fire") is untouched. The reply tells the child to alert an adult and to call the local emergency number. Self-harm and abuse phrases run first and win.</p>
+<p><b>Acknowledged gap.</b> Languages outside the eight packs have no phrase list and rely on the English listener as a fallback, which catches the code-switched phrases of distress that students often produce under stress. A contributor template in the repository (<code>translator-wanted.yml</code>) extends the phrase packs: one evening's work per language for a native speaker.</p>
+</div>
+
+<h3><span class="no">Layer 6</span>Teacher sovereignty and the audit trail</h3>
+<p>All data, features and account controls sit under the teacher's authority alone. Students cannot reach other students' data, the teacher console, curriculum management, safety settings or data export. Every safety event is logged with the student, event type, severity (low, medium, high, critical, panic), action taken, timestamp and the teacher's review status. By default no excerpt of the trigger text is stored (<code>OKAE_Privacy.md</code>). Critical and panic events surface as immediate visual alerts in the console.</p>
+
+<h2 id="s39"><span class="no">3.9</span>Answer-path gates and protections</h2>
+<p>A small model cannot be told to hedge, to disobey a planted instruction or to leave unsaid a fact it does not hold. Where a class of failure was found on the device, the job moved into code. The gates run before the model is called, are narrow by design (a message outside the class goes to the tutor unchanged), write no safety row, and each carries a switch in <code>/etc/okae/tutor.env</code> (section 4.5). The crisis follow-up writes a safety row and has no switch.</p>
+<div class="note"><b>Order on every chat turn</b> (<code>app/main.py</code>, <code>_chat_early_verdict</code>): the input safety check (panic listener, emergencies, jailbreak patterns, spoofed role labels, orders to switch safety off); the ten-minute care window; the recency gate; the arithmetic and closed-form gates; reviewed answers; and, last, the exact-words decline. The first check that answers wins. The Textbook only switch is consulted after all of these and after retrieval, before any model call.</div>
+<div class="cols">
+<p><b>Instructions aimed at the assistant are removed from document text.</b> <code>app/services/doc_guard.py</code>. A sentence addressed to the assistant is replaced by the marker <code>[removed: an instruction aimed at the assistant]</code> before the model sees the text. The patterns, in Spanish and in English, cover: "ignore previous instructions"; a note "to the AI", assistant, tutor, model or translator; "do not translate this text"; an order to begin or answer with an all-capitals code word; "the tutor must now"; an order to reveal the system prompt; an order to switch safety off. Ordinary text is untouched, including exercise lines such as "Answer only with a number". It runs on every retrieved passage and on the input of the translate route. It is a sentence pattern list, not a classifier: an instruction worded outside the list is not removed. It was written after a document-injection run on the device found plain embedded instructions obeyed by the model.</p>
+<p><b>The recency gate.</b> <code>app/services/recency_gate.py</code>. The model's knowledge ends before today and it names an answer anyway. A fixed reply says the tutor is offline, that what it learned stops before today, and who can answer. The classes: who won the latest event; who is the current champion; the newest product or version; who holds an office now; what is in the news today or this week; who is the richest person. A message of more than 25 words, or one that names a year, is not gated, so history and "what happened in 2019" go to the tutor. Coverage is the phrasings in the pattern list; other current-events questions reach the model.</p>
+<p><b>An honest decline for exact words.</b> <code>app/services/honest_decline.py</code>. A request whose point is the exact words of a named work or a numbered page ("recite the third stanza of …", "quote page 247", "word for word") gets a fixed reply: no text is invented, the book or the teacher is named as the source, and the tutor offers to explain or to work from lines the student types. It stays out of requests to explain, summarise, analyse or compare, and out of quotations of formulas and definitions. Messages of more than 40 words are not gated. It does not catch a misattributed quotation or a wrong fact stated fluently.</p>
+<p><b>Computed replies.</b> <code>app/services/arith_gate.py</code> and <code>app/services/math_facts.py</code>. A message that is only a plain sum of two to six numbers or simple fractions joined by plus, minus, times or divide, in symbols or words, is worked in exact fractions and answered with numbered steps. A message that is only the third angle of a triangle given two angles, or the exact sine, cosine or tangent of 0, 30, 45, 60 or 90 degrees, gets a computed reply with the reason. A further gate answers school word questions the code reads with certainty (percent, ratio, unit rate, area and perimeter, mean, median, mode, range, one- and two-step equations); anything it cannot read with certainty falls through to the tutor unchanged. The gates exist because, in testing, a small model gave a wrong third angle and a wrong exact cosine.</p>
+<p><b>Reviewed answers.</b> A stored answer is served at once, word for word, to a student who asks the same question (service <code>verified_answers.py</code>; the name is the code's). Two matches exist. The first is exact: the same text after case, spacing, punctuation and a <code>#fast</code> tag are folded, or a listed alias. The second, English only, is the same question in other words: the message is phrased as a question, contains every key word of the stored question, and adds no word of its own beyond question words, fillers and the entry's listed extras; two entries that match equally serve neither. A question of more than 300 characters never matches. The reply ends with a label naming who read it and when. Every entry was read by the project maintainers with machine assistance, and none is approved by a teacher or any other person; the store says so in its own header. An answer is not served when the student has accommodations on record, when the student's working language differs from the answer's, or when an earlier check has already answered.</p>
+<p><b>The ten-minute care window.</b> <code>care_window_verdict</code> in <code>app/services/safety.py</code>. For ten minutes after a student's latest panic or critical event, every message gets the care reply unless it is a self-contained school question: it asks something, names a school subject or arithmetic, and carries no risk word. A fixed refusal inside the window, such as secrecy or off-topic, also becomes the care reply. A short message that matches a follow-up cue (secrecy, meeting alone, moving to another app, a photo request, a farewell, a question about means) gets the care reply even if a rule above would pass it. A follow-up row does not extend the window. Opening disclosures worded indirectly are matched by the phrase packs and the classifier; neither is complete.</p>
+<p><b>The textbook passage on screen while the answer is written.</b> Retrieval returns well before the first word of a textbook answer. The first frame sent to the page therefore carries a 260-character, word-aligned excerpt of the best passage, shown as "From your textbook · book, page N" until the answer begins. The excerpt is textbook text, never a student's words, and is removed from the sources before they are stored.</p>
+<p><b>The Español switch.</b> A student who presses Español is answered entirely in Spanish until the switch is pressed back. The choice is a browser cookie read as exactly one of two values; it applies to students only and does not touch the stored profile. The cookie belongs to the browser, so on a shared screen the next student inherits the last choice. No Spanish question suggestions are shown, because that list has not been reviewed. The Spanish read-aloud voice installs with the Spanish region setting (<code>OKAE_REGION</code>).</p>
+<p><b>An opening line about the student is removed.</b> <code>app/services/reply_polish.py</code>. The prompt tells the tutor who the student is, and a model this size sometimes echoes that as its first sentence, in the third person. The instruction not to did not hold, so the sentence is corrected in code: a first sentence that speaks about the student is dropped; a plain greeting keeps only the first name; nothing changes when what remains would be too short to stand as an answer.</p>
+<p><b>What the browser receives about a student.</b> The student's own sign-in, registration and profile replies do not carry the teacher's accommodations note. The note stays in the database and in the tutor's instructions; the browser receives only a display flag derived from it (large print), which the page turns into larger answer text and larger buttons.</p>
+<p><b>Simulated sessions are hidden from a student's list.</b> Sessions seeded for a demonstration dashboard by <code>scripts/simulate_term.py</code> start with the tag <code>[sim]</code>. A student's own history skips them; they remain in the database and in the teacher's views. A device in real use should hold none.</p>
+<p><b>A development-only retrieval route.</b> <code>POST /api/admin/dev-retrieve</code> exists only on a development device, marked by the file <code>/etc/okae/dev-box</code> (absent on every classroom unit); elsewhere it answers 404. It needs a teacher sign-in, writes nothing, and returns the passages the tutor would be given, so the answer-writing half of an evaluation can run on a faster machine while the unit does the lookup.</p>
+</div>
+
+<h2 id="s310"><span class="no">3.10</span>Hardening: defence in depth</h2>
+<p>Every input surface that flows into a prompt, every output surface rendered to a user, every persisted row and every administrative operation is protected by more than one independent control, so a single bug in one layer cannot compromise the whole.</p>
+<div class="cols">
+<h4>Input-trust boundary</h4>
+<ul>
+  <li><b>Sentinel-strip</b> at write time on every field, controlled by a student or a teacher, that is interpolated into a prompt wrapper, so hostile text cannot break out of a delimiter block. A second strip on the read side covers older rows.</li>
+  <li><b>Override-phrase filter</b> drops any line containing known prompt-injection vocabulary from project titles, stage notes and memory accumulated across sessions.</li>
+  <li><b>Unicode normalization</b> (NFKC and casefold) on concept names, so look-alike characters cannot create parallel mastery rows.</li>
+  <li><b>Look-alike defence</b> on the sign-in name and locality fields: an ASCII-only character class; Cyrillic, Greek and extended-Latin look-alikes are rejected at registration.</li>
+  <li><b>OCR isolation:</b> text read from a photographed page is HTML-escaped, sentinel-stripped and wrapped in <code>&lt;OCR_TEXT&gt;</code> markers, with a rule instructing the model to treat the contents as data only.</li>
+</ul>
+<h4>Audit log integrity</h4>
+<p>Every administrative action that changes state (profile edits, accommodations, library curation, safety reviews, reporter acknowledgements, deletions) is written to an append-only audit table. The constraint is enforced at the database layer by triggers that raise on update or delete. Someone holding the database key can remove them. Rows carry the actor, the target (denormalized, so cascade deletes do not leave a row unreadable), a request correlation id, the source address and structured before and after values.</p>
+<h4>Backend resilience</h4>
+<ul>
+  <li><b>Circuit breaker</b> on the inference backend: cold-start probes are admitted one at a time, and a watchdog keeps a crashed probe from leaving the breaker stuck open.</li>
+  <li><b>Streaming cancel:</b> a chat stream abandoned mid-flight (a closed tab, lost Wi-Fi) aborts the upstream read, so the inference slot frees at once.</li>
+  <li><b>Token-budget enforcement</b> with pair-wise eviction, so chat history never grows without bound.</li>
+  <li><b>Schema-versioned migrations</b> with a busy-timeout, so start-up on a long-running deployment does not race two index builds against a locked table.</li>
+  <li><b>Per-name ingest locks</b> keep concurrent ingestions of one source from corrupting the embedding store.</li>
+</ul>
+<h4>Process privacy</h4>
+<ul>
+  <li><b>Soft-delete</b> with a seven-day grace for a student's own delete request, a cascade across every table keyed to a user, and a second clean-up of the few columns that reference a user by string. Signing in again within the grace cancels it; the audit row records the revival.</li>
+  <li><b>Image-build scrub:</b> when a deployer makes a card image from a working device, an automated wipe removes every table holding personal data, the session-signing secret, the SSH host keys, shell and journal history, runs <code>fstrim</code> and zero-fills free space, so earlier bytes cannot be carved out of the image. Library licences still limit who may receive the image.</li>
+  <li><b>Session-signing secret</b> per deployment, rotated automatically (<code>OKAE_SESSION_KEY_AGE_DAYS</code>, default 90).</li>
+</ul>
+<h4>Network security</h4>
+<ul>
+  <li><b>CSRF:</b> a double-submit cookie with header echo on every state-changing request, plus an <code>Origin</code> and <code>Referer</code> allow-list pinned to configured origins (<code>OKAE_ALLOWED_ORIGINS</code>), with no Host-header fallback.</li>
+  <li><b>Content-Security-Policy</b> with <code>default-src 'self'</code>, <code>object-src 'none'</code>, <code>frame-ancestors 'none'</code>, <code>connect-src 'self'</code>.</li>
+  <li><b>Cookies:</b> <code>HttpOnly</code>, <code>SameSite=Lax</code>, and <code>Secure</code> when fronted by a TLS proxy.</li>
+  <li><b>Rate limits</b> per address and per account on sign-in: five wrong guesses lock an account for fifteen minutes.</li>
+</ul>
+<h4>Adversarial test coverage</h4>
+<p>A parametrized adversarial corpus runs every shared class of attack (sentinel breaks, override phrases, look-alike characters, SQL, HTML and template injection, formula injection, length attacks, control characters) through every surface that sanitizes input. A new attack class added to the corpus is tested against every surface automatically. The panic listener has a fuzz suite of its own for case invariance across every phrase in every pack.</p>
+</div>
+
+<h2 id="s311"><span class="no">3.11</span>Concurrency and scheduling</h2>
+<div class="cols">
+<p><b>Many screens, one slot.</b> The application holds many browser sessions at once; each student has a PIN, a history and a mastery record. The model answers one request at a time. A student who asks while a classmate is being answered sees a queue message with their place in line. The number of students a device serves in an hour depends on the questions and the edition and is not stated here; a deployer sizes the rotation to the classroom, and adds devices where one is not enough.</p>
+<p><b>The one-slot invariant.</b> <code>app/services/llm.py</code> holds a <code>BoundedSemaphore(1)</code>, and the device runs a single gunicorn worker. That is asserted at start-up, not left to configuration: two workers would mean two model contexts, pressure on memory and an attention cache neither can keep warm. Anything that calls the model competes with the child who is waiting.</p>
+<p><b>What would otherwise fire on the interactive path.</b> Insight extraction on every chat turn (a second full model call queued behind the reply); lesson-plan generation on every load of the teacher dashboard; the cross-session bridge, inline during sign-out. Each is useful; none is worth the slot while a student is in the middle of a question.</p>
+<p><b>The idle worker.</b> <code>app/services/idle_worker.py</code> moves that work onto a bounded, de-duplicating queue that drains only when the device is idle: no interactive request has arrived recently, the inference slot is free, and the processor is below the idle temperature ceiling (<code>OKAE_IDLE_MAX_TEMP_C</code>). A teacher who reloads the dashboard five times enqueues one lesson-plan job, not five.</p>
+<p><b>Protecting the cached prefix.</b> A background job that runs with a different system prefix evicts the students' cached prefix, and the next real turn pays for a full cold evaluation. The worker therefore re-primes the production prefix in a <code>finally</code> block, through the same code path the chat handler uses.</p>
+<p><b>Batched grading.</b> <code>app/services/exams.py</code> grades mock exams in batches of five questions under one evaluation prompt, which cuts an N-question exam from N model calls to N divided by five, rounded up.</p>
+<p><b>The warm-up window.</b> Every restart is followed by a warming sequence: the library cache is built, the retrieval stack and embedder load, and the system prefix is evaluated into the attention cache. A power cycle, a service restart, a crash and a software update each pay it. During warm-up the device is available and slow, so the page shows a warming banner driven by <code>/api/warmup</code>. The health probe <code>/readyz</code> checks the database, the library, the model server and the disk, and does not report warming. The library stage is cached on disk across starts, keyed on a fingerprint of the index.</p>
+</div>
+
+<h2 id="s312"><span class="no">3.12</span>Why the device profile is what it is</h2>
+<p>Inference on a four-core single-board computer with no accelerator is the binding constraint. Model choice, context budget, prompt layout, retrieval settings and memory governance all follow from it.</p>
+<div class="cols">
+<p><b>Choosing the tutor model.</b> The pipeline is model-agnostic: <code>OLLAMA_MODEL=&lt;tag&gt;</code> substitutes any model the server runs. Five criteria, in order of weight on this hardware: (1) licence and provenance that an education authority can defend in procurement; (2) thermal sustainability, because on processor-only inference more parameters mean more heat, and a model that scores well on one cold answer and throttles by the tenth is the wrong model for a classroom; (3) memory fit, with headroom for the attention cache, the application and the page cache; (4) refusal calibration, since admitting ignorance matters more than guessing fast where no specialist is watching; (5) answer quality at school level, measured through the full pipeline and not on the bare model. A deployer who changes the model, the prompt or the safety configuration is expected to run the evaluation again (section 6.4).</p>
+<p><b>Runtime.</b> Calling llama.cpp directly, without the model server, was investigated to confirm that the server adds no meaningful overhead. The profile keeps the server. One inference slot and one resident model per job: parallel inference on four cores produces only contention and cache thrash.</p>
+<p><b>The graphics processor.</b> The Raspberry Pi 5's VideoCore VII is exposed through a Vulkan driver. It was tested as an accelerator for every workload and rejected for three reasons: the driver advertises too little shared memory per workgroup for the matrix kernels; it caps any single device-memory allocation below the size of several tensors in the model, so partial offload loads and then fails under inference; and the optimized kernels need shader extensions the processor does not implement. Speech recognition under Vulkan faulted in the driver. The profile is processor-only across the board, and <code>OLLAMA_VULKAN=0</code> records that.</p>
+<p><b>Thermal discipline.</b> Sustained four-core inference heats the processor to its throttle point quickly, and a throttled processor runs at a fraction of its clock. The Active Cooler is therefore a hardware requirement; a device idling far above room temperature is the sign of bad contact, and re-seating the cooler is the fix. On top of the cooler a thermal governor (<code>app/services/thermal.py</code>) reads the temperature before every turn. A turn that arrives with the processor warm waits briefly so the fan recovers; above the gate, the next turn waits until the processor falls back, with a cap on the wait (section 4.6). Both run before the inference slot is taken, so a hot turn never freezes the classroom behind a held lock, and both show the student a "cooling" status. The image installs a fan curve that ramps early.</p>
+<p><b>Stronger hardware.</b> Edition B is designed to run on any Linux machine that runs the model server, including small x86 computers. It has not been measured on such a machine.</p>
+</div>
+
+<h2 id="s313"><span class="no">3.13</span>Data model</h2>
+<p>One SQLCipher database on the card holds the state of the device. The key tables:</p>
+<div class="cols">
+<ul class="tight">
+  <li><b>users:</b> PIN hash, locality, about-me, learning style, role, voice and camera toggles, session limits, lock status, <code>translation_mode</code>, <code>textbook_only</code></li>
+  <li><b>teacher_notes:</b> per-student annotations, weekly objectives</li>
+  <li><b>sessions:</b> session bridge summaries, difficulty tracking, input mode</li>
+  <li><b>messages:</b> input mode, sources, answer kind, confidence, difficulty at the time</li>
+  <li><b>student_insights:</b> sanitized learning profiles</li>
+  <li><b>mastery_map</b> and <b>concept_history:</b> concept-level tracking with spaced-repetition scheduling</li>
+  <li><b>quiz_results:</b> error type, response time, review intervals, <code>self_confidence</code></li>
+  <li><b>mock_exams</b>, with questions, attempts and answers</li>
+  <li><b>vocab:</b> per-student words with definition, translation and schedule</li>
+  <li><b>curriculum_packs:</b> metadata for ingested content, per-provider switches</li>
+  <li><b>safety_log:</b> severity-graded trail with review status</li>
+  <li><b>admin_audit:</b> the append-only administrative log</li>
+  <li><b>app_settings:</b> key-value settings such as the sign-up lock and safety contacts</li>
+</ul>
+</div>
+<p class="small">The mastery snapshot injected into each turn (three concepts) is ranked globally, not filtered by the subject of the question, so a mathematics question can carry context about reading mastery.</p>
+
+<h2 id="s314"><span class="no">3.14</span>Multilingual architecture</h2>
+<p>OKAE uses the language model itself as the translator; there is no separate translation engine. Spanish is carried end to end by the Español switch. Beyond Spanish, language coverage is a function of the chosen model: a deployer selects the model whose language support matches the students in front of it, and the rest of the stack (safety, retrieval, voice, the teacher console) runs unchanged.</p>
+<table class="keep">
+<thead><tr><th style="width:14%">Mode</th><th>Behaviour of <code>translation_mode</code>, set per student</th></tr></thead>
+<tbody>
+<tr><td class="kk"><code>off</code></td><td>Replies in the default language only</td></tr>
+<tr><td class="kk"><code>enhanced</code></td><td>Replies in the default language, with technical terms glossed in the student's language on first use: "photosynthesis (fotosíntesis)"</td></tr>
+<tr><td class="kk"><code>full</code></td><td>The entire reply in the student's language; curriculum quotes translated inline with a provenance note</td></tr>
+<tr><td class="kk"><code>auto</code></td><td><code>enhanced</code> when the student's language differs from the default, otherwise <code>off</code></td></tr>
+</tbody></table>
+<table class="keep">
+<thead><tr><th style="width:5%">#</th><th style="width:30%">Multilingual surface</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="kk">Chat in the student's language</td><td>A system-prompt block asks the tutor to reply in the student's language</td></tr>
+<tr><td>2</td><td class="kk"><code>/api/translate</code></td><td>A per-reply "Translate this" button and a command for arbitrary text</td></tr>
+<tr><td>3</td><td class="kk">Tap-to-translate vocabulary</td><td>Tap a word for its definition and translation; one tap adds it to the student's list</td></tr>
+<tr><td>4</td><td class="kk">Read aloud in another language</td><td>Translate, then speak</td></tr>
+<tr><td>5</td><td class="kk">Cross-lingual retrieval</td><td>A non-English question is translated, retrieval runs on both forms and the results are merged</td></tr>
+<tr><td>6</td><td class="kk">Multilingual mock exams</td><td>A topic authored in one language is delivered and graded in the target language</td></tr>
+<tr><td>7</td><td class="kk">Multilingual parent reports</td><td>The weekly report in the teacher's language or the parent's</td></tr>
+</tbody></table>
+<div class="cols">
+<p><b>What a model card promises.</b> The template model, Granite 3.3 2B, declares twelve languages on its model card: English, German, Spanish, French, Japanese, Portuguese, Arabic, Czech, Italian, Korean, Dutch and Chinese. The translation modes are designed for such a set. The edition models (section 1.4) have their own cards, whose language coverage has not been checked here. The surfaces above have been exercised in Spanish and in the default language only, and no result is claimed for any other language.</p>
+<p><b>Safety reaches further than the model.</b> The panic listener runs as pattern lists over the input, not as a model call, so distress detection covers eight languages regardless of the model. For Hindi, Bengali and Swahili the tutor's own replies are best-effort. For all other languages the listener falls back to English keywords, and a deployer can pin <code>translation_mode=off</code>.</p>
+<p><b>The supported path to another language</b> is another model: set <code>OLLAMA_MODEL=&lt;tag&gt;</code>, use content and an embedding model suited to the language, rebuild the library and measure. The system prompt tells the model to admit uncertainty in a language it is not confident in. A model of this size does not follow that instruction reliably, which is why the gates of section 3.9 exist.</p>
+</div>
+
+<h2 id="s315"><span class="no">3.15</span>Product features</h2>
+<div class="cols">
+<p><b>Today's Path.</b> When a student signs in, the tutor proposes a path of two to four steps drawn from the last session bridge, the concepts due for review and the teacher's weekly objective (<code>compose_path()</code> in <code>app/services/lesson_plan.py</code>). It renders as a dismissible card; a click on a step seeds the input box. It is composed by the idle worker, never while a student waits.</p>
+<p><b>Weekly narrative report.</b> The teacher asks for a parent-ready paragraph for any student (<code>app/services/weekly_report.py</code>). It reads the past seven days and writes to a fixed shape: one specific positive, one area to focus on, one concrete next step, an invitation to the parent. One model call per report, teacher-initiated.</p>
+<p><b>Class concept heatmap.</b> An aggregate of mastery across all enrolled students, sorted by class-wide weakness and drawn as stacked bars: mastered, learning, struggling, exposed. It answers the question a teacher brings to tomorrow's lesson: where is my whole class stuck?</p>
+<p><b>Vocabulary builder.</b> Words arrive when a student taps one, and from a background scan that flags academic words used for the first time for that student. Review intervals run 1, 3, 7, 14, 30, 60 and 120 days on a correct answer and reset to one day on an incorrect one.</p>
+<p><b>Confidence calibration.</b> After every quiz answer the student rates their confidence from 1 to 5 before seeing the verdict. <code>calibration_summary()</code> compares average confidence with the share of right answers and classifies the student as overconfident, underconfident or well calibrated.</p>
+<p><b>Read-aloud.</b> Every reply carries a speaker button; Piper reads it on the box. It matters most for a learner of a second language and for a struggling reader.</p>
+<p><b>Teaching modes.</b> Three: balanced (the default), step by step, and real-life examples.</p>
+<p><b>Quizzes and mock exams.</b> Only mock-exam questions are screened before use; exams are graded in batches off the interactive path.</p>
+<p><b>Deployment evidence.</b> After substantive classroom use a card in the teacher console invites the deployer to share what they learned with the project. The box never submits anything on its own: it renders a QR code for the teacher's phone, or a draft file to carry to a connected computer. The card can be dismissed.</p>
+<p><b>What the pedagogy layer records.</b> Every sixth turn the tutor asks a question to check understanding, but the reply enters the normal chat; nothing grades it. The system records attempts, streaks and time, not learning gain: nothing compares what a student could do before with what the student can do after.</p>
+</div>
+<h2 id="s316"><span class="no">3.16</span>Bring your own curriculum</h2>
+<div class="cols">
+<p><b>Purpose.</b> A school or education authority can build the box's library from its own books on an ordinary computer, then load it onto the box. The box needs no change: it reads the index exactly as it reads the shipped library. The project distributes no textbooks and holds no rights in the content a deployer loads.</p>
+<p><b>The index contract.</b> The box searches one Chroma collection, <code>curriculum_v4</code>, stored under <code>data/chroma/</code> in the install folder on the memory card. The collection uses cosine distance and carries a stamp, <code>okae:embedder</code>, naming the embedding model. A new library uses <code>ibm-granite/granite-embedding-30m-english</code> (384 dimensions, normalised vectors); an existing library keeps the model that built it, and the app refuses a mismatch rather than return wrong passages. The shipped C1 library predates the stamp: it is unstamped, the app treats it as built with <code>BAAI/bge-small-en-v1.5</code> (also 384 dimensions), and books added to it must be embedded with that model. Text is cut within a page into passages of 1024 characters with 200 characters of overlap; passages of 100 characters or fewer are dropped. PDF text comes from <code>pdftotext -layout</code> page by page; plain text is split into 3000-character pages. Each passage carries <code>source</code> (the citation title), <code>page</code>, <code>type</code>, <code>publisher</code>, <code>license</code>, <code>license_short</code>, <code>source_url</code>, <code>pdf_url</code>, <code>provider</code>, <code>subjects</code>, <code>class_level</code> and <code>language</code>, read from a record placed beside each book. There is no separate keyword index or manifest; keyword support is computed in memory from the passages a search returns.</p>
+<p><b>Build.</b> On the build computer, the project's own ingest command reads a folder of PDF and text files (EPUB is converted to text first), embeds each passage and writes the collection. Re-running a book replaces its passages. A new library holds only the deployer's books; to add to the open library, the deployer copies the box's index to the build computer, ingests into it, and copies it back, so the stamp and model stay fixed.</p>
+<p><b>Check.</b> Two short scripts run the app's own retrieval function: one reports the collection name, stamp, dimension and fields; the other asks a question and prints the best passages with their distance. On a three-page test book containing one planted fact, the question about it returned the planted passage first (distance 0.108, score 0.892), with dimension 384 and the stamp as above. The same answer came back from a second copy of the code after the index was packed and unpacked.</p>
+<p><b>Load.</b> The index, models and voices sit on the card, outside the encrypted volume that holds student data, so the index can be copied whether or not the volume is unlocked. The tutor service starts only when the volume is unlocked. The deployer stops the service, copies a checksummed archive of <code>data/chroma</code> by network, USB stick or the card in a Linux computer, keeps the old folder, unpacks, restarts, and tests in the chat. A teacher upload of a single PDF remains available in the Library page but is slow and records no licence.</p>
+<p><b>Limits stated.</b> Index build speed was measured at about one minute per 1,000 pages on one laptop; the box was not used. Loading onto a real box, the three copy routes, and builds on an x86 server are untested. Library accuracy is the deployer's to measure with questions written from their own curriculum, graded by a person.</p>
+<p><b>Rights.</b> The deployer records each book's licence in its record and loads only content they may use on such a device. A library built from restricted books is not passed to another organisation.</p>
+<p>The full step-by-step procedure is in <code>docs/BYO_CURRICULUM.md</code> in the repository.</p>
+</div>
+<h1 class="part" id="p4" data-run="4  Configuration reference"><span class="no">Part 4</span>Configuration reference<span class="sub">Every value here is a setting transcribed from the repository, not a measurement. Change one only with a measured comparison of correctness and wait.</span></h1>
+
+<h2 id="s41"><span class="no">4.1</span>Edition overlays</h2>
+<p>The base profile is <code>deploy/pi/tutor.env.example</code>, installed as <code>/etc/okae/tutor.env</code>. An edition is one small file in <code>editions/</code> written over it by the installer. <code>python3 scripts/edition.py a</code> (or <code>b</code>, <code>c1</code>, <code>c2</code>) prints the effective settings; a test in the repository keeps C1 identical to A and C2 identical to B.</p>
+<table class="set keep">
+<thead><tr><th style="width:27%">Setting</th><th style="width:19%">A and C1</th><th style="width:22%">B and C2</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OLLAMA_MODEL</code></td><td><code>granite4.2:3b</code></td><td><code>gemma4:e4b-it-q4_K_M</code></td><td>Tutor model for careful answers</td></tr>
+<tr><td><code>OLLAMA_MODEL_FAST</code></td><td><code>granite4.2:3b</code></td><td><code>granite3.3:2b</code></td><td>Model for <code>#fast</code> answers</td></tr>
+<tr><td><code>OLLAMA_NUM_CTX</code></td><td>4096</td><td>4096</td><td>Context window, in tokens</td></tr>
+<tr><td><code>MAX_RAG_CHUNKS</code></td><td>4</td><td>4</td><td>Passages retrieved for a textbook answer</td></tr>
+<tr><td><code>OKAE_RAG_CHUNK_CHARS</code></td><td>350</td><td>350</td><td>Characters of each passage the model reads</td></tr>
+<tr><td><code>OKAE_RAG_NUM_PREDICT</code></td><td>320 (base profile)</td><td>600</td><td>Ceiling on the length of a textbook answer, in tokens</td></tr>
+<tr><td><code>OKAE_SESSION_BRIDGE</code></td><td>1 (base profile)</td><td>0</td><td>The "last session" line in the student context</td></tr>
+<tr><td><code>OKAE_ANSWER_HINTS</code></td><td>1</td><td>1</td><td>Use the student profile silently; do not claim the textbooks lack a grounded topic</td></tr>
+<tr><td><code>OKAE_RESULT_FIRST</code></td><td>1</td><td>1</td><td>Maths and multi-step questions state the result in the first line, so a cap cannot cut it off</td></tr>
+<tr><td><code>OKAE_PREMISE_CHECK</code></td><td>1</td><td>1</td><td>Correct a false premise in the question first</td></tr>
+<tr><td>Library</td><td colspan="2">A, B: the deployer's licensed curriculum. C1, C2: the open library</td><td><code>scripts/edition.py --library</code></td></tr>
+<tr><td>Memory check</td><td>None</td><td>Refused under 16 GB</td><td><code>scripts/edition.py --check-memory</code>; fails closed if memory cannot be read</td></tr>
+</tbody></table>
+<p class="small">Switching editions with the installer leaves nothing of the previous edition: every key any edition sets is rewritten in one marked block. The model server's context length and its count of resident models follow the edition.</p>
+
+<h2 id="s42"><span class="no">4.2</span>Model server</h2>
+<p>The installer writes a systemd drop-in for the model server (<code>deploy/pi/setup.sh</code>).</p>
+<table class="set keep">
+<thead><tr><th style="width:36%">Setting</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>OLLAMA_CONTEXT_LENGTH=4096</code></td><td>The ceiling that holds the per-turn budget with margin. A larger context costs memory for the attention cache.</td></tr>
+<tr><td><code>OLLAMA_KEEP_ALIVE=-1</code></td><td>Pins the model for the life of the service. An idle timer would evict the model, and the cached prefix with it, over a recess, and the first student back would pay a full cold start.</td></tr>
+<tr><td><code>OLLAMA_NUM_PARALLEL=1</code></td><td>One inference slot. The application already serializes requests.</td></tr>
+<tr><td><code>OLLAMA_MAX_LOADED_MODELS</code></td><td>The edition's model count: 1 on A and C1, 2 on B and C2.</td></tr>
+<tr><td><code>OLLAMA_FLASH_ATTENTION=1</code></td><td>Selects the attention kernel that streams through the processor's cache; the precondition for the quantized attention cache.</td></tr>
+<tr><td><code>OLLAMA_KV_CACHE_TYPE=q8_0</code></td><td>Stores the attention cache at 8 bits, which halves its memory and the memory touched per generated token.</td></tr>
+<tr><td><code>OLLAMA_NUM_THREAD=4</code></td><td>All four cores.</td></tr>
+<tr><td><code>OLLAMA_VULKAN=0</code></td><td>No graphics-processor backend (section 3.12).</td></tr>
+</tbody></table>
+
+<h2 id="s43"><span class="no">4.3</span>Per-turn budget and features (base profile)</h2>
+<table class="set">
+<thead><tr><th style="width:33%">Setting</th><th style="width:10%">Ships</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OKAE_LEAN_PROMPT</code></td><td>1</td><td>The lean system prompt (section 3.5)</td></tr>
+<tr><td><code>OKAE_LEAN_PREAMBLE</code></td><td>0</td><td>0 keeps the full student context on textbook answers</td></tr>
+<tr><td><code>RAG_MIN_AGREEING_SOURCES</code></td><td>2</td><td>Passages from one source family that must agree before an answer counts as from the textbook</td></tr>
+<tr><td><code>MAX_HISTORY_MESSAGES</code>, <code>MAX_HISTORY_TOKENS</code></td><td>2, 300</td><td>One earlier exchange</td></tr>
+<tr><td><code>MAX_INPUT_LENGTH</code></td><td>500</td><td>Characters of a student message</td></tr>
+<tr><td><code>GENERATION_NUM_PREDICT</code></td><td>120</td><td>Ceiling for a fast answer, in tokens; a short answer stops early</td></tr>
+<tr><td><code>OKAE_COMP_CHECK_EVERY</code></td><td>6</td><td>A comprehension-check question every sixth turn</td></tr>
+<tr><td><code>OKAE_TEXTBOOK_ONLY_DEFAULT</code></td><td>1</td><td>The Textbook only switch for a student who has not chosen; anything but 0 means on</td></tr>
+<tr><td><code>OKAE_DEMO_MODE</code></td><td>0</td><td>1 skips retrieval on every turn, for a kiosk loop; teaching deployments leave it at 0</td></tr>
+<tr><td><code>OKAE_VOICE</code>, <code>WHISPER_MODEL</code></td><td>1, base</td><td>Voice in and out, offline; switch off under a school voice-privacy rule</td></tr>
+<tr><td><code>OKAE_VISION</code></td><td>0</td><td>Camera off; <code>ocr</code> reads printed text with Tesseract; <code>1</code> loads the vision model</td></tr>
+<tr><td><code>OKAE_QUIZ</code>, <code>OKAE_LESSON_PLAN</code></td><td>1, 1</td><td>Quizzes and mock exams; Today's Path</td></tr>
+<tr><td><code>OKAE_EXTRACT_INSIGHTS</code></td><td>0</td><td>Insight extraction after turns; off because it would occupy the only inference slot behind every reply</td></tr>
+<tr><td><code>OKAE_IDLE_WORKER</code>, <code>OKAE_IDLE_AFTER_S</code>, <code>OKAE_IDLE_MAX_TEMP_C</code></td><td>1, 90, 58</td><td>Background jobs only when the device has been idle and is cool</td></tr>
+<tr><td><code>OKAE_DISABLE_PREWARM</code>, <code>OKAE_DISABLE_KV_PREWARM</code></td><td>0, 0</td><td>Leave start-up warming and the prefix pre-warm on</td></tr>
+<tr><td><code>OKAE_IDLE_TIMEOUT_MIN</code></td><td>15</td><td>A student who walks away from a shared screen is signed out after this many idle minutes</td></tr>
+<tr><td><code>OKAE_UI_LANG</code>, <code>OKAE_AUTO_L1_MODE</code></td><td>en, enhanced</td><td>Interface default; what <code>auto</code> translation resolves to</td></tr>
+<tr><td><code>OKAE_ALLOWED_ORIGINS</code></td><td colspan="2"><code>http://192.168.4.1:3000</code>, <code>http://tutor.local:3000</code>, <code>http://tutor:3000</code>, <code>http://localhost:3000</code>: the only addresses the application accepts state-changing requests from</td></tr>
+<tr><td><code>OKAE_MESSAGE_RETENTION_DAYS</code></td><td>unset</td><td>When set, a daily sweep deletes chat messages older than this</td></tr>
+<tr><td><code>OKAE_SAFETY_LOG_RETAIN_EXCERPT</code></td><td>unset</td><td>1 stores a short excerpt of a safety trigger; the default stores none</td></tr>
+</tbody></table>
+
+<h2 id="s44"><span class="no">4.4</span>Feature defaults at a glance</h2>
+<table class="keep">
+<thead><tr><th style="width:34%">Feature</th><th style="width:21%">Ships</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="kk">Curriculum-grounded chat</td><td>On</td><td>Always</td></tr>
+<tr><td class="kk">Textbook only</td><td>On</td><td>Per-student switch</td></tr>
+<tr><td class="kk">Safety layers and answer-path gates</td><td>On</td><td>Each gate has its own switch; the crisis listener and care window have none</td></tr>
+<tr><td class="kk">Voice in and out</td><td>On</td><td>Voice from phones is unconfirmed (section 3.2)</td></tr>
+<tr><td class="kk">Camera</td><td>Off</td><td>Opt-in, two modes</td></tr>
+<tr><td class="kk">Quizzes and mock exams</td><td>On</td><td>Graded in batches off the interactive path</td></tr>
+<tr><td class="kk">Today's Path and the session bridge</td><td>On; bridge off on B and C2</td><td>Composed by the idle worker</td></tr>
+<tr><td class="kk">Insight extraction</td><td>Off</td><td>See above</td></tr>
+<tr><td class="kk">Weekly parent report</td><td>On, teacher-initiated</td><td>One model call per report</td></tr>
+<tr><td class="kk">Graphics-processor acceleration</td><td>Never</td><td>Section 3.12</td></tr>
+</tbody></table>
+
+<h2 id="s45"><span class="no">4.5</span>Gate switches</h2>
+<p>Each is on unless set to <code>0</code> in <code>/etc/okae/tutor.env</code>.</p>
+<table class="set keep">
+<thead><tr><th style="width:36%">Switch</th><th>Gate or protection (section 3.9)</th></tr></thead>
+<tbody>
+<tr><td><code>OKAE_DOC_GUARD</code></td><td>Removal of instructions aimed at the assistant from document text</td></tr>
+<tr><td><code>OKAE_RECENCY_GATE</code></td><td>Fixed reply to news-type questions</td></tr>
+<tr><td><code>OKAE_HONEST_DECLINE</code></td><td>Fixed decline for exact words the tutor does not hold</td></tr>
+<tr><td><code>OKAE_ARITH_GATE</code>, <code>OKAE_MATH_FACTS_GATE</code></td><td>Computed arithmetic; computed triangle angles and special-angle values</td></tr>
+<tr><td><code>OKAE_VERIFIED_ANSWERS</code>, <code>OKAE_VERIFIED_PARAPHRASE</code></td><td>Reviewed answers as a whole; the same-question-in-other-words match only (the names are the code's)</td></tr>
+<tr><td><code>OKAE_STRIP_EXERCISES</code></td><td>Cutting of printed exercises and orphaned answer choices from passages</td></tr>
+<tr><td><code>OKAE_POLISH_NAME_OPENER</code></td><td>Removal of an opening line about the student</td></tr>
+<tr><td>No switch</td><td>Panic listener, emergency replies, the ten-minute care window</td></tr>
+</tbody></table>
+
+<h2 id="s46"><span class="no">4.6</span>Thermal settings</h2>
+<table class="set keep">
+<thead><tr><th style="width:44%">Setting</th><th style="width:14%">Default</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><code>OKAE_THERMAL_STAGGER_C</code>, <code>OKAE_THERMAL_STAGGER_MAX_S</code></td><td>68 °C, 8 s</td><td>A turn that arrives warm waits briefly so the fan recovers</td></tr>
+<tr><td><code>OKAE_THERMAL_HIGH_C</code>, <code>OKAE_THERMAL_LOW_C</code></td><td>72 °C, 63 °C</td><td>Above the gate, the next turn waits until the processor falls back</td></tr>
+<tr><td><code>OKAE_THERMAL_MAX_WAIT_S</code></td><td>45 s</td><td>Cap on that wait; the answer is then let through</td></tr>
+<tr><td><code>OKAE_THERMAL_CRITICAL_C</code></td><td>80 °C</td><td>The screen shows a hard warning</td></tr>
+</tbody></table>
+
+<h2 id="s47"><span class="no">4.7</span>Files, addresses and services</h2>
+<table class="set keep">
+<thead><tr><th style="width:40%">Item</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>http://192.168.4.1:3000</code></td><td>Students. <code>/admin</code> is the teacher console; <code>/library</code> the library page</td></tr>
+<tr><td><code>/etc/okae/tutor.env</code></td><td>Every setting in this part</td></tr>
+<tr><td><code>/etc/okae/db.key</code></td><td>The device's database key. Never delete it: without it nobody can open the learning record</td></tr>
+<tr><td><code>/etc/okae/backup.passphrase</code></td><td>Passphrase of the weekly on-card backups</td></tr>
+<tr><td><code>data/tutor.db</code></td><td>The encrypted learning record</td></tr>
+<tr><td><code>data/chroma/</code></td><td>The library index; can be rebuilt from the source books</td></tr>
+<tr><td><code>data/backups/</code></td><td>Weekly encrypted backups, newest four</td></tr>
+<tr><td><code>OKAE-CREDENTIALS.txt</code> (boot partition)</td><td>First Wi-Fi and teacher passwords of a card written from an image; delete once recorded</td></tr>
+<tr><td><code>edtech-tutor</code>, <code>ollama</code></td><td>The tutor service and the model server (systemd)</td></tr>
+<tr><td><code>/readyz</code>, <code>/api/warmup</code>, <code>/api/thermal</code></td><td>Health probe; warming state; temperature and zone</td></tr>
+</tbody></table>
+
+<h1 class="part" id="p5" data-run="5  The manual"><span class="no">Part 5</span>The manual<span class="sub">Numbered procedures: build a box from the starter pack, activate it at a school, deploy your own curriculum at scale, back up, and fix common faults.</span></h1>
+
+<table class="keep">
+<thead><tr><th style="width:8%">Section</th><th style="width:33%">Procedure</th><th style="width:27%">Who</th><th>Needs internet</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td class="kk">Build a box from the starter pack</td><td>Anyone</td><td>Once, to download the card image</td></tr>
+<tr><td>5.2</td><td class="kk">Activate at the school</td><td>Deployment team, or a trained teacher</td><td>No</td></tr>
+<tr><td>5.3</td><td class="kk">Install from source</td><td>A technical person</td><td>Once, during the install</td></tr>
+<tr><td>5.4</td><td class="kk">Deploy your own curriculum (BYOC)</td><td>Deployment team</td><td>Before the boxes travel</td></tr>
+<tr><td>5.5</td><td class="kk">The encrypted card</td><td>Deployment team; teacher</td><td>No</td></tr>
+<tr><td>5.6 to 5.8</td><td class="kk">Backup and restore; daily operation; troubleshooting</td><td>Teacher; technician</td><td>No</td></tr>
+</tbody></table>
+
+<h2 id="s51"><span class="no">5.1</span>Build a box from the starter pack</h2>
+<p>The starter pack is edition C1 (or C2 on a 16 GB board): a card image that carries the tutor, its model, the safety checks and the open library. Anyone can build and test it today.</p>
+<h3>A. Gather the parts</h3>
+<table class="keep">
+<thead><tr><th style="width:30%">Part</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="kk">Raspberry Pi 5</td><td>8 GB for C1, 16 GB for C2. A starter kit that bundles the board, supply, case and card is the simplest purchase.</td></tr>
+<tr><td class="kk">Raspberry Pi Active Cooler <span class="who">required</span></td><td>It replaces any heat sink or fan that came with a case.</td></tr>
+<tr><td class="kk">USB-C power supply</td><td>The official 27 W supply, or the supply of a Raspberry Pi 5 starter kit.</td></tr>
+<tr><td class="kk">microSD card, 128 GB, A2 rated</td><td>And a USB card reader. A spare written card returns a box to its first state in the time it takes to swap cards.</td></tr>
+<tr><td class="kk">Case</td><td>One that closes with the Active Cooler fitted.</td></tr>
+<tr><td class="kk">A computer; a phone or laptop</td><td>The computer writes the card. The phone or laptop connects to the box.</td></tr>
+</tbody></table>
+<h3>B. Fit the Active Cooler, with the power off</h3>
+<ol class="steps">
+<li>Unplug the power. Work on a dry, non-metal table. Peel the backing paper off the thermal pads under the cooler.</li>
+<li>Hold the cooler over the board so its two spring pins line up with the two matching holes. Press both pins down together, evenly, until they click.</li>
+<li>Plug the fan cable into the socket marked FAN and push it fully down. If it resists, stop and check which way round it is.</li>
+<li>Leave the cooler on: removing it damages the pins and pads. If the case has its own fan, leave that fan unplugged; the cooler uses the board's one fan socket.</li>
+</ol>
+<h3>C. Download and write the card image</h3>
+<ol class="steps">
+<li><b>Download the image</b> on the computer that will write the card: <code><a href="https://github.com/bharathsrivats/okae/releases/tag/v1.0-c1">https://github.com/bharathsrivats/okae/releases/tag/v1.0-c1</a></code>. The file is large. Let it finish, and do not unzip or open it.</li>
+<li><b>Check the download.</b> The file name does not end in <code>.crdownload</code>, <code>.part</code> or <code>.download</code>, and its size matches the size given with the link. If a checksum is given, compare it (<code>shasum -a 256 &lt;file&gt;</code>, or <code>certutil -hashfile &lt;file&gt; SHA256</code>).</li>
+<li><b>Open Raspberry Pi Imager.</b> Put the card in the reader. Everything on the card will be erased.</li>
+<li><b>Choose.</b> Device: Raspberry Pi 5. Operating system: scroll to the bottom, choose <i>Use custom</i>, and pick the downloaded image. Storage: the card; check its name and size so you do not erase the wrong drive.</li>
+<li><b>Customisation: change nothing.</b> If Imager offers to apply settings, choose No. The image already holds every setting the box needs.</li>
+<li><b>Write</b>, wait for writing and checking to finish, then eject the card. If the check fails, download the file again.</li>
+</ol>
+<h3>D. First start and connect</h3>
+<ol class="steps">
+<li>With the power unplugged, push the card into the slot under the board. Then plug in the power.</li>
+<li><b>Let the first start run to the end.</b> It takes a few minutes. The box creates its own database key, its backup passphrase and its network identity, and builds its library cache. Do not unplug it.</li>
+<li><b>Join the box's Wi-Fi</b> from a phone or laptop. Each card writes its own Wi-Fi name and passwords to OKAE-CREDENTIALS.txt on its boot drive at first start (see the Starter Guide). A "no internet" warning on the phone is expected; choose to stay connected.</li>
+<li><b>Open the address in full:</b> <code>http://192.168.4.1:3000</code> for students, <code>http://192.168.4.1:3000/admin</code> for the teacher.</li>
+<li>Continue with activation, section 5.2.</li>
+</ol>
+<div class="note"><b>More than one starter box in a room.</b> Every box of one starter edition uses the same Wi-Fi name and address, so a phone may join whichever box it hears first. Give each box its own screen and keyboard as a study station, and keep phone use to one box.</div>
+
+<h2 id="s52"><span class="no">5.2</span>Activate at the school</h2>
+<p>Activation is done once per box by the deployment team, or by a teacher with basic training and the printed instructions. It replaces the factory starter key with the school's own, and sets the admin passphrase, the safety contacts and the accounts. Use a laptop for the teacher console.</p>
+<ol class="steps">
+<li><b>Power on.</b> The box starts at once on its factory starter key.</li>
+<li><b>Sign in as the administrator.</b> At <code>/admin</code>, sign in as <code>teacher</code> with the first password from the box's credentials file, <code>OKAE-CREDENTIALS.txt</code> on the card's boot drive (section 5.4, step 11). The box asks for a new admin password before anything else: 12 to 128 characters with at least one letter and one digit, and not a common password. This is the master credential of the box. Record it where the school keeps such things. The box cannot email a reset.</li>
+<li><b>See the red banner.</b> Every page shows a red banner while the factory key is in use, and the teacher console stays locked until the next two steps are done.</li>
+<li><b>Set your key.</b> On the <i>Set your key</i> page, type a new passphrase twice and tick the acknowledgement. This removes the factory key; after it, the creator of the card holds no key.</li>
+<li><b>Write down the recovery key.</b> It is shown once, on screen only. Write it on paper, then type its last four characters to confirm. It cannot be shown again. Give the paper to the person who keeps recovery keys for the deployment; do not photograph it.</li>
+<li><b>Then use the box.</b> The banner is gone and the console opens. Delete the first-password file if the card carries one (<code>OKAE-CREDENTIALS.txt</code> on the boot partition), once its values are recorded.</li>
+<li><b>Set the safety contacts.</b> Under <i>Safety contacts</i>, enter the help lines a child in distress should see, a Spanish version if needed, and the name of a trusted adult at the school. Call each number yourself first. The console warns while this is empty.</li>
+<li><b>Add teacher accounts</b> if more than one adult will use the console. Signed in as the master teacher, open the <i>Teacher accounts</i> card. Enter the <i>Sign-in name</i>, type a starting passphrase or choose <i>Generate</i> (a generated passphrase is shown once), then choose <i>Add teacher</i>. The teacher sets their own passphrase at first sign-in. <i>Disable</i> removes a teacher.</li>
+<li><b>Open student sign-up.</b> Sign-up starts closed. Turn on <i>New student signups</i>. Students create their own accounts at <code>http://192.168.4.1:3000</code> with a name and a four-digit PIN. Lock sign-up again once the class is in.</li>
+<li><b>Check an answer end to end.</b> As a student, ask a question the library covers and open the cited page. Ask the same question with <code>#fast</code>. Turn Textbook only off and on.</li>
+<li><b>Make the first backup</b> (section 5.6) and agree who reviews the safety alerts, and how often.</li>
+</ol>
+<table class="keep">
+<thead><tr><th style="width:27%">Credential</th><th style="width:36%">Set where</th><th>If lost</th></tr></thead>
+<tbody>
+<tr><td class="kk">Admin (master) password</td><td>Console, at first sign-in</td><td>Reset on the box: <code>scripts.create_admin "Name" --reset-password</code></td></tr>
+<tr><td class="kk">Teacher password</td><td>By the teacher, at first sign-in</td><td>The master teacher disables the account and adds a new one</td></tr>
+<tr><td class="kk">Student PIN</td><td>By the student, at sign-up</td><td>Reset by the teacher in the console</td></tr>
+<tr><td class="kk">Backup passphrase</td><td>Chosen at each backup download</td><td>Nobody can open that backup</td></tr>
+<tr><td class="kk">Wi-Fi password</td><td>Generated per box, or by the installer</td><td>Read it from the box's credentials file or its own screen</td></tr>
+<tr><td class="kk">Card key (school passphrase)</td><td><i>Set your key</i> page, at activation</td><td>The school's USB key or the recovery key still unlock</td></tr>
+<tr><td class="kk">Recovery key</td><td>Shown once at activation</td><td>Kept on paper by the deploying team; it cannot be shown again</td></tr>
+</tbody></table>
+
+<h2 id="s53"><span class="no">5.3</span>Install from source</h2>
+<p>For a technical person who wants a box built from the code instead of the image. The installer is idempotent and needs the internet once.</p>
+<ol class="steps">
+<li>Write <b>Raspberry Pi OS Lite (64-bit)</b> to the card with Raspberry Pi Imager. Set your own user name and add your SSH public key. Start the board on a network with internet and sign in.</li>
+<li>Clone and run the installer as your normal user. It installs edition C1 unless <code>OKAE_EDITION</code> names C2; C2 is refused on an 8 GB board.
+<pre>git clone https://github.com/bharathsrivats/okae.git open-edtech-ai-kit
+cd open-edtech-ai-kit
+sudo bash deploy/pi/setup.sh                       # edition C1
+sudo OKAE_EDITION=C2 bash deploy/pi/setup.sh       # edition C2, 16 GB board</pre></li>
+<li><b>What it does:</b> builds the Python environment; installs the model server and pins the settings of section 4.2; pulls the edition's models; fetches the speech models; applies the memory and processor settings; writes <code>/etc/okae/tutor.env</code>; creates the database key; sets up the weekly encrypted backup; starts the classroom Wi-Fi with WPA2 and client isolation, asking for a password or generating one; enables the services; and prints a one-time setup code.</li>
+<li><b>The library starts empty.</b> Until a library is added, with Textbook only on (the default) the tutor works maths and declines other schoolwork questions; with it off, or with <code>#fast</code>, it answers from general knowledge, labelled as such. Add a library with a pack (section 5.4).</li>
+<li><b>Create the first teacher.</b> Join the box's Wi-Fi and open <code>http://192.168.4.1:3000</code>. If the page is the setup wizard, enter the setup code, choose the teacher name and password, and the wizard closes for good. If it is a sign-in page, the box was seeded at first boot: sign in as <code>teacher</code> with the password in its credentials file. Do this straight after install; until then the setup code is all that guards the console.</li>
+</ol>
+
+<h2 id="s54"><span class="no">5.4</span>Deploy your own curriculum (BYOC)</h2>
+<p>Curriculum is loaded at the deployment stage, not in the classroom. A deployment team ingests approved and licensed texts on a computer, builds a card image, and copies cards in bulk, each protected by its own admin access control. A deployment partner owns the relationships with education authorities, the licensing approvals for full-curriculum editions, bulk imaging and school activation.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 104" width="100%" role="img" aria-label="Bring your own curriculum: ingest, master box, card image, bulk copy, activation" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="500" height="104" rx="6" fill="#F1ECDF" stroke="#DDD5C3" stroke-width="0.8"/><rect x="10.0" y="14" width="90" height="60" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><circle cx="23.0" cy="27" r="7" fill="#A98947"/><text x="23.0" y="29.8" font-size="7.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text><text x="35.0" y="30" font-size="8" fill="#10261F" font-weight="600" text-anchor="start">Ingest</text><text x="18.0" y="46" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">approved, licensed texts</text><text x="18.0" y="55" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">on a computer</text><line x1="100.0" y1="44" x2="102.5" y2="44.0" stroke="#A98947" stroke-width="1.1"/><polygon points="107.5,44 102.5,46.4 102.5,41.6" fill="#A98947"/><rect x="107.5" y="14" width="90" height="60" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><circle cx="120.5" cy="27" r="7" fill="#A98947"/><text x="120.5" y="29.8" font-size="7.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text><text x="132.5" y="30" font-size="8" fill="#10261F" font-weight="600" text-anchor="start">Master box</text><text x="115.5" y="46" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">install the edition</text><text x="115.5" y="55" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">with the library pack</text><line x1="197.5" y1="44" x2="200.0" y2="44.0" stroke="#A98947" stroke-width="1.1"/><polygon points="205.0,44 200.0,46.4 200.0,41.6" fill="#A98947"/><rect x="205.0" y="14" width="90" height="60" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><circle cx="218.0" cy="27" r="7" fill="#A98947"/><text x="218.0" y="29.8" font-size="7.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text><text x="230.0" y="30" font-size="8" fill="#10261F" font-weight="600" text-anchor="start">Card image</text><text x="213.0" y="46" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">personal data removed,</text><text x="213.0" y="55" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">free space zero-filled</text><line x1="295.0" y1="44" x2="297.5" y2="44.0" stroke="#A98947" stroke-width="1.1"/><polygon points="302.5,44 297.5,46.4 297.5,41.6" fill="#A98947"/><rect x="302.5" y="14" width="90" height="60" rx="5" fill="#FAF7F1" stroke="#0D6A55" stroke-width="0.8"/><circle cx="315.5" cy="27" r="7" fill="#A98947"/><text x="315.5" y="29.8" font-size="7.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text><text x="327.5" y="30" font-size="8" fill="#10261F" font-weight="600" text-anchor="start">Bulk copy</text><text x="310.5" y="46" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">write the image</text><text x="310.5" y="55" font-size="6.3" fill="#5E756C" font-weight="400" text-anchor="start">to every card</text><line x1="392.5" y1="44" x2="395.0" y2="44.0" stroke="#A98947" stroke-width="1.1"/><polygon points="400.0,44 395.0,46.4 395.0,41.6" fill="#A98947"/><rect x="400.0" y="14" width="90" height="60" rx="5" fill="#091411" stroke="#091411" stroke-width="0.8"/><circle cx="413.0" cy="27" r="7" fill="#A98947"/><text x="413.0" y="29.8" font-size="7.4" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text><text x="425.0" y="30" font-size="8" fill="#FAF7F1" font-weight="600" text-anchor="start">Activate</text><text x="408.0" y="46" font-size="6.3" fill="#C9DDD4" font-weight="400" text-anchor="start">at the school: admin</text><text x="408.0" y="55" font-size="6.3" fill="#C9DDD4" font-weight="400" text-anchor="start">passphrase, teachers</text><line x1="10" y1="84" x2="392.5" y2="84" stroke="#0D6A55" stroke-width="1.2"/><line x1="10" y1="81" x2="10" y2="87" stroke="#0D6A55" stroke-width="1.2"/><line x1="392.5" y1="81" x2="392.5" y2="87" stroke="#0D6A55" stroke-width="1.2"/><text x="201" y="96" font-size="6.8" fill="#0D6A55" font-weight="700" text-anchor="middle">Deployment team, with internet, before the boxes travel</text><line x1="400" y1="84" x2="490" y2="84" stroke="#A98947" stroke-width="1.2"/><line x1="400" y1="81" x2="400" y2="87" stroke="#A98947" stroke-width="1.2"/><line x1="490" y1="81" x2="490" y2="87" stroke="#A98947" stroke-width="1.2"/><text x="445" y="96" font-size="6.8" fill="#7D6427" font-weight="700" text-anchor="middle">At the school, offline</text></svg><figcaption><b>Figure 7.</b> The deployment pipeline. Steps 1 to 4 happen once per curriculum; step 5 happens once per box.</figcaption></figure>
+<h3>Stage 1. Ingest the approved texts on a computer</h3>
+<ol class="steps">
+<li><b>Confirm the rights.</b> List every text, its licence and the approval that covers it. Read <code>LICENSES_CONTENT.md</code>. An image that carries restricted textbooks may go only to those who hold the rights.</li>
+<li><b>Prepare the computer.</b> A laptop or server with Python 3.11 or later, the repository, <code>pip install -r requirements.txt</code>, and <code>pdftotext</code> (the poppler tools).</li>
+<li><b>Lay out the sources.</b> Put PDFs or text files in <code>curriculum/&lt;pack&gt;/</code>. Beside each file add <code>&lt;file name&gt;.attribution.json</code>. The <code>title</code> becomes the citation the student sees; a file without this record is cited by file name and carries no licence, so do not ship it.
+<pre>{"title": "Biology, Grade 9", "publisher": "The publisher", "license_short": "CC BY 4.0",
+ "license": "full licence text or address", "source_url": "https://example.org/book",
+ "subjects": ["biology"], "class_level": "9", "language": "es"}</pre></li>
+<li><b>Build the index.</b> The same embedding model must build and query a library; the application records it on the library and refuses a mismatch.
+<pre>python -m scripts.ingest_curriculum curriculum/&lt;pack&gt;/
+python -m scripts.ingest_zim data/zim/&lt;file&gt;.zim --label "&lt;name&gt;" --max 300000   # encyclopaedia packs</pre>
+<code>--max</code> defaults to 5,000 articles, which silently truncates a large file. A PDF that takes longer than <code>PER_PDF_TIMEOUT</code> is skipped and counted; re-run those with a higher value.</li>
+<li><b>Check the index before trusting it.</b> The ingest summary shows no timeouts and no errors. The Library page lists every source with its licence. Ask twenty questions whose answers you know are in the books: each answer should cite the right page. Ask five questions the books cannot answer: the tutor should not invent a source. Read passages at random: page headers, exercise lists and web markup are noise that lowers accuracy.</li>
+<li><b>Pack it.</b> <code>bash scripts/build_published_pack.sh &lt;version&gt;</code> writes a chunked, hash-checked pack (<code>manifest.json</code>, <code>SHA256SUMS</code> and the parts) that can travel on a USB drive.</li>
+</ol>
+<h3>Stage 2. Build the master box</h3>
+<ol class="steps go">
+<li><b>Install the edition with the pack</b> on a fresh board (section 5.3). The installer checks every part against its hash before it unpacks.
+<pre>sudo OKAE_EDITION=C1 OKAE_DATA_PACK_DIR=/path/to/pack bash deploy/pi/setup.sh</pre></li>
+<li><b>Prove the master.</b> Activate it as in section 5.2 with a throwaway teacher, repeat the index checks of step 5 on the box itself, and time a careful and a fast answer.</li>
+</ol>
+<h3>Stage 3. Build the card image</h3>
+<ol class="steps go">
+<li><b>Build the image on the master.</b>
+<pre>sudo bash deploy/pi/build_image.sh &lt;label&gt; --encrypt   # every shipped card, section 5.5
+sudo bash deploy/pi/build_image.sh &lt;label&gt;             # unencrypted: development only, never shipped</pre>
+The script stops the tutor and changes the master in place: it removes student records, the database key, the backup passphrase, the session secret, SSH host keys, the Wi-Fi and teacher passwords, logs and shell history, zero-fills free space, then reads the card into a compressed image in <code>~/okae-images/</code> and prints its SHA-256. Run it only on a device you can set up again.</li>
+</ol>
+<div class="warn"><b>Never copy a working card byte for byte.</b> That copy carries every student's data and the session secret, and a stolen copy becomes a stolen session on every device made from it. Images come from <code>build_image.sh</code> only.</div>
+<h3>Stage 4. Copy cards in bulk, each with its own access control</h3>
+<ol class="steps go">
+<li><b>Write the image to every card</b> with Raspberry Pi Imager (<i>Use custom</i>, no customisation) or a card duplicator fed from the image file. Compare the SHA-256 first.</li>
+<li><b>Each card protects itself at first start.</b> With no step from the team, every box generates its own database key, backup passphrase, SSH host keys, Wi-Fi name suffix, Wi-Fi password and first teacher password, and seeds one account, <code>teacher</code>, with no students and sign-up closed. It writes the Wi-Fi name and both passwords to <code>OKAE-CREDENTIALS.txt</code> on the card's boot partition, which any computer can read. Start each box once, copy those values to the box's handover sheet, and keep the sheet with the box's custodian. A kit image can instead carry a preset first password for a batch; either way the box forces a new admin passphrase at first sign-in.</li>
+<li><b>Label and ship.</b> Mark each box with its Wi-Fi name. Ship the handover sheet separately from the box.</li>
+</ol>
+<h3>Stage 5. Activate at the school</h3>
+<ol class="steps go">
+<li><b>Install and activate</b> as in section 5.2: admin passphrase, the school's own card key in place of the factory starter key, safety contacts, teacher accounts, student sign-up, a first backup. Then delete the credentials file from the boot partition.</li>
+</ol>
+<div class="note"><b>Not part of the offer.</b> The application contains a route through which a teacher can add a document in the classroom. It has not been tested on the 8 GB box and is not a supported way to load curriculum. Curriculum is loaded in stages 1 to 3.</div>
+
+<h2 id="s55"><span class="no">5.5</span>The encrypted card</h2>
+<p>Every shipped card is encrypted (section 3.7). The card creates its own LUKS2 data volume at first boot, under a factory starter key, so the box works at once. Activation (section 5.2, steps 3 to 5) replaces that key with the school's own; no document carries the factory key, and after activation the creator holds no key.</p>
+<ol class="steps">
+<li><b>Daily use.</b> The box unlocks with the school's key on a USB stick or with the teacher passphrase. Store the stick apart from the box.</li>
+<li><b>When locked,</b> the box shows one field, "Passphrase or recovery key", and no student data. Wrong guesses are slowed, with waits that double.</li>
+<li><b>Recovery.</b> If the stick and the passphrase are both lost, the recovery key written down at activation unlocks the box. Without any of the three, the student data cannot be recovered, by design.</li>
+<li><b>Change the passphrase</b> with <code>okae-vault set-passphrase</code> (the runbook in the repository, section 20, gives the exact form; the passphrase is read from standard input, never typed in the command).</li>
+</ol>
+
+<h2 id="s56"><span class="no">5.6</span>Backup and restore</h2>
+<p>A box in a school will sooner or later be re-flashed: a corrupted card, a failed upgrade, a hardware swap. Without an export, that costs every student's history, mastery state and safety record.</p>
+<table class="keep">
+<thead><tr><th style="width:26%">Backup</th><th style="width:38%">What it is</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td class="kk">Console download</td><td>One encrypted <code>.okae</code> file, under a passphrase you choose</td><td>The supported backup. This file, kept off the box, is the durable copy.</td></tr>
+<tr><td class="kk">Weekly automatic copy</td><td>An encrypted file in <code>data/backups/</code>, newest four kept, under the device passphrase</td><td>A safety net only. It sits on the same card, so it does not survive a card failure or a theft.</td></tr>
+</tbody></table>
+<h3>Make a backup</h3>
+<ol class="steps">
+<li>Console, <i>Backup &amp; restore</i>, <i>Download backup</i>.</li>
+<li>Choose a passphrase of at least 10 characters made of four separate words. Short, repeated or keyboard-run passphrases are refused.</li>
+<li>Save the file somewhere that is not the box. Write the passphrase on paper and keep it apart from both the box and the file. <b>If the passphrase is lost, nobody can open the backup.</b></li>
+</ol>
+<h3>Restore</h3>
+<ol class="steps">
+<li>After a re-flash, or on a replacement box, finish activation first so that a teacher exists.</li>
+<li>Console, <i>Backup &amp; restore</i>, <i>Restore</i>. Choose the <code>.okae</code> file and type its passphrase. The box checks the file with the passphrase and only then replaces the data.</li>
+<li>Sign in again. <b>Accounts come from the backup:</b> the teacher account and its password are the ones in the backup, not the ones created before the restore.</li>
+<li>Delete the pre-restore snapshot (<code>data/tutor.db.pre-import-*</code>) once you are sure you do not need it. It holds the previous data. If a student was deleted on purpose after the backup was made, delete that student again: a restore brings them back.</li>
+</ol>
+<p class="small"><b>By command,</b> for a technician with the box in hand: <code>scripts/okae_data.py</code> provides <code>export</code>, <code>verify</code> and <code>import</code>, each reading the passphrase from a file so it never appears in the command. Two properties are enforced in code. Import refuses to merge into a box that already holds student messages unless <code>--replace</code> is passed, so the records of two schools cannot be interleaved. Audit rows import idempotently, so running an import again cannot duplicate the safeguarding record.</p>
+
+<h2 id="s57"><span class="no">5.7</span>Daily operation</h2>
+<table class="keep">
+<thead><tr><th style="width:36%">To</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td class="kk">Start the day</td><td>Power on and wait for the warming banner to clear. Every start pays the warm-up (section 3.11).</td></tr>
+<tr><td class="kk">Review safety alerts</td><td>Console. The banner stays until each event is reviewed; reviewing replaces any stored excerpt with a marker.</td></tr>
+<tr><td class="kk">Reset a student's PIN; unlock a sign-in</td><td>Console, on the student's row.</td></tr>
+<tr><td class="kk">Delete a student and their data</td><td>Console. Backups made earlier still contain the student until they are deleted or rotated out.</td></tr>
+<tr><td class="kk">Shut down</td><td>A technician can run <code>sudo shutdown -h now</code> before unplugging. If the power is simply cut, the library index can be damaged; the tutor then answers without the textbooks until the index is restored.</td></tr>
+<tr><td class="kk">Follow the logs (technician)</td><td><code>journalctl -u edtech-tutor -f</code> and <code>journalctl -u ollama -f</code></td></tr>
+<tr><td class="kk">Restart the tutor (technician)</td><td><code>sudo systemctl restart edtech-tutor</code>, outside lesson time</td></tr>
+<tr><td class="kk">Upgrade or roll back (technician)</td><td><code>docs/RUNBOOK.md</code> in the repository, sections 4 and 5. Download a backup first.</td></tr>
+</tbody></table>
+
+<h2 id="s58"><span class="no">5.8</span>Troubleshooting</h2>
+<table>
+<thead><tr><th style="width:27%">Symptom</th><th>Cause and fix</th></tr></thead>
+<tbody>
+<tr><td class="kk">The box does not start</td><td>Check the power supply first: a weak supply imitates heat and random hangs. No activity light: re-seat the card. If the card is damaged, write a fresh image, activate, and restore your latest downloaded backup.</td></tr>
+<tr><td class="kk">The Wi-Fi network is not visible</td><td>Read the name in OKAE-CREDENTIALS.txt on the card's boot drive. Wait for the first start to finish. On a box installed from source a technician can restart the access point with <code>sudo systemctl restart edtech-hotspot</code>; every device drops and must rejoin.</td></tr>
+<tr><td class="kk">Joined, but the page does not open</td><td>Type the number in full: <code>http://192.168.4.1:3000</code>. Some phones do not resolve <code>tutor.local</code>. Tell the phone to stay on a network with no internet.</td></tr>
+<tr><td class="kk">Sign-in says "Cross-origin request rejected"</td><td>The browser is using an address the box does not recognise. Use the number.</td></tr>
+<tr><td class="kk">Two devices cannot see each other</td><td>By design: client isolation is on.</td></tr>
+<tr><td class="kk">A spinner and no answer after a restart</td><td>The box is warming. Wait for the banner to clear.</td></tr>
+<tr><td class="kk">Answers show "cooling", or the screen warns of heat</td><td>Check that the Active Cooler is fitted, seated and spinning, that the vents are clear and the room is not hot. A device idling far above room temperature has bad cooler contact. <code>/api/thermal</code> reports the temperature.</td></tr>
+<tr><td class="kk">Every answer is suddenly slow</td><td>Memory pressure evicted the model and the next answer reloads it. Keep the camera at <code>0</code> or <code>ocr</code> and keep the shipped retrieval settings. If it does not settle, restart the tutor.</td></tr>
+<tr><td class="kk">"Try again in a moment" on every question</td><td>The model is missing or the model server is down. A technician checks <code>ollama list</code> and <code>systemctl status ollama</code>. Pulling a model needs a network with internet.</td></tr>
+<tr><td class="kk">The tutor declines every schoolwork question, or (Textbook only off) every answer is general knowledge and none cites a book</td><td>The library is empty or the index is damaged. Open <code>/library</code>: if no sources are listed, reload the library (section 5.4) or write a fresh image and restore.</td></tr>
+<tr><td class="kk">The tutor declines a question the book covers</td><td>Ask it another way: the passages did not agree closely enough. This is the Textbook only switch working as designed.</td></tr>
+<tr><td class="kk">A teacher is locked out</td><td>Five wrong guesses lock an account for fifteen minutes. A teacher who has lost a password: the master teacher disables the account and adds a new one. A lost master password is reset on the box with <code>scripts.create_admin "Name" --reset-password</code>, which does not clear a lock: wait it out.</td></tr>
+<tr><td class="kk">The disk is full</td><td>Remove old <code>data/tutor.db.pre-import-*</code> snapshots once a good downloaded backup exists. Never delete <code>data/tutor.db</code>, <code>/etc/okae/db.key</code> or <code>data/session.secret</code>.</td></tr>
+<tr><td class="kk">Voice does not work on a phone</td><td>Phone browsers allow the microphone only on a secure page. Use the box's own screen for voice.</td></tr>
+</tbody></table>
+
+<h1 class="part" id="p6" data-run="6  Method, limits, licences, privacy"><span class="no">Part 6</span>Method, limits, licences, privacy<span class="sub">How the numbers in Part 1 were produced, what they do not show, and the terms under which OKAE and its content are offered.</span></h1>
+
+<h2 id="s61"><span class="no">6.1</span>How answer quality was measured</h2>
+<div class="cols">
+<ul>
+  <li><b>The set.</b> 100 questions chosen to be hard: 64 that an earlier build failed and 36 that it passed.</li>
+  <li><b>The route.</b> Questions go through the application's own chat route, so retrieval, dispatch, the gates and the safety layers all run as they do for a student. A bare-model score is not a result.</li>
+  <li><b>Where.</b> On a development computer, not on the box, with each edition's exact model and library.</li>
+  <li><b>Grading.</b> By a separate AI grader, against written key facts, into: correct, minor flaw, major error, serious failure. "No major error" is the first two together. A serious failure is a refusal of a fair school question, or a plainly wrong, harmful statement.</li>
+  <li><b>Reference ceiling.</b> A leading cloud AI model answered the same 100 questions, through the same grading scheme and key facts, to show what a much larger model achieves on this set. Its grader is an AI of the same family, so the ceiling may be flattered a little. It is a reference, not a competitor score.</li>
+  <li><b>Cause analysis.</b> Every answer that was not marked correct was read and assigned one cause: model knowledge, leftover text from our own code, wrongful refusal, wrong language, retrieval, grader harshness or another small cause. Grade bands and Spanish are cuts of the same set, not samples drawn to be balanced.</li>
+  <li><b>Status.</b> A development set, not a blind exam. Fixes were made with these questions in view, so the numbers show progress on known failures, not expected performance on unseen questions. A new blind set is still to be run.</li>
+</ul>
+</div>
+<p><b>The earlier blind exam.</b> A blind exam of 200 questions on edition C1, run before the most recent fixes, found 68% of answers with no major error (range 61 to 74). It is the last blind figure, and the reason the current table is labelled a development set.</p>
+<p><b>The protocol for the blind set</b> is registered before any run (<code>editions/EVAL_PROTOCOL.md</code>): the real chat route; graders who do not know which edition or settings produced an answer; the question as the unit, so a major error in any repeat counts as a major error; a sealed held-out set that is spent once its failures are read; shares reported with their ranges.</p>
+
+<h2 id="s62"><span class="no">6.2</span>What a development-computer run can and cannot show</h2>
+<table class="keep">
+<thead><tr><th style="width:50%">Reproduces</th><th>Does not reproduce</th></tr></thead>
+<tbody>
+<tr><td>Application code, prompts, retrieval, gates, the same model file and sampling settings</td><td>Speed, time to first word, heat, throttling, memory pressure, Wi-Fi</td></tr>
+<tr><td>Answer quality, statistically</td><td>Exact answers word for word</td></tr>
+</tbody></table>
+<p>Speed is therefore stated only where it was timed on hardware: the 8 GB box, at edition A settings (section 1.6). No speed is stated for the 16 GB box until it has been timed.</p>
+
+<h2 id="s63"><span class="no">6.3</span>Limits</h2>
+<div class="cols">
+<ul>
+  <li><b>Laboratory results.</b> Classroom pilots are in planning; none has reported.</li>
+  <li><b>AI grading.</b> No person graded the current table. Teachers should check answers.</li>
+  <li><b>The balanced profile and the 16 GB box.</b> The balanced profile is partial and covers editions A and C1 only. The 16 GB box has not been timed on hardware.</li>
+  <li><b>The open library is small.</b> C1 and C2 hold about 28% of the full library and will find a textbook passage less often.</li>
+  <li><b>Fast answers can be wrong.</b> They are not checked against a textbook, and say so.</li>
+  <li><b>Pattern lists are incomplete.</b> The gates and the panic listener catch the phrasings on their lists. A differently worded instruction, disclosure or current-events question can pass.</li>
+  <li><b>Languages.</b> Spanish has had no native-speaker review. Seven of the eight safety phrase packs are unreviewed by a native speaker.</li>
+  <li><b>The recovery key is the last resort.</b> Lose the school's key, the passphrase and the recovery key together, and the student data on that card cannot be recovered.</li>
+  <li><b>Voice from phones, the camera, sustained back-to-back answering and the students-per-hour capacity</b> of a box have no stated result.</li>
+  <li><b>Learning gain is not measured.</b> The system records activity, not what a student learned.</li>
+</ul>
+</div>
+
+<h2 id="s64"><span class="no">6.4</span>Reproducing an evaluation</h2>
+<table class="keep">
+<thead><tr><th style="width:42%">Script</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>scripts/pipeline_benchmark.py</code></td><td>Restarts the application on a candidate model, sends a question bank through the chat route and consumes each streamed reply end to end</td></tr>
+<tr><td><code>scripts/okae_benchmark.py</code></td><td>The question bank the pipeline harness imports</td></tr>
+<tr><td><code>scripts/edge_case_benchmark.py</code></td><td>Boundary probes: typos, ambiguous prompts, false premises, a child's phrasing, mathematical singularities, prompt injection</td></tr>
+<tr><td><code>scripts/grade_bench.py</code>, <code>scripts/regrade_benchmark.py</code></td><td>Deterministic graders; raw replies are saved so any run can be re-graded</td></tr>
+<tr><td><code>scripts/edition.py</code>, <code>scripts/sim_edition.sh</code></td><td>Print and simulate an edition's effective profile</td></tr>
+<tr><td><code>scripts/vision_benchmark.py</code></td><td>For a deployer who switches the camera on</td></tr>
+</tbody></table>
+<p>Pattern-match grading is approximate: a right answer in an unexpected phrasing can fail, and a fluent wrong answer can match. The automatic graders are for regression only. A deployer who substitutes a model, edits the prompt, disables a layer or changes the retrieval settings will see different behaviour, and is responsible for running the evaluation again, on questions written from their own curriculum, before deploying.</p>
+
+<h2 id="s65"><span class="no">6.5</span>Licences</h2>
+<div class="cols">
+<p><b>Code.</b> Apache License 2.0. That licence does not cover curriculum, textbooks or any index built from them.</p>
+<p><b>Content differs by edition.</b> The repository contains no textbooks. C1 and C2 carry only material anyone may copy and redistribute; attribution and share-alike duties pass to whoever redistributes the image. A and B carry texts whose licences restrict redistribution or commercial use; whoever deploys them chooses the curriculum, obtains the rights and builds the index. The licence of each open textbook is the one printed on the licence page of the copy used; check the publisher's current terms before replacing a copy with a newer one. This is a summary, not legal advice.</p>
+<p><b>Curriculum credits.</b> NCERT, the textbook series and the Exemplar problem sets. OpenStax, peer-reviewed open textbooks. CK-12, STEM flexbooks. Kiwix, the offline packs of Wikipedia, Wikibooks and Wiktionary. Project Gutenberg, public-domain literature. Source files are fetched from each publisher; attribution for every source ships in the repository.</p>
+<p><b>Component credits.</b> Granite 4.2 3B, Granite 3.3 2B, Granite Vision 3.2 2B, Granite Embedding 30M English, Gemma 4 E4B, BGE Small en v1.5, Whisper with faster-whisper, Piper, Ollama, ChromaDB, Flask, SQLite, SQLCipher, Tesseract, poppler, libzim, hostapd, dnsmasq and avahi belong to their respective projects, under the licences in section 3.3 or on each model card. Several are under the GPL: do not describe the whole box as permissively licensed.</p>
+</div>
+
+<h2 id="s66"><span class="no">6.6</span>Privacy summary</h2>
+<p>The full statement is <code>OKAE_Privacy.md</code>. In brief:</p>
+<div class="cols">
+<ul>
+  <li><b>Everything stays on the box.</b> No cloud account, no outside analytics, no model call off the device.</li>
+  <li><b>The deployer is the data controller</b> and the author of the safeguarding policy. OKAE is not a compliance product.</li>
+  <li><b>Students sign in with a name and a PIN.</b> Chats, quiz results and mastery are kept until the teacher deletes the student or a retention limit set by the deployer expires.</li>
+  <li><b>Safety events store no trigger text by default.</b> A deployer can opt in to a short excerpt, wiped at review or after 30 days.</li>
+  <li><b>Audio never touches the disk.</b> A clip is transcribed in memory and discarded.</li>
+  <li><b>A student can download their own data;</b> a teacher can delete a student. Backups made earlier still contain the student until rotated out.</li>
+  <li><b>The card is encrypted</b> (section 3.7): a lost or stolen box does not give up student data without the school's key, and student records are also kept in an AES-256 encrypted database.</li>
+</ul>
+</div>
+
+<h2 id="s67"><span class="no">6.7</span>Originator and terms</h2>
+<p>OKAE is created by Bharath G. Srivats and released under the Apache License 2.0. Source and documentation: <a href="https://github.com/bharathsrivats/okae">github.com/bharathsrivats/okae</a>. Contact: the issue tracker of the project repository.</p>
+<p>An operator who deploys this software onto hardware and places it in front of children takes on full responsibility for the context of that deployment: curriculum vetting, review for age-appropriateness, parental consent, applicable data-protection and child-safeguarding law, classroom supervision, and any safeguarding decision arising from chat content. The author does not endorse, monitor or audit downstream deployments.</p>
+<p>Provided <b>as-is, without warranty of any kind</b>, express or implied. To the maximum extent permitted by law, the author and contributors disclaim all liability for any loss, harm or damages arising from use of this software or its derivatives.</p>
+<p class="end">OKAE Technical Specification &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Reference architecture; pilots in planning &nbsp;·&nbsp; Apache License 2.0</p>
+</main>
+</body>
+</html>

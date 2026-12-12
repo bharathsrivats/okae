@@ -1,0 +1,38 @@
+{
+  "title": "OKAE — Open Kit for AI in Education: A Reference Architecture for Offline, Curriculum-Grounded AI Tutoring on the Raspberry Pi 5",
+  "description": "<p>OKAE (Open Kit for AI in Education) is an open-source reference architecture for personalized, curriculum-grounded, multimodal AI tutoring that runs entirely offline on a Raspberry Pi 5 (8 GB). It integrates a 2B-parameter Apache-2.0 language model with retrieval-augmented generation anchored in teacher-approved curriculum, optional handwriting evaluation with OCR fallback, a personalization toolkit, a seven-layer K-12 safety architecture including a multilingual panic-phrase listener for child-safety disclosures, and a translation layer for multilingual classrooms.</p><p>Every workload — language model inference, vision, speech recognition, text-to-speech, and retrieval embedding — runs CPU-only on the device. No internet connectivity, vendor account, or recurring service is required for operation. The deposit covers the architecture, the empirical model-selection benchmark, the measured inference profile, and the deployment and safeguarding posture.</p>",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "access_right": "restricted",
+  "access_conditions": "Metadata and DOI are public. Attached files are released on author-approved request.",
+  "license": "Apache-2.0",
+  "version": "4.3",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Srivats, Bharath G.",
+      "affiliation": "Independent"
+    }
+  ],
+  "keywords": [
+    "offline AI",
+    "edge AI",
+    "AI tutoring",
+    "K-12 education",
+    "educational technology",
+    "retrieval-augmented generation",
+    "Raspberry Pi",
+    "small language models",
+    "on-device inference",
+    "digital divide",
+    "child safety",
+    "multilingual education",
+    "reference architecture",
+    "open source"
+  ],
+  "subjects": [
+    { "term": "Computers and Education", "identifier": "https://www.wikidata.org/wiki/Q1195005" },
+    { "term": "Artificial intelligence", "identifier": "https://www.wikidata.org/wiki/Q11660" }
+  ],
+  "notes": "OKAE is an independent open-source reference architecture. Deploying organizations may adopt it under Apache 2.0; deployment, support, and training services are scoped and priced independently by the deployer and are outside the scope of this deposit."
+}

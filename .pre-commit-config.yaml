@@ -1,0 +1,17 @@
+# Mirrors CI so a failure shows up on the laptop, not after the push.
+#   pip install pre-commit && pre-commit install
+# The ruff version must equal the one pinned in .github/workflows/test.yml (a test checks this).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      - id: ruff
+        args: [--no-fix]   # report, never rewrite on commit; run `ruff check --fix` on purpose
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]

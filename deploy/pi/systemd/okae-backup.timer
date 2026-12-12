@@ -1,0 +1,14 @@
+[Unit]
+Description=Weekly OKAE encrypted data backup
+
+[Timer]
+# Sunday 03:00 local. Persistent=true matters more than the exact hour on a
+# classroom appliance: the device is switched OFF nights and weekends, so a
+# plain weekly timer would essentially never fire. Persistent makes systemd
+# run the missed job shortly after the next boot instead.
+OnCalendar=Sun *-*-* 03:00:00
+Persistent=true
+RandomizedDelaySec=15m
+
+[Install]
+WantedBy=timers.target

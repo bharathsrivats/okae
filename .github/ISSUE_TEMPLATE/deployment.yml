@@ -1,0 +1,75 @@
+name: "Deployment Report"
+description: "Tell us where OKAE is running"
+title: "[Deployment] "
+labels: ["deployment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takes 2 minutes. Photos of students using the system are the single most valuable thing you can share.
+
+  - type: input
+    id: location
+    attributes:
+      label: Where? (Country, Region, School if comfortable sharing)
+      placeholder: "e.g., region, district, school name"
+    validations:
+      required: true
+
+  - type: input
+    id: scale
+    attributes:
+      label: How many students and Pi units?
+      placeholder: "e.g., 40 students, 1 Pi  |  120 students, 3 Pis"
+    validations:
+      required: true
+
+  - type: input
+    id: curriculum
+    attributes:
+      label: Which curriculum? (shipped default, custom, or both)
+      placeholder: "e.g., open library  |  national curriculum pack  |  mix of both"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which build?
+      description: "The encrypted build keeps student data in an encrypted volume, unlocked by a school USB stick or a teacher passphrase. It is the default for the shipping card image."
+      options:
+        - Standard
+        - Encrypted build
+        - Not sure
+    validations:
+      required: false
+
+  - type: input
+    id: unlock_method
+    attributes:
+      label: Unlock method used (optional)
+      description: "Only for the encrypted build. Name the method; never paste a passphrase, a key or a recovery key."
+      placeholder: "school USB stick  |  passphrase  |  not applicable"
+    validations:
+      required: false
+
+  - type: textarea
+    id: story
+    attributes:
+      label: How is it going? (anything you want to share)
+      placeholder: "What's working, what surprised you, how students are responding, any challenges..."
+
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos (drag and drop)
+      description: "Classroom, students, the Pi setup, anything. Please ensure consent for photos of minors."
+      placeholder: "Drag images here..."
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: ""
+      options:
+        - label: Any photos shared have appropriate consent and I agree to public listing
+          required: true

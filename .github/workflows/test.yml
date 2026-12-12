@@ -1,0 +1,99 @@
+name: smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    # v4.2.5 ENT-11 — minimal CI. Boots the app + runs the smoke
+    # suite (53+ tests, growing). The audit-fix invariants
+    # (REDACTED_ONLY default, has_rag backfill, admin_update_user
+    # not a no-op, append-only audit trigger, SSE drain cancel,
+    # CSV BOM, etc.) are caught at PR time instead of in production.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install runtime deps (slim — no torch/chromadb on CI)
+        run: |
+          # The full requirements.txt pulls torch + chromadb (~5 GB) which
+          # CI doesn't need for the smoke suite. Install only what
+          # `app.main` imports at boot + pytest.
+          pip install --upgrade pip
+          pip install \
+            'flask==3.0.3' 'werkzeug==3.0.4' 'requests==2.32.3' \
+            'numpy>=1.26,<2.1' 'pillow>=10.0,<11' 'segno==1.6.6' \
+            'gunicorn==23.0.0' 'gevent==24.10.3' \
+            'faster-whisper==1.2.1' 'av==18.1.0' \
+            'pytest>=8.3,<10'
+          # faster-whisper and av are the exact pins from requirements.txt on
+          # purpose: tests/test_spanish_voice.py guards the pair that once broke
+          # all speech on fresh installs (PyAV 19 removed an argument). Neither
+          # pulls torch, so CI stays light and the guard runs for real.
+          # ChromaDB stub: app/services/library.py must import — provide
+          # the package without its native deps.
+          pip install 'chromadb>=0.5,<0.6' || true
+
+      - name: Install Tesseract with English and Spanish data (camera tests)
+        run: |
+          # The real-OCR camera tests (tests/test_camera_real_files.py, test_camera_confidence.py)
+          # read photos made by the OS. Without the binary they skip, so CI never exercised the
+          # Spanish reading the Pi ships with. Same Debian packages as the Pi image.
+          # Runner mirrors flake (exit 100, "index files failed to download"); retry before failing.
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq \
+              && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa \
+              && break
+            echo "apt attempt $attempt failed; retrying"; sleep $((attempt * 15))
+          done
+          command -v tesseract >/dev/null || { echo "tesseract install failed after 3 attempts"; exit 1; }
+          tesseract --version | head -1
+          tesseract --list-langs
+
+      - name: Run pytest
+        run: |
+          # Skip tests that require a real DB / Ollama. Smoke suite is
+          # designed to work standalone.
+          pip install 'coverage==7.17.2'
+          pip install 'mypy==2.4.1'   # tests/test_mypy_baseline.py skips without it
+          python -m coverage run -m pytest tests/ -q --no-header -rs   # -rs prints why any test skipped
+          # Gate: fail_under in pyproject.toml ([tool.coverage.report]); the floor may only rise.
+          python -m coverage report --skip-empty
+
+      - name: Lint (ruff)
+        # Blocking: a finding fails the job. Rule set and every ignore (with its reason) live in
+        # pyproject.toml. The version is pinned so a ruff release cannot turn main red overnight.
+        if: always()
+        run: |
+          pip install 'ruff==0.17.4'
+          ruff check app/ scripts/ tests/
+
+  jslint:
+    # Smoke-parse the four hand-authored JS files so a syntax error in
+    # the chat surface gets caught before a teacher hits production.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Parse-check JS
+        run: |
+          # v4.2.5 round-13 R13#14 — also cover library.js and theme.js
+          # so a syntax error in either doesn't slip past CI.
+          for f in app/static/js/chat.js app/static/js/admin.js \
+                   app/static/js/csrf.js app/static/js/a11y.js \
+                   app/static/js/toast.js app/static/js/library.js \
+                   app/static/js/theme.js app/static/js/alert_watch.js; do
+            echo "checking $f"
+            node -e "new Function(require('fs').readFileSync('$f','utf8'))"
+          done

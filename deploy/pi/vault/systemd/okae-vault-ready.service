@@ -1,0 +1,16 @@
+[Unit]
+Description=OKAE encrypted volume is mounted (gate for the tutor)
+After=okae-vault-unlock.service okae-firstboot.service
+# Not ready (locked, recovery key not acknowledged, interrupted change, fault): the door serves the one page that says
+# what to do, instead of the tutor.
+OnFailure=okae-vault-door.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/okae-vault ensure-ready
+# A clean power-down closes the volume after the tutor has stopped.
+ExecStop=/usr/local/sbin/okae-vault close
+
+[Install]
+WantedBy=multi-user.target

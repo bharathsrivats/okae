@@ -1,0 +1,15 @@
+{
+  "title": "The Iliad",
+  "author": "Homer",
+  "source": "Project Gutenberg",
+  "publisher": "Project Gutenberg",
+  "license": "Public Domain (U.S.)",
+  "license_short": "Public Domain",
+  "source_url": "https://www.gutenberg.org/ebooks/6130",
+  "pdf_url": "https://www.gutenberg.org/cache/epub/6130/pg6130.txt",
+  "subjects": [
+    "literature",
+    "english"
+  ],
+  "language": "English"
+}

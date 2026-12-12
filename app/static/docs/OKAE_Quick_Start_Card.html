@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>OKAE Quick Start Card</title><meta name="description" content="How to plug in, sign in, ask a question and read the answer labels on an OKAE tutor box."><style>
+:root{
+  color-scheme:light dark;
+  --bg:#FAF7F1; --surface:#FFFFFF; --soft:#F6F3EB; --alt:#F1EDE4;
+  --ink9:#0A2A22; --ink8:#143b30; --ink7:#1F4F41; --ink5:#4D6B60; --ink4:#647C71;
+  --border:rgba(20,59,48,.14); --border-s:rgba(20,59,48,.30);
+  --p7:#0D6A55; --p5:#137A62; --p50:rgba(19,122,98,.08); --p100:rgba(19,122,98,.16);
+  --a7:#7D6427; --a5:#A98947; --a50:rgba(168,137,71,.10); --a100:rgba(168,137,71,.20);
+  --d7:#A92E22; --d5:#C0392B; --d50:rgba(192,57,43,.07);
+  --on:#fff;
+  --r1:6px; --r2:10px; --r3:14px; --r4:20px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Arabic",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#091411; --surface:#0E1F1A; --soft:#102219; --alt:#12271F;
+    --ink9:#F0F7F3; --ink8:#D8E6DF; --ink7:#C4D4CB; --ink5:#8AA499; --ink4:#7D9489;
+    --border:rgba(80,160,130,.22); --border-s:rgba(80,160,130,.42);
+    --p7:#2DD4A8; --p5:#1A9E82; --p50:rgba(45,212,168,.10); --p100:rgba(45,212,168,.22);
+    --a7:#D2B978; --a5:#D2B978; --a50:rgba(210,185,120,.10); --a100:rgba(210,185,120,.20);
+    --d7:#E57373; --d5:#D96565; --d50:rgba(229,115,115,.10);
+    --on:#06241c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink9);font-family:var(--sans);font-size:15px;line-height:1.5}
+.sheet{max-width:860px;margin:0 auto;padding:20px 16px 28px}
+.mk{color:var(--p7);display:block;flex:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.bw{display:inline-flex;flex-direction:column;line-height:1;padding-left:10px;border-left:1.5px solid var(--a5)}
+.bn{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.04em;line-height:1}
+.bt{font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink5);margin-top:5px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--p7);position:relative;margin-bottom:18px}
+.hd:after{content:"";position:absolute;left:0;bottom:-5px;width:64px;height:3px;background:var(--a5)}
+h1{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.05;margin:0;letter-spacing:.005em;text-align:right}
+h1 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink5);font-weight:600;margin-top:4px}
+h2{font-family:var(--serif);font-size:22px;margin:0 0 6px;font-weight:700;color:var(--p7)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r3);padding:10px 12px 10px 52px;position:relative;font-size:14px;line-height:1.42}
+.step .n{position:absolute;left:11px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p7);color:var(--on);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step b.t{display:block;font-size:15px;margin-bottom:1px}
+.step.wide{grid-column:1/-1}
+code,.mono{font-family:var(--mono);font-size:.92em;font-weight:600;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:0 4px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.lab{border-radius:var(--r2);border:1px solid var(--border-s);border-left:6px solid var(--p7);background:var(--p50);padding:6px 10px;font-size:13px;line-height:1.38}
+.lab b{display:block;font-size:13.5px;color:var(--ink9)}
+.lab.g{border-left-color:var(--a5);background:var(--a50)}
+.lab.nl{border-left-color:var(--ink4);background:var(--soft)}
+.lab.d{border-left-color:var(--d5);background:var(--d50)}
+.panel{margin-top:12px;border:1.5px solid var(--p7);background:var(--p50);border-radius:var(--r3);padding:10px 14px;font-size:14px}
+.panel h2{margin-bottom:2px}
+.foot{margin-top:12px;font-size:12px;color:var(--ink5);border-top:1px solid var(--border);padding-top:8px}
+.grp{margin-top:12px;border:1px solid var(--border-s);border-left:6px solid var(--p7);background:var(--surface);border-radius:var(--r3);padding:8px 12px 10px}
+.grp.g{border-left-color:var(--a5)} .grp.d{border-left-color:var(--d5)} .grp.n{border-left-color:var(--ink4)}
+.grp h2{font-size:20px;margin:0}
+.grp h2 small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink5);margin-left:6px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.q{font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.35;background:var(--soft);border:1px solid var(--border-s);border-radius:var(--r1);padding:6px 9px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.q i{display:block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:11.5px;color:var(--ink5);margin-top:2px}
+.slip{margin-top:12px;border:1.5px solid var(--d5);background:var(--d50);border-radius:var(--r3);padding:9px 14px;font-size:13.5px}
+.slip h2{color:var(--d7);font-size:20px}
+@media (max-width:640px){
+  .grid,.labels,.qs{grid-template-columns:1fr}
+  h1{text-align:left;font-size:30px}
+  .step.wide{grid-column:auto}
+  .grp h2 small{display:block;margin:2px 0 0}
+  .sheet{padding:16px 16px 24px}
+}
+@media print{
+  @page{size:Letter;margin:.4in}
+  :root{--bg:#fff;--surface:#fff;--soft:#F6F3EB;--ink9:#0A2A22;--ink8:#143b30;--ink7:#1F4F41;--ink5:#4D6B60;--ink4:#647C71;
+    --border:rgba(20,59,48,.14);--border-s:rgba(20,59,48,.30);--p7:#0D6A55;--p5:#137A62;--p50:rgba(19,122,98,.08);--a7:#7D6427;--a5:#A98947;--a50:rgba(168,137,71,.10);--d7:#A92E22;--d5:#C0392B;--d50:rgba(192,57,43,.07);--on:#fff}
+  body{background:#fff;font-size:9.8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:none;padding:0}
+  .grid,.labels,.qs{grid-template-columns:1fr 1fr!important}
+  h1{text-align:right!important}
+  .step.wide{grid-column:1/-1!important}
+  .grid{gap:9px} .hd{margin-bottom:14px}
+}
+@media print{.sheet{zoom:.8}}</style></head><body><main class="sheet"><header class="hd"><span class="brand"><svg class="mk" viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg><span class="bw"><span class="bn">OKAE</span><span class="bt">Open Kit for AI in Education</span></span></span><h1>Quick start<small>From the box to your first answer</small></h1></header><div class="grid"><div class="step"><span class="n">1</span><b class="t">Plug in</b>Plug a monitor, keyboard and mouse into the box, then plug in its power. Wait while it starts. A small light comes on.</div><div class="step"><span class="n">2</span><b class="t">Two ways to use it</b><b>A screen with a keyboard</b> plugged into the box: the sign-in page appears full screen. <b>A phone or laptop on the same network</b>: open the web address your teacher gives you. If a name does not open on an Android phone, ask for the address made of numbers.</div><div class="step"><span class="n">3</span><b class="t">Sign in as a student</b>When your teacher opens sign-up, create your account. Please do not type anything personal: the box keeps the chat for your teacher.</div><div class="step"><span class="n">4</span><b class="t">Ask a question</b>Type it and press Enter. The box answers one student at a time: if someone else is being answered you will see that you are next. Asking again will not make it faster. A textbook answer is careful and slow: its first word takes about 20 to 100 seconds.</div><div class="step wide"><span class="n">5</span><b class="t">Read the label under the answer</b>Most answers carry a label. Only two kinds have been checked, by people or by code: Reviewed and Computed exactly. The rest are drafts.
+<div class="labels">
+<div class="lab"><b>Reviewed</b>Checked line by line by the project maintainers (machine-assisted review). Comes back in the same words every time.</div>
+<div class="lab"><b>Computed exactly</b>Worked out by code, not guessed: a plain sum, a triangle&rsquo;s missing angle, the exact sine or cosine of the standard angles.</div>
+<div class="lab g"><b>From your textbook</b>Written from textbook passages and shows which book and page it drew on (a citation can occasionally point at the wrong book).</div>
+<div class="lab d"><b>Honest decline</b>A fixed reply to common news-type questions, which the box cannot know, and to requests for exact words (a poem or a page). It knows set phrasings only.</div>
+</div>
+<div class="lab nl" style="margin-top:8px"><b>General knowledge &middot; no curriculum cited</b>Written by the model from general knowledge, when Textbook only is off or you used <code>#fast</code>. Nobody has checked it: treat it as a draft and check it with your teacher or a book.</div></div><div class="step wide"><span class="n">6</span><b class="t">The Textbook only switch</b>It starts <b>on</b>: the tutor answers from your textbooks, and tells you when it cannot find the answer there. Switched <b>off</b>, it may answer from general knowledge, and it may be wrong. Maths is always worked by the tutor, with steps, and marked as not from the textbook.</div>
+<div class="step"><span class="n">7</span><b class="t">Want a quicker answer?</b>Start your question with <code>#fast</code>. The box skips the textbook search, so the first word comes in about 5 to 18 seconds. Nobody has checked that answer against a textbook, and it can be wrong.</div>
+<div class="step"><span class="n">8</span><b class="t">Prefer Spanish?</b>Press <b>Espa&ntilde;ol</b> at the top of the page and the tutor answers in Spanish. Press <b>English</b> to go back. Spanish is still being evaluated.</div></div><section class="panel"><h2>What the teacher sees</h2>
+Your teacher sees the chats and decides how long they are kept. If a child writes about self-harm, abuse or danger, a fixed, caring reply comes back first, before the tutor model sees anything, with the school&rsquo;s help lines. The teacher&rsquo;s console raises an alert, as long as the console is open. It does not text or email anyone, and it does not replace a trained adult.</section><div class="foot">Everything that answers you is on this box: the model, the textbooks and the safety checks. It needed the internet once, to install. It is small and it makes mistakes, so the teacher stays in charge. Try some good first questions: <b>OKAE Questions To Try</b>. OKAE is an open reference architecture: <a href="https://github.com/bharathsrivats/okae" style="color:inherit">github.com/bharathsrivats/okae</a>.</div></main></body></html>

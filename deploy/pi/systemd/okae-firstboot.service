@@ -1,0 +1,26 @@
+[Unit]
+# Per-device provisioning for a freshly-flashed clone of the golden master.
+# The master image ships with no db.key and no tutor.db (build_image.sh strips
+# them); this generates a UNIQUE encryption key + a fresh seed state on first
+# boot, so no two cloned devices share a key or student data. See
+# deploy/pi/okae-firstboot.sh for the rationale.
+Description=OKAE first-boot per-device provisioning (unique DB key + seed)
+# Must complete BEFORE the tutor app opens the (now-encrypted) database.
+Before=edtech-tutor.service
+After=local-fs.target
+Wants=local-fs.target
+# Sentinel gate: after a successful run we drop this file, so the oneshot is
+# genuinely once-per-device. Every step inside is also individually idempotent.
+ConditionPathExists=!/etc/okae/.firstboot-done
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/okae-firstboot
+# Only mark done if provisioning succeeded, so a failure retries next boot
+# rather than latching a half-provisioned device.
+ExecStartPost=/usr/bin/touch /etc/okae/.firstboot-done
+
+[Install]
+# Pulled in on first boot; edtech-tutor's Before= ordering makes it run first.
+WantedBy=multi-user.target

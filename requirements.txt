@@ -1,0 +1,44 @@
+flask==3.1.3
+werkzeug==3.1.9           # used directly by app/services/auth.py + scripts/create_admin.py
+requests==2.34.2
+# SQLCipher driver for at-rest DB encryption. Compiles against the system
+# libsqlcipher-dev (installed by deploy/pi/setup.sh). Only imported when
+# OKAE_DB_KEY_FILE is set (the Pi profile); dev hosts fall back to stock sqlite3.
+sqlcipher3>=0.5,<1
+chromadb==0.5.23
+sentence-transformers==3.3.1
+# torch: v4.3 widened the pin from <2.5 to <2.10 because the Pi's Debian 13
+# (Trixie) ships Python 3.13, and aarch64 wheels on PyPI only exist for
+# torch 2.6+ on py313. Earlier Pi OS Bookworm shipped Python 3.11 with
+# torch 2.4 wheels — that's the era the old pin was authored for. Going
+# forward, accept 2.6-2.9 on aarch64-py313, and 2.2-2.4 on x86_64-py311.
+torch>=2.2,<2.10          # transitive via sentence-transformers
+Pillow>=13.0,<14          # used by vision pipeline (image read/encode)
+numpy>=1.26,<3            # transitive via torch + chromadb; widened for py313 numpy 2.x
+faster-whisper==1.2.1
+av==18.1.0                # faster-whisper 1.2.1 passes av.open(metadata_errors=...), removed in
+                          # PyAV 19.0.0: an unpinned fresh install (the development box, 2026-11-03) got 19.0.2 and
+                          # every voice question failed. app/services/voice.py also carries a shim.
+segno==1.6.6              # pure-Python QR codes — used by /api/admin/deployment-qr.svg
+gunicorn==23.0.0          # production WSGI server (Pi systemd unit). Dev server fallback if not installed.
+gevent==24.10.3           # gunicorn worker class for SSE concurrency under classroom load
+# v4.2.5 round-28 pre-deploy audit R28#1 HIGH — psutil drives the
+# memory-pressure monitor at app/main.py:_memory_monitor_loop. Pi 5
+# 8GB hosts granite3.3:2b (~1.5 GB) + granite3.2-vision:2b (~1.8 GB) + Whisper + Piper
+# + ChromaDB mmap; under sustained 5-student load, free RAM drops
+# below the 300 MB threshold and the monitor asks Ollama to evict
+# the resident model so the next chat turn cold-loads cleanly
+# instead of thrashing swap. Pre-fix `psutil` was NOT pinned, the
+# monitor logged `memory_monitor_disabled` at boot, and the Pi
+# would silently swap-thrash itself into OOM-kill on the first
+# heavy classroom session. Has manylinux2014_aarch64 wheels — no
+# build needed on Pi.
+psutil==6.1.0
+
+# Dev / CI only (v4.2.4 audit CQ#15) — smoke regression suite at tests/
+pytest>=8.3,<10           # `python -m pytest -q` runs the suite in ~3s
+
+# Optional (only needed for `python -m scripts.build_v4_pdfs`):
+#   weasyprint  — install via apt: sudo apt install pandoc weasyprint
+# libzim Python binding is built against the system libzim-dev installed
+# by deploy/pi/setup.sh; not pip-installable cleanly on aarch64.

@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui-mode.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Teacher — {{ brand.title_suffix }}</title>
+  <!-- v4.2.4 audit fix B4 — fonts vendored locally; no CDN call. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/warmup.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-admin">
+<h1 class="visually-hidden">OKAE — Teacher Console</h1>
+  <header class="topbar">
+    {% include "_brand_header.html" %}
+    <nav class="nav">
+      <a href="/" class="nav-link" aria-label="Chat" title="Chat"><span data-icon="chat"></span><span>Chat</span></a>
+      <a href="/library" class="nav-link" aria-label="Library" title="Library"><span data-icon="library"></span><span>Library</span></a>
+      <a href="/admin" class="nav-link active" aria-label="Teacher" title="Teacher" aria-current="page"><span data-icon="shield"></span><span>Teacher</span></a>
+      <a href="/credits" class="nav-link" aria-label="Credits" title="Credits"><span data-icon="bookOpen"></span><span>Credits</span></a>
+      <a href="/about" class="nav-link" aria-label="About" title="About"><span data-icon="user"></span><span>About</span></a>
+    </nav>
+    <div class="topbar-spacer"></div>
+    <div class="userbar" id="user-bar">
+      <span id="who" class="who"></span>
+      <button type="button" id="logout-btn" class="btn btn-ghost" hidden title="Sign out" aria-label="Sign out">
+        <span data-icon="signOut"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell shell-wide">
+    <!-- Login view -->
+    <section id="admin-login" class="card" hidden style="max-width:520px;margin:80px auto;">
+      <span class="modal-eyebrow"><span data-icon="shield"></span>Teacher Console</span>
+      <h2 class="modal-title">Sign in</h2>
+      <p class="modal-hint">
+        Sign in with your teacher account. Teacher accounts never appear in the
+        student picker and only the master teacher can create them, so a student who taps
+        <b>Teacher</b> reaches this same wall and can't pass it without your name
+        and password.
+      </p>
+      <div class="setup-note">
+        <span data-icon="sparkle" aria-hidden="true"></span>
+        <div>
+          <b>First time here?</b> Your kit ships with a starter teacher account —
+          its name and password are in the <b>Quick Start guide</b> that came with
+          your device (step 4). The moment you sign in, {{ brand.name }} asks you
+          to choose your own password.
+        </div>
+      </div>
+      <form id="admin-login-form">
+        <div class="field">
+          <label class="field-label" for="admin-name">Name</label>
+          <input id="admin-name" class="input" type="text" maxlength="40" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="admin-pin">Password <span class="field-hint">— teachers use full passwords, not 4-digit PINs</span></label>
+          <input id="admin-pin" class="input" type="password" minlength="8" maxlength="128" required autocomplete="current-password" />
+        </div>
+        <div class="row row-end">
+          <button type="submit" class="btn btn-primary">
+            <span data-icon="signIn"></span>
+            <span>Sign in</span>
+          </button>
+        </div>
+      </form>
+      <p id="admin-login-error" class="error" hidden></p>
+      <details class="adv-details">
+        <summary>Add another teacher account</summary>
+        <p class="modal-hint" style="margin: var(--space-3) 0 var(--space-2);">
+          The master teacher (the account made when this device was set up) signs in here,
+          then uses Teacher accounts on the dashboard to add a teacher.
+        </p>
+      </details>
+    </section>
+
+    <!-- Dashboard view -->
+    <section id="admin-dashboard" hidden>
+      <div class="advanced-bar">
+        <span class="advanced-bar-text">Simple view: system check, students, notes and classroom context.</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-advanced-toggle
+                data-on-text="Hide advanced settings" data-off-text="Show advanced settings">Show advanced settings</button>
+      </div>
+      <div id="critical-banner" class="critical-banner" hidden>
+        <span data-icon="alert"></span>
+        <span id="critical-banner-text"></span>
+      </div>
+      <div id="alert-watch-down" class="critical-banner" role="alert" hidden>
+        <span data-icon="alert"></span>
+        <span>Safety alerts are not being checked right now. Reload this page or sign in again.</span>
+      </div>
+
+      <!-- OBS-1: the crisis detector fails closed (phrase packs only) if its model is missing or damaged; say so here -->
+      {% if crisis.loaded %}
+      <p id="crisis-status" class="crisis-status" role="status"><span>Crisis detector: on</span> (<span>model</span> <code>{{ crisis.model_sha }}</code>)</p>
+      {% else %}
+      <p id="crisis-status" class="crisis-status crisis-off" role="status"><span>Crisis detector: OFF</span> (<code>{{ crisis.reason }}</code>): <span>tell the person who set up the box</span></p>
+      {% endif %}
+
+      <section class="card self-check-card" id="self-check-card">
+        <div class="self-check-head">
+          <div>
+            <h2 class="self-check-title">Is everything working?</h2>
+            <p class="muted self-check-sub">One tap tests the tutor, the textbooks, voice, temperature, storage and backups. It takes about a minute.</p>
+          </div>
+          <button type="button" id="self-check-btn" class="btn btn-primary">Check the system</button>
+        </div>
+        <p id="self-check-summary" class="self-check-summary" role="status" aria-live="polite" hidden></p>
+        <ul id="self-check-list" class="self-check-list" hidden></ul>
+      </section>
+
+      <!-- This device's own Wi-Fi — each device has a UNIQUE name + password
+           (generated on first boot). Shown here so a teacher on the HDMI screen
+           can read it off and hand it to students to connect their phones. -->
+      <div id="device-wifi-card" class="setup-note" hidden style="margin-bottom: var(--space-5);">
+        <span data-icon="signIn" aria-hidden="true"></span>
+        <div>
+          <b>This device's Wi-Fi</b> — students connect their phones or tablets to:
+          <div style="margin-top: 6px; line-height: 1.9;">
+            Network: <code id="dw-ssid" style="font-size: var(--text-base);">…</code><br>
+            Password: <code id="dw-pass" style="font-size: var(--text-base);">…</code><br>
+            Then open: <code id="dw-url">http://192.168.4.1:3000</code>
+          </div>
+          <div id="dw-devmode" hidden style="margin-top: 6px; font-size: var(--text-sm);">
+            (This device is currently on a home Wi-Fi for setup — the code above
+            activates when it's switched to its own network for the classroom.)
+          </div>
+        </div>
+      </div>
+
+      <!-- Signup lock + CSV export row -->
+      <div class="admin-toggle-row" data-advanced>
+        <div class="admin-toggle-text">
+          <div class="admin-toggle-title" id="signups-lock-title">New student signups</div>
+          <div class="admin-toggle-hint" id="signups-lock-hint">Loading…</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="signups-lock-toggle" aria-labelledby="signups-lock-title" aria-describedby="signups-lock-hint" />
+          <span class="slider"></span>
+        </label>
+        <a href="/api/admin/export.csv"
+           class="btn btn-secondary"
+           style="margin-left: var(--space-3);"
+           download="okae-students.csv"
+           title="Download per-student progress (CSV)">
+          <span data-icon="download"></span><span>Export CSV</span>
+        </a>
+      </div>
+
+      <!-- Students and the selected student come first: this is the weekly job. The two one-time setup forms
+           follow, still open by default, and can be folded away. -->
+      <div class="dashboard-cols">
+        <section class="card students-card">
+          <div class="card-header">
+            <h2 class="card-title">Students</h2>
+            <span id="students-count" class="card-meta"></span>
+          </div>
+          <p id="lp-banner" class="lp-banner" hidden></p>
+          <p id="safety-banner" class="lp-banner" hidden></p>
+          <div class="table-wrap">
+            <table id="students-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Grade</th>
+                  <th class="num">Q</th>
+                  <th class="num" title="Replies citing the curriculum corpus">Grounded %</th>
+                  <th class="num">Safety</th>
+                  <th>State</th>
+                  <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="students-body">
+                <tr class="placeholder"><td colspan="7">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card detail-card">
+          <div class="card-header">
+            <h2 class="card-title" id="detail-title">Student detail</h2>
+          </div>
+
+          <div id="detail-empty" class="empty">
+            <span data-icon="user"></span>
+            <div class="empty-title">Pick a student</div>
+            <div>Click a name on the left to see their full profile, conversation, mastery, and safety log.</div>
+          </div>
+
+          <div id="detail-body" hidden>
+            <div class="tabs">
+              <button type="button" class="tab active" data-tab="chat">Chat</button>
+              <button type="button" class="tab" data-tab="profile">Profile</button>
+              <button type="button" class="tab" data-tab="notes">Notes</button>
+              <button type="button" class="tab" data-tab="learning">Learning <span id="lp-badge" class="lp-badge" hidden>1</span></button>
+              <button type="button" class="tab" data-tab="access">Access</button>
+              <button type="button" class="tab" data-tab="insights" data-advanced>Insights</button>
+              <button type="button" class="tab" data-tab="mastery" data-advanced>Mastery</button>
+              <button type="button" class="tab" data-tab="quizzes" data-advanced>Quizzes</button>
+              <button type="button" class="tab" data-tab="safety">Safety</button>
+            </div>
+
+            <div class="tab-panel" data-panel="chat" hidden>
+              <div id="chat-pane"></div>
+            </div>
+
+            <div class="tab-panel" data-panel="profile" hidden>
+              <form id="profile-edit-form">
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label" for="ed-grade">Grade</label>
+                    <input id="ed-grade" class="input" type="text" maxlength="20" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ed-language">Language</label>
+                    <input id="ed-language" class="input" type="text" maxlength="10" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label" for="ed-country">Country</label>
+                    <input id="ed-country" class="input" type="text" maxlength="60" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ed-region">Region or city</label>
+                    <input id="ed-region" class="input" type="text" maxlength="60" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ed-about">About me <span class="field-hint">(visible to the tutor)</span></label>
+                  <textarea id="ed-about" class="textarea" rows="3" maxlength="400"></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ed-style">Learning style</label>
+                  <select id="ed-style" class="select">
+                    <option value="">No preference</option>
+                    <option value="balanced">Balanced (default)</option>
+                    <option value="step-by-step">Step by step</option>
+                    <option value="real-life-examples">Real-life examples</option>
+                  </select>
+                </div>
+                <div class="grid-2">
+                  <label class="check"><input id="ed-voice" type="checkbox" /> Voice mode enabled</label>
+                  <label class="check"><input id="ed-camera" type="checkbox" /> Camera / vision enabled</label>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label" for="ed-time">Session limit <span class="field-hint">(minutes; 0 = unlimited)</span></label>
+                    <input id="ed-time" class="input" type="number" min="0" max="600" step="5" />
+                  </div>
+                  <label class="check"><input id="ed-locked" type="checkbox" /> Lock account</label>
+                </div>
+                <div class="row mt-3">
+                  <button type="submit" class="btn btn-primary"><span data-icon="check"></span><span>Save profile</span></button>
+                  <span id="profile-status" class="hint"></span>
+                </div>
+              </form>
+            </div>
+
+            <div class="tab-panel" data-panel="notes" hidden>
+              {% if lean_preamble %}
+              <p class="lp-banner" id="notes-lean-warning" style="margin:0 0 10px">On this box the tutor runs in its fastest
+                mode and does not read the private notes or the weekly objective below. For instructions the tutor must
+                follow, use <b>Accommodations</b> (Access tab) or the <b>Learning</b> profile.</p>
+              {% endif %}
+              <form id="notes-form" class="ed-form">
+                <div class="field">
+                  <label class="field-label" for="notes-objective">Weekly objective <span class="field-hint">— the tutor steers toward this</span></label>
+                  <input id="notes-objective" class="input" type="text" maxlength="200" placeholder="e.g. Chapter 4 — decimals &amp; percentages by Friday" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="notes-text">Private teacher notes <span class="field-hint">— student never sees these; the tutor adapts to them</span></label>
+                  <textarea id="notes-text" class="textarea" rows="6" maxlength="1000" placeholder="Reading speed challenge — keep paragraphs short. Use shop/money examples since the family runs a kiosk."></textarea>
+                  <div class="row" style="margin-top: 6px;"><button type="button" id="notes-draft" class="btn btn-secondary btn-sm"><span>Tidy into a tutor instruction (AI draft)</span></button><span id="notes-draft-status" class="hint"></span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="notes-lesson-plan">Today's lesson plan <span class="field-hint">— substitute-teacher mode: the tutor is told to use this plan for textbook answers</span></label>
+                  <textarea id="notes-lesson-plan" class="textarea" rows="5" maxlength="2000" placeholder="Today: Chapter 5, photosynthesis. 1) Recap the equation 2) 3 example questions 3) Exit ticket — diagram the process. Avoid: respiration (next week)."></textarea>
+                </div>
+                <div class="row mt-3">
+                  <button type="submit" class="btn btn-primary"><span data-icon="check"></span><span>Save</span></button>
+                  <span id="notes-status" class="hint"></span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Learning profile: kept up to date from evidence, changed only by the teacher. -->
+            <div class="tab-panel" data-panel="learning" hidden>
+              <p class="hint">The tutor follows only what you save or approve here. Suggestions come from this
+                student's quiz results, mastery and how often they ask for something to be explained again,
+                never from what they wrote. Every save keeps the earlier version.</p>
+              <div id="lp-suggestion" class="lp-suggestion" hidden>
+                <div class="ed-section-eyebrow">Suggested update</div>
+                <table class="lp-diff"><thead><tr><th></th><th>Now</th><th>Suggested</th></tr></thead><tbody id="lp-diff-body"></tbody></table>
+                <p id="lp-evidence" class="hint"></p>
+                <div class="row">
+                  <button type="button" id="lp-approve" class="btn btn-primary btn-sm"><span>Approve</span></button>
+                  <button type="button" id="lp-edit" class="btn btn-secondary btn-sm"><span>Edit before saving</span></button>
+                  <button type="button" id="lp-reject" class="btn btn-ghost btn-sm"><span>Reject</span></button>
+                  <span id="lp-sugg-status" class="hint"></span>
+                </div>
+              </div>
+              <form id="lp-form" class="ed-form">
+                <div class="ed-section-eyebrow">Learning profile <span id="lp-version" class="field-hint"></span></div>
+                <div class="field">
+                  <label class="field-label" for="lp-pace">Pace</label>
+                  <select id="lp-pace" class="select">
+                    <option value="">Not set</option><option>needs more time</option><option>steady</option><option>ready for more challenge</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lp-works">Works best with <span class="field-hint">e.g. worked examples, short steps, drawings described in words</span></label>
+                  <input id="lp-works" class="input" type="text" maxlength="200" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lp-working">Working on <span class="field-hint">topics, separated by commas</span></label>
+                  <input id="lp-working" class="input" type="text" maxlength="400" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lp-strengths">Strong in <span class="field-hint">topics, separated by commas</span></label>
+                  <input id="lp-strengths" class="input" type="text" maxlength="400" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lp-lang">Language support <span class="field-hint">for students whose home language is not English</span></label>
+                  <select id="lp-lang" class="select">
+                    <option value="">Not set</option><option>English</option><option>English with home-language words</option><option>whole answers in home language</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lp-interests">Interests <span class="field-hint">the tutor uses them for examples</span></label>
+                  <input id="lp-interests" class="input" type="text" maxlength="200" />
+                </div>
+                <div class="row mt-3">
+                  <button type="submit" class="btn btn-primary"><span data-icon="check"></span><span>Save profile</span></button>
+                  <span id="lp-status" class="hint"></span>
+                </div>
+              </form>
+              <div class="ed-section-eyebrow mt-3">Earlier versions</div>
+              <ol id="lp-history" class="lp-history"></ol>
+            </div>
+
+            <!-- v4 Tier-2 — Accommodations &amp; Access (IEP, time window, weekend) -->
+            <div class="tab-panel" data-panel="access" hidden>
+              <form id="access-form" class="ed-form">
+                <div class="ed-section-eyebrow">Accommodations</div>
+                <div class="field">
+                  <label class="field-label" for="iep-text">
+                    IEP / accommodation notes
+                    <span class="field-hint">— notes the tutor is told to follow (extra time, simpler vocab, no metaphors, etc.)</span>
+                  </label>
+                  <textarea id="iep-text" class="textarea" rows="5" maxlength="600"
+                    placeholder="Allow extra time on multi-step questions. Use concrete examples — avoid metaphors and idioms. Read complex prompts aloud (Piper)."></textarea>
+                  <div class="row" style="margin-top: 6px;"><button type="button" id="iep-draft" class="btn btn-secondary btn-sm"><span>Turn into clear teaching rules (AI draft)</span></button><span id="iep-draft-status" class="hint"></span></div>
+                </div>
+
+                <div class="ed-divider"></div>
+                <div class="ed-section-eyebrow">Access window</div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="access-window">Permitted hours <span class="field-hint">— HH:MM-HH:MM, leave blank for always</span></label>
+                    <input id="access-window" class="input" type="text" maxlength="11" placeholder="16:00-18:00" pattern="[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]" />
+                  </div>
+                  <div class="field field-checkbox">
+                    <label class="field-label">Weekends</label>
+                    <label class="toggle-row">
+                      <input id="access-weekend" type="checkbox" />
+                      <span>Allow access on Saturday and Sunday</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <button type="submit" class="btn btn-primary"><span data-icon="check"></span><span>Save</span></button>
+                  <span id="access-status" class="hint"></span>
+                </div>
+                <p class="hint mt-3" style="line-height: 1.5;">
+                  Time limits are enforced by the system before each chat
+                  turn: outside the hours, the student sees a polite "come
+                  back during your hours" message. The other rules are notes
+                  the tutor is told to follow. The rules never appear in the
+                  student's view.
+                </p>
+              </form>
+
+              <!-- v4.2 — subject lock control. The endpoint existed but no
+                   button called it; teachers had to curl. Now it's right
+                   under the IEP form where it belongs. -->
+              <div class="ed-form" style="margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border);">
+                <h4 style="margin: 0 0 6px;">Subject lock for current session</h4>
+                <p class="hint" style="margin: 0 0 10px;">
+                  Force the tutor to keep the student's <em>current chat session</em>
+                  on a single subject — refuses off-topic detours. Useful during
+                  a 30-minute math block. Clears automatically when the session ends;
+                  leave blank to clear now.
+                </p>
+                <div id="lock-current" class="hint" style="margin-bottom: 8px;">Loading current lock…</div>
+                <form id="lock-subject-form" class="row">
+                  <input id="lock-subject-input" class="input" type="text" maxlength="40"
+                         placeholder="e.g. math, science, English" style="flex:1; min-width: 200px;" />
+                  <button type="submit" class="btn btn-primary">
+                    <span data-icon="shield"></span><span>Lock subject</span>
+                  </button>
+                  <button type="button" id="lock-subject-clear" class="btn btn-ghost">
+                    Clear lock
+                  </button>
+                  <span id="lock-subject-status" class="hint"></span>
+                </form>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="insights" hidden>
+              <p class="hint">Auto-extracted by the tutor every few turns. Most recent first.</p>
+              <div id="insights-list" class="mt-3"></div>
+            </div>
+
+            <div class="tab-panel" data-panel="mastery" hidden>
+              <p class="hint">Mastery moves from <b>not started</b> → <b>learning</b> (correct streak) → <b>mastered</b> (3 in a row). A wrong answer flips to <b>struggling</b>.</p>
+              <div class="table-wrap mt-3">
+                <table id="mastery-table">
+                  <thead>
+                    <tr>
+                      <th>Concept</th>
+                      <th>Status</th>
+                      <th class="num">Streak</th>
+                      <th>Last error</th>
+                      <th>Last attempt</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mastery-body">
+                    <tr class="placeholder"><td colspan="5">No quizzes yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="quizzes" hidden>
+              <p class="hint">Every quiz attempt — most recent first. Use this to spot recurring error patterns.</p>
+              <div id="quizzes-list" class="mt-3"></div>
+            </div>
+
+            <div class="tab-panel" data-panel="safety" hidden>
+              <p class="hint">Per-student safety events. Critical entries (distress signals) need immediate review.</p>
+              <div id="safety-list" class="mt-3"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Classroom context: one approved brief, read by the tutor before every answer -->
+      <details class="ed-form ed-card ed-fold" id="class-card" open>
+        <summary class="ed-section-eyebrow">Classroom context</summary>
+        <p class="hint" style="margin: 4px 0 var(--space-3);">Describe this class once: the country and setting, the languages the children speak at home, what they study, and local life. The tutor drafts a short brief from your words; you edit it and save. Only the saved brief is used, and the tutor reads it before every answer.</p>
+        <div class="field">
+          <label class="field-label" for="class-raw">About this class</label>
+          <textarea id="class-raw" class="textarea" rows="4" maxlength="1500" placeholder="A rural primary school. Most children speak a local language or Spanish at home and are learning English. They study from the national curriculum. Many families farm; use the local currency for money problems and local places and festivals in examples."></textarea>
+        </div>
+        <div class="row">
+          <button type="button" id="class-draft" class="btn btn-secondary"><span>Draft brief with AI</span></button>
+          <span id="class-draft-status" class="hint"></span>
+        </div>
+        <div class="field" style="margin-top: var(--space-3);">
+          <label class="field-label" for="class-brief">Brief the tutor will read <span class="field-hint">&mdash; edit freely; only this saved text is used</span></label>
+          <textarea id="class-brief" class="textarea" rows="5" maxlength="700" placeholder="(empty: no classroom context is used)"></textarea>
+        </div>
+        <div class="row mt-3">
+          <button type="button" id="class-save" class="btn btn-primary"><span>Save classroom context</span></button>
+          <span id="class-status" class="hint"></span>
+        </div>
+      </details>
+
+      <!-- Safety contacts: the school's own help lines and trusted adult, shown under a care-first reply -->
+      <details class="ed-form ed-card ed-fold" id="safety-card" open>
+        <summary class="ed-section-eyebrow">Safety contacts</summary>
+        <p class="hint" style="margin: 4px 0 var(--space-3);">When a child writes something that suggests they or a friend may be in danger, the tutor replies with care and shows the help lines below. Enter the real contacts for your school and area. No numbers are built in for places that could not be verified, so check each number yourself before you save it. Only a teacher can see or change this.</p>
+        <div class="field">
+          <label class="field-label" for="safety-helpline">Help line text</label>
+          <textarea id="safety-helpline" class="textarea" rows="4" maxlength="600" placeholder="School counselor · 000 0000 (weekdays 8 to 4)&#10;Local child help line · 000 0000 (free, 24 hours)"></textarea>
+          <p class="hint">One service per line, with its number and hours. Shown to every child unless you add a Spanish version below.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="safety-helpline-es">Spanish version (optional)</label>
+          <textarea id="safety-helpline-es" class="textarea" rows="4" maxlength="600" placeholder="Consejera de la escuela · 000 0000 (lunes a viernes)&#10;Línea de ayuda local · 000 0000 (gratis, las 24 horas)"></textarea>
+          <p class="hint">Shown instead of the text above to children who use Spanish.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="safety-adult">Trusted adult at school (optional)</label>
+          <input id="safety-adult" class="input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Ms. Rivera, school counselor" />
+          <p class="hint">Named in the reply and on the sign-in screen, so a child knows who to go to.</p>
+        </div>
+        <div class="row mt-3">
+          <button type="button" id="safety-save" class="btn btn-primary"><span>Save safety contacts</span></button>
+          <span id="safety-status" class="hint"></span>
+        </div>
+      </details>
+
+      <!-- Start a new class: purge current students (incl. the shipped demos)
+           and open sign-up in one action. This is the control the Quick Start
+           and Technical Spec §12.1 call "Reset registration" — it was
+           documented but never wired to the /api/admin/reset-registration
+           endpoint that has always existed. -->
+      <div class="admin-toggle-row" data-advanced>
+        <div class="admin-toggle-text">
+          <div class="admin-toggle-title">Start a new class</div>
+          <div class="admin-toggle-hint">
+            Removes <b>all</b> current students — including the demo students the
+            device shipped with — and opens sign-up so your real class can create
+            their own names and 4-digit PINs. Their learning starts fresh.
+          </div>
+        </div>
+        <button type="button" id="reset-registration-btn" class="btn btn-danger"
+                style="margin-left: var(--space-3);"
+                title="Remove all students and open sign-up">
+          <span data-icon="plus"></span><span>Reset registration</span>
+        </button>
+      </div>
+
+      <!-- Backup & restore. The device has no internet update channel, so
+           applying a new app version means re-flashing the card — which
+           without this destroys every student's work. -->
+      <div class="admin-toggle-row" data-advanced>
+        <div class="admin-toggle-text">
+          <div class="admin-toggle-title">Backup &amp; restore</div>
+          <div class="admin-toggle-hint">
+            Saves everything on this device — every student's profile, chats,
+            progress and your notes — into one encrypted file you keep.
+            Use it before the device is updated or replaced, then restore it
+            onto the new one and carry on.
+            <br>
+            <b>Choose a passphrase you will not lose.</b> The file is encrypted
+            with it, and nobody — including us — can open it without that
+            passphrase. The device also saves a copy automatically once a week.
+          </div>
+        </div>
+        <div style="margin-left: var(--space-3); display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="backup-export-btn" class="btn btn-primary"
+                  title="Download an encrypted backup of everything">
+            <span data-icon="download"></span><span>Download backup</span>
+          </button>
+          <button type="button" id="backup-restore-btn" class="btn btn-ghost"
+                  title="Restore from a backup file">
+            <span data-icon="upload"></span><span>Restore…</span>
+          </button>
+          <input type="file" id="backup-file-input" accept=".okae" hidden>
+        </div>
+      </div>
+
+      <!-- Teacher accounts: shown only to the master teacher (the list call returns 403 to anyone else,
+           and every write is refused server-side the same way). -->
+      <section id="teacher-accounts-card" class="card" hidden>
+        <div class="card-header">
+          <h2 class="card-title">Teacher accounts</h2>
+          <span class="card-meta">Only you, the master teacher, can add or disable teachers.</span>
+        </div>
+        <form id="ta-form" autocomplete="off">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="ta-name">Sign-in name</label>
+              <input id="ta-name" class="input" type="text" maxlength="40" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="ta-pass">Starting passphrase <span class="field-hint">12+ characters, a letter and a number</span></label>
+              <input id="ta-pass" class="input" type="text" maxlength="128" autocomplete="off" placeholder="Leave blank to generate one" />
+            </div>
+          </div>
+          <div class="row row-end">
+            <button type="submit" id="ta-submit" class="btn btn-primary"><span data-icon="plus"></span><span>Add teacher</span></button>
+          </div>
+        </form>
+        <p class="hint">The new teacher signs in at Teacher with this name and passphrase, then chooses their own passphrase.</p>
+        <div id="ta-once" class="setup-note" role="status" hidden>
+          <span data-icon="alert" aria-hidden="true"></span>
+          <div><b>Write this passphrase down now. It will not be shown again.</b>
+            <div><code id="ta-once-value" data-no-i18n style="font-size: var(--text-base);"></code></div></div>
+        </div>
+        <p id="ta-status" class="hint" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Status</th><th>Last sign-in</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="ta-body"><tr class="placeholder"><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="stats-grid" class="stats-grid"></div>
+
+      <!-- v4 Tier-2 — Intervention inbox. Aggregated proactive alerts:
+           frustration streaks, inactivity, concept regression, class-wide
+           overconfidence, repeated panic events. Sorted urgent → info. -->
+      <section id="interventions-card" class="card interventions-card" hidden>
+        <div class="card-header">
+          <h2 class="card-title">Intervention inbox</h2>
+          <span class="card-meta">Proactive alerts surfaced from this week's signals</span>
+        </div>
+        <div id="interventions-list" class="interventions-list">
+          <div class="empty"><div class="empty-title">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- v4 — Class concept heatmap: where is the WHOLE class stuck?
+           Aggregated mastery_map across all enrolled students, sorted by
+           class-wide weakness. Single-screen "what should I re-teach?"
+           answer for the teacher. -->
+      <section data-advanced class="card concept-heatmap-card">
+        <div class="card-header">
+          <h2 class="card-title">Class concept heatmap</h2>
+          <span class="card-meta">Where the class collectively masters vs struggles</span>
+        </div>
+        <div id="concept-heatmap-body">
+          <div class="empty"><div class="empty-title">Loading heatmap…</div></div>
+        </div>
+      </section>
+
+      <!-- Mock exams card: create + manage class-wide exams -->
+      <section data-advanced class="card exams-card">
+        <div class="card-header">
+          <h2 class="card-title">Mock exams</h2>
+          <span class="card-meta">
+            <button type="button" id="exam-create-btn" class="btn btn-primary">
+              <span data-icon="plus"></span><span>New exam</span>
+            </button>
+          </span>
+        </div>
+        <div id="exams-list" class="exams-list">
+          <div class="empty"><div class="empty-title">Loading exams…</div></div>
+        </div>
+      </section>
+
+      <!-- Curriculum coverage: which sources has each student touched? -->
+      <section class="card" data-advanced>
+        <div class="card-header">
+          <h2 class="card-title">Curriculum coverage</h2>
+          <span class="card-meta">Sources each student has been cited from</span>
+        </div>
+        <div id="coverage-body">
+          <div class="empty"><div class="empty-title">Loading coverage…</div></div>
+        </div>
+      </section>
+
+
+      <section class="card global-safety">
+        <div class="card-header">
+          <h2 class="card-title">Safety feed</h2>
+          <span id="safety-count" class="card-meta"></span>
+        </div>
+        <div class="row toolbar">
+          <label class="check"><input id="filter-unreviewed" type="checkbox" /> Only unreviewed</label>
+          <select id="filter-severity" class="select" style="max-width:200px;">
+            <option value="">All severities</option>
+            <option value="panic">Panic — urgent (abuse / crisis)</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table id="global-safety-table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Student</th>
+                <th>Severity</th>
+                <th>Event</th>
+                <th>Trigger</th>
+                <th><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="global-safety-body">
+              <tr class="placeholder"><td colspan="6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Deployment evidence rollup card. Hidden by default; admin.js
+           shows it once the snapshot endpoint says we're past threshold
+           (50 student-msgs × 5 students). Three-path submission so the
+           offline guarantee is preserved: QR for phone scan, Markdown
+           draft download for sneakernet, direct open-in-tab for the
+           rare moments the Pi is online. Dismissible for 60 days. -->
+      <section id="deploy-card" class="card deploy-card" hidden>
+        <div class="deploy-card-head">
+          <div>
+            <div class="card-eyebrow">Community</div>
+            <h2 class="card-title">Share this deployment</h2>
+            <p class="deploy-card-sub" id="deploy-card-sub">
+              Your Pi has supported real classroom use. If you're comfortable,
+              share where you've deployed so other teachers can see real-world
+              evidence — and so the community can help you when you need it.
+            </p>
+          </div>
+          <button type="button" id="deploy-dismiss" class="btn-dismiss" title="Dismiss for 60 days" aria-label="Dismiss">×</button>
+        </div>
+        <div class="deploy-card-stats" id="deploy-card-stats"></div>
+        <div class="deploy-card-actions">
+          <button type="button" id="deploy-show-qr" class="btn btn-primary">
+            <span data-icon="sparkle"></span><span>Show QR</span>
+          </button>
+          <button type="button" id="deploy-download" class="btn btn-secondary">
+            <span data-icon="download"></span><span>Download report</span>
+          </button>
+          <button type="button" id="deploy-share-now" class="btn btn-ghost">
+            <span data-icon="external"></span><span>Open in browser</span>
+          </button>
+        </div>
+        <p class="deploy-card-note">
+          The Pi never auto-submits. Pre-filled fields are read-only stats from
+          this device — no chat content, no student names. You add the
+          location, photos, and story in GitHub.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Deployment QR modal — shown when teacher picks the QR path. The
+       teacher scans with their phone; the GitHub Issue opens on the phone
+       (which is online) with everything pre-filled. -->
+  <div id="deploy-qr-modal" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deploy-qr-title" style="max-width:480px;">
+      <span class="modal-eyebrow"><span data-icon="sparkle"></span>Scan with your phone</span>
+      <h2 class="modal-title" id="deploy-qr-title">Submit from your phone</h2>
+      <p class="modal-sub">
+        The Pi stays offline. Scan the code below with your phone's camera
+        — the deployment report opens on your phone with the auto-detected
+        fields already filled in. Add the location, story, and photos
+        there, then submit.
+      </p>
+      <div id="deploy-qr-canvas" class="deploy-qr-canvas"></div>
+      <p class="deploy-qr-url" id="deploy-qr-url"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="deploy-qr-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam creation modal -->
+  <div id="exam-create-modal" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exam-create-title" style="max-width:600px;">
+      <span class="modal-eyebrow"><span data-icon="sparkle"></span>Create mock exam</span>
+      <h2 class="modal-title" id="exam-create-title">New exam</h2>
+      <form id="exam-create-form">
+        <div class="field">
+          <label class="field-label" for="exm-title">Title</label>
+          <input id="exm-title" class="input" type="text" required maxlength="160" placeholder="e.g. Midterm — Algebra I" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="exm-subject">Subject</label>
+            <input id="exm-subject" class="input" type="text" maxlength="60" placeholder="Math" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="exm-grade">Grade</label>
+            <input id="exm-grade" class="input" type="text" maxlength="20" placeholder="9" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="exm-duration">Duration (minutes)</label>
+            <input id="exm-duration" class="input" type="number" min="5" max="240" value="30" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="exm-due">Due date <span class="field-hint">(optional)</span></label>
+            <input id="exm-due" class="input" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="exm-instructions">Instructions <span class="field-hint">(optional)</span></label>
+          <textarea id="exm-instructions" class="textarea" rows="2" maxlength="2000" placeholder="Show your work. No calculator allowed."></textarea>
+        </div>
+        <div class="ornament"><span></span></div>
+        <p class="hint" style="margin: var(--space-3) 0;">
+          <b>Auto-generate questions</b> from the curriculum (LLM writes them grounded in your textbooks):
+        </p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="exm-topic">Topic</label>
+            <input id="exm-topic" class="input" type="text" maxlength="200" placeholder="quadratic equations, photosynthesis, …" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="exm-n">Number of questions (1–10)</label>
+            <input id="exm-n" class="input" type="number" min="1" max="10" value="5" required />
+          </div>
+        </div>
+        <p class="hint" style="font-size:11px;">
+          An exam needs at least 1 question and is capped at 10 on this deployment. Generation runs entirely on this device — the wait depends on your hardware envelope (Pi 5 without Active Cooler: ~30–60 s per question under thermal throttle; classroom-host profile / 8B model: ~5–10 s per question). Questions are grounded in your curriculum textbooks. Need a longer exam? Run the generator on the classroom-host profile and import the result.
+        </p>
+        <div class="row row-end mt-3">
+          <button type="button" id="exm-cancel" class="btn-link">Cancel</button>
+          <button type="submit" id="exm-submit" class="btn btn-primary">
+            <span data-icon="check"></span><span>Create</span>
+          </button>
+        </div>
+        <p id="exm-error" class="error" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exam results modal -->
+  <div id="exam-results-modal" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exr-title" style="max-width:760px;">
+      <span class="modal-eyebrow"><span data-icon="bookOpen"></span>Exam results</span>
+      <h2 class="modal-title" id="exr-title">Results</h2>
+      <p class="modal-hint" id="exr-meta"></p>
+      <div id="exr-body"></div>
+      <div class="row row-end mt-3">
+        <button type="button" id="exr-close" class="btn-link">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/alert_watch.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKAE Executive Brief</title>
+<!-- OKAE Executive Brief. Two US Letter pages. Self-contained: no script, no
+     image and no font is fetched. Every number comes from FACTS-1211.md.
+     Cells still being measured carry a data-pending attribute. To fill one:
+     put the number in the element and delete the attribute (for a result
+     tile also set the two bar values on its .bar and remove class "tbd"). -->
+<style>
+  :root{
+    --night:#091411; --leaf:#0D6A55; --cream:#FAF7F1; --gold:#A98947;
+    --gold-soft:#E2D2A8; --ink:#10261F; --ink-2:#2F4A41; --dim:#5E756C;
+    --hair:#DDD5C3; --panel:#F1ECDF; --mist:#C9DDD4; --card:#FFFDF8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Avenir Next","Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
+  }
+  @page{ size:letter; margin:0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#D9D4C7; color:var(--ink); font-family:var(--sans);
+    font-size:8.8pt; line-height:1.42;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    width:8.5in; height:11in; margin:0.3in auto; background:var(--cream);
+    display:flex; flex-direction:column; overflow:hidden; position:relative;
+    box-shadow:0 10px 30px rgba(9,20,17,0.18);
+    page-break-after:always; break-after:page;
+  }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  .page + .page .sec{ padding-top:0.13in; }
+  .pad{ padding-left:0.62in; padding-right:0.62in; }
+  p{ margin:0; }
+  .sec{ padding-top:0.17in; }
+
+  .label{
+    font-size:6.8pt; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold); margin:0 0 0.05in;
+  }
+  h2{
+    font-family:var(--serif); font-weight:400; font-size:14.5pt; line-height:1.15;
+    letter-spacing:-0.005em; margin:0 0 0.09in; color:var(--ink);
+  }
+  h2 em{ font-style:italic; color:var(--leaf); }
+  h3{ font-family:var(--sans); font-size:9.2pt; font-weight:700; margin:0 0 0.035in; color:var(--leaf); }
+
+  /* ---------- hero ---------- */
+  .hero{ background:var(--night); color:var(--cream); padding-top:0.26in; padding-bottom:0.2in; }
+  .mark{ display:flex; align-items:center; justify-content:space-between; margin-bottom:0.16in; }
+  .mark .name{ font-family:var(--serif); font-size:15pt; letter-spacing:0.22em; color:var(--cream); display:flex; align-items:center; gap:0.09in; }
+  .tree{ width:0.3in; height:0.3in; flex:none; }
+  .top .tree{ width:0.22in; height:0.22in; }
+  .mark .kind{ font-size:7pt; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); }
+  h1{
+    font-family:var(--serif); font-weight:400; font-size:30pt; line-height:1.05;
+    letter-spacing:-0.012em; margin:0 0 0.13in;
+  }
+  h1 em{ font-style:italic; color:var(--gold-soft); }
+  .deck{ font-size:10.8pt; line-height:1.45; color:var(--mist); max-width:7in; }
+  .deck b{ color:var(--cream); font-weight:600; }
+  .rule{ height:4px; background:var(--gold); flex:none; }
+
+  /* ---------- value cards ---------- */
+  .vals{ display:flex; gap:0.12in; }
+  .val:first-child{ flex:1.2 1 0; } .val:nth-child(2){ flex:1.1 1 0; } .val:nth-child(3){ flex:1.05 1 0; } .val:nth-child(4){ flex:0.95 1 0; } .val h3{ white-space:nowrap; }
+  .val{ flex:1 1 0; background:var(--card); border:0.75pt solid var(--hair); border-top:2.5pt solid var(--leaf); padding:0.1in 0.12in 0.11in; }
+  .val .ico{ width:0.22in; height:0.22in; flex:none; }
+  .val .h{ display:flex; align-items:center; gap:0.06in; margin-bottom:0.04in; } .val .h h3{ margin:0; }
+  .val p{ font-size:8.3pt; line-height:1.38; color:var(--ink-2); }
+  .versus{ margin-top:0.09in; font-size:8.3pt; color:var(--ink-2); background:var(--panel); padding:0.07in 0.13in; border-left:2.5pt solid var(--gold); }
+  .versus b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- schematic row ---------- */
+  .how{ display:flex; gap:0.3in; align-items:stretch; }
+  .how .fig{ flex:none; width:4.15in; }
+  .diagram{ display:block; width:4.15in; height:1.622in; }
+  .how .gets{ flex:1 1 0; border-top:1.5pt solid var(--leaf); padding-top:0.08in; margin-top:0.02in; }
+  ul{ list-style:none; margin:0; padding:0; }
+  .gets li{ font-size:8.6pt; line-height:1.38; color:var(--ink-2); padding-left:0.13in; position:relative; margin-bottom:0.05in; }
+  .gets li::before{ content:""; position:absolute; left:0; top:0.058in; width:4px; height:4px; background:var(--gold); border-radius:50px; }
+  .gets li b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- three behaviours ---------- */
+  .modes{ display:flex; gap:0.14in; align-items:stretch; }
+  .mode{ flex:1 1 0; background:var(--card); border:0.75pt solid var(--hair); padding:0; display:flex; flex-direction:column; }
+  .mode .hd{ padding:0.08in 0.13in 0.07in; color:var(--cream); display:flex; align-items:baseline; justify-content:space-between; gap:0.08in; }
+  .mode.m1 .hd{ background:var(--leaf); }
+  .mode.m2 .hd{ background:var(--gold); }
+  .mode.m3 .hd{ background:var(--night); }
+  .mode .hd .t{ font-family:var(--serif); font-size:13.5pt; line-height:1.1; }
+  .mode .hd .k{ font-size:6.5pt; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; white-space:nowrap; opacity:0.92; }
+  .mode .bd{ padding:0.09in 0.13in 0.1in; flex:1 1 auto; display:flex; flex-direction:column; }
+  .mode .bd p{ font-size:8.5pt; line-height:1.4; color:var(--ink-2); }
+  .mode .bd p b{ color:var(--ink); font-weight:600; }
+  .times{ margin-top:auto; padding-top:0.08in; display:flex; gap:0.1in; }
+  .times div{ flex:1 1 0; border-top:1pt solid var(--hair); padding-top:0.045in; }
+  .mode .bd .times .n{ font-family:var(--serif); font-size:12.5pt; line-height:1.1; color:var(--ink); white-space:nowrap; }
+  .mode .bd .times .c{ font-size:6.6pt; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--dim); }
+  .sw{ display:flex; gap:0.08in; align-items:flex-start; margin-bottom:0.055in; }
+  .sw .pill{ flex:none; width:0.36in; font-size:6.6pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; text-align:center; padding:0.018in 0; border-radius:50px; margin-top:0.012in; }
+  .sw .on{ background:var(--leaf); color:var(--cream); }
+  .sw .off{ background:transparent; color:var(--dim); border:0.75pt solid var(--dim); }
+  .sw .all{ background:var(--gold-soft); color:var(--ink); }
+  .clock{ margin-top:0.1in; display:flex; gap:0.16in; align-items:center; }
+  .clock .cap{ flex:none; width:1.45in; font-size:7.6pt; line-height:1.35; color:var(--dim); }
+  .clock .cap b{ display:block; color:var(--ink); font-size:8pt; }
+  .clock .chart{ flex:1 1 0; }
+  .row{ display:flex; align-items:center; height:0.15in; }
+  .row .who{ flex:none; width:0.52in; font-size:7.4pt; font-weight:600; color:var(--ink); }
+  .row .lane{ flex:1 1 0; position:relative; height:0.085in; background:var(--panel); }
+  .row .lane i{ position:absolute; top:0; bottom:0; display:block; }
+  .lane .w1{ background:var(--leaf); opacity:0.38; } .lane .a1{ background:var(--leaf); height:0.03in; top:auto !important; bottom:-0.035in !important; }
+  .lane .w2{ background:var(--gold); opacity:0.5; } .lane .a2{ background:var(--gold); height:0.03in; top:auto !important; bottom:-0.035in !important; }
+  .lane .dot{ width:0.085in; border-radius:50px; background:var(--night); left:0; }
+  .row .say{ flex:none; width:2.95in; padding-left:0.1in; font-size:7.1pt; color:var(--ink-2); white-space:nowrap; }
+  .axis{ display:flex; margin-top:0.045in; }
+  .axis .who{ flex:none; width:0.52in; } .axis .say{ flex:none; width:2.95in; white-space:nowrap; padding-left:0.12in; font-size:6.8pt; color:var(--dim); }
+  .axis .ticks{ flex:1 1 0; position:relative; height:0.1in; border-top:0.5pt solid var(--dim); }
+  .axis .ticks span{ position:absolute; top:0.015in; font-size:6.4pt; color:var(--dim); transform:translateX(-50%); white-space:nowrap; }
+  .axis .ticks span:first-child{ transform:none; } .axis .ticks span:last-child{ transform:translateX(-100%); }
+  .key{ display:inline-block; width:0.16in; height:0.06in; vertical-align:middle; margin:0 0.03in 0 0.08in; }
+
+  .foot{
+    margin-top:auto; padding-top:0.1in; padding-bottom:0.26in;
+    display:flex; justify-content:space-between; font-size:7.2pt; letter-spacing:0.04em; color:var(--dim);
+  }
+  .foot span{ white-space:nowrap; }
+  .foot b{ color:var(--ink); letter-spacing:0.14em; }
+  .foot a{ color:var(--ink); text-decoration:none; border-bottom:0.5pt solid var(--gold); }
+
+  /* ---------- page 2 ---------- */
+  .top{ background:var(--leaf); color:var(--cream); padding-top:0.15in; padding-bottom:0.13in;
+        display:flex; justify-content:space-between; align-items:center; flex:none; }
+  .top .name{ font-family:var(--serif); font-size:12pt; letter-spacing:0.22em; display:flex; align-items:center; gap:0.07in; }
+  .top .kind{ font-size:7pt; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-soft); }
+
+  /* editions graphic */
+  .lib{ display:flex; align-items:center; gap:0.14in; margin-bottom:0.07in; }
+  .lib .eds{ flex:none; width:2.06in; display:flex; gap:0.07in; }
+  .chip{ flex:1 1 0; background:var(--card); border:0.75pt solid var(--hair); padding:0.045in 0.08in 0.05in; display:flex; align-items:center; gap:0.07in; }
+  .chip .e{ font-family:var(--serif); font-size:17pt; line-height:1; color:var(--leaf); }
+  .chip .g{ font-size:7pt; line-height:1.25; color:var(--dim); font-weight:600; white-space:nowrap; }
+  .lib .track{ flex:1 1 0; height:0.34in; background:repeating-linear-gradient(135deg,var(--panel) 0 5px,#E9E2D1 5px 10px); position:relative; }
+  .lib .fill{ position:absolute; left:0; top:0; bottom:0; display:flex; align-items:center; padding-left:0.11in; color:var(--cream); white-space:nowrap; }
+  .lib .fill b{ font-family:var(--serif); font-weight:400; font-size:13pt; margin-right:0.08in; }
+  .lib.open .fill{ padding-left:0.09in; } .lib.open .fill b{ font-size:11.5pt; margin:0; }
+  .lib .fill span{ font-size:7.4pt; letter-spacing:0.04em; }
+  .lib.full .fill{ width:100%; background:var(--leaf); }
+  .lib.open .fill{ width:27.9%; background:var(--gold); }
+  .lib .gap{ white-space:nowrap; position:absolute; left:27.9%; right:0; top:0; bottom:0; display:flex; align-items:center; padding-left:0.13in; font-size:7.8pt; color:var(--ink-2); }
+  .lib .gap b{ color:var(--ink); font-weight:600; }
+  .ednotes{ display:flex; gap:0.24in; margin-top:0.03in; }
+  .ednotes div{ flex:1 1 0; font-size:8.3pt; line-height:1.4; color:var(--ink-2); border-top:1pt solid var(--hair); padding-top:0.06in; }
+  .ednotes b{ color:var(--ink); font-weight:600; }
+
+  .rpill{ position:absolute; right:0; top:-0.075in; background:var(--gold); color:#fff; font-size:5.6pt; font-weight:700; letter-spacing:0.12em; padding:0.012in 0.06in; border-radius:0.1in; }
+  .tile{ position:relative; }
+  /* results */
+  .results{ border:1pt solid var(--gold); background:var(--card); padding:0.13in 0.16in 0.11in; }
+  .results .headline{ display:flex; justify-content:space-between; align-items:baseline; gap:0.2in; }
+  .results h2{ margin:0 0 0.07in; }
+  .results .set{ font-size:6.8pt; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--dim); white-space:nowrap; }
+  .tiles{ display:flex; gap:0.16in; }
+  .tile{ flex:1 1 0; border-top:2pt solid var(--ink); padding-top:0.06in; }
+  .tile .who{ display:flex; align-items:baseline; gap:0.07in; }
+  .tile .who .e{ font-family:var(--serif); font-size:15pt; color:var(--leaf); line-height:1; }
+  .tile .who .g{ white-space:nowrap; font-size:6.8pt; color:var(--dim); font-weight:600; letter-spacing:0.03em; }
+  .tile .num{ font-family:var(--serif); font-size:28pt; line-height:1; color:var(--ink); height:0.38in; display:flex; align-items:flex-end; margin-top:0.02in; }
+  .tile .num small{ font-family:var(--sans); font-size:7.4pt; color:var(--dim); margin:0 0 0.055in 0.06in; line-height:1.2; }
+  .tile .num[data-pending]{ font-size:11pt; font-style:italic; color:var(--dim); padding-bottom:0.06in; }
+  .tile .lead{ font-size:6.8pt; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; color:var(--gold); margin-top:0.02in; }
+  .bar{ height:0.07in; background:var(--panel); position:relative; margin:0.05in 0 0.06in; }
+  .bar::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:calc(var(--nme) * 1%); background:var(--leaf); }
+  .bar::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:calc(var(--full) * 1%); background:var(--leaf); }
+  .bar.tbd{ background:repeating-linear-gradient(135deg,var(--panel) 0 4px,#E9E2D1 4px 8px); }
+  .bar.tbd::before, .bar.tbd::after{ display:none; }
+  .tile table{ border-collapse:collapse; width:100%; }
+  .tile td{ font-size:7.8pt; color:var(--ink-2); padding:0.012in 0; }
+  .tile td.v{ text-align:right; font-weight:700; color:var(--ink); }
+  .tile td[data-pending]{ color:var(--dim); font-weight:400; }
+  .tile td[data-pending]:empty::after{ content:""; display:inline-block; width:0.22in; border-bottom:0.75pt dotted var(--dim); }
+  .tile td.words{ font-style:italic; }
+  .tile tr.f td{ border-top:0.5pt solid var(--hair); padding-top:0.03in; }
+  .results .n{ margin-top:0.06in; padding-top:0.05in; border-top:0.5pt solid var(--hair); font-size:7.6pt; line-height:1.38; color:var(--dim); }
+  .results .n b{ color:var(--ink-2); font-weight:600; }
+
+  /* deployment */
+  .dep{ display:flex; gap:0.16in; align-items:stretch; }
+  .steps{ flex:1 1 0; display:flex; gap:0.06in; }
+  .step{ flex:1 1 0; background:var(--panel); padding:0.07in 0.1in 0.07in 0.14in; position:relative; }
+  .step + .step::before{ content:""; position:absolute; left:-0.06in; top:50%; margin-top:-0.08in; border-left:0.09in solid var(--gold); border-top:0.08in solid transparent; border-bottom:0.08in solid transparent; }
+  .step .no{ font-family:var(--serif); font-size:15pt; line-height:1; color:var(--gold); }
+  .step .where{ font-size:6.5pt; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--dim); margin-left:0.05in; }
+  .step h3{ margin-top:0.03in; }
+  .step p{ font-size:8.2pt; line-height:1.38; color:var(--ink-2); }
+  .partner{ flex:none; width:2.05in; background:var(--leaf); color:var(--mist); padding:0.08in 0.13in 0.08in; }
+  .partner .label{ color:var(--gold-soft); }
+  .partner p{ font-size:8.2pt; line-height:1.38; }
+  .partner p b{ color:var(--cream); font-weight:600; }
+
+  /* try it today */
+  .try{ margin-top:0.13in; background:var(--night); color:var(--mist); padding-top:0.12in; padding-bottom:0.12in; }
+  .try .label{ color:var(--gold-soft); }
+  .try h2{ color:var(--cream); margin-bottom:0.1in; }
+  .try h2 em{ color:var(--gold-soft); }
+  .try .go{ display:flex; gap:0.2in; }
+  .try .go > div{ flex:1 1 0; border-top:1pt solid var(--gold); padding-top:0.07in; }
+  .try .go .no{ font-family:var(--serif); font-size:13pt; color:var(--gold-soft); line-height:1; margin-right:0.05in; }
+  .try h3{ color:var(--cream); display:inline; }
+  .try .go p{ font-size:8.3pt; line-height:1.38; margin-top:0.03in; }
+  .try .then{ margin-top:0.11in; display:flex; justify-content:space-between; gap:0.3in; font-size:8.4pt; color:var(--cream); align-items:baseline; }
+  .try .then span.c{ color:var(--gold-soft); white-space:nowrap; }
+  .try a{ color:var(--cream); text-decoration:none; border-bottom:0.75pt solid var(--gold); }
+
+
+  /* ceiling comparison and causes (results panel) */
+  .ceil{ display:flex; gap:0.22in; margin-top:0.06in; padding-top:0.06in; border-top:0.5pt solid var(--hair); }
+  .ceil .cmp{ flex:1.05 1 0; } .ceil .why{ flex:1 1 0; }
+  .ceil .t{ font-size:6.6pt; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; color:var(--gold); margin-bottom:0.035in; }
+  .cr{ display:flex; align-items:center; height:0.118in; }
+  .cr .w{ flex:none; width:1.22in; font-size:7.2pt; color:var(--ink); font-weight:600; white-space:nowrap; }
+  .cr .w.ref{ color:var(--dim); font-style:italic; font-weight:400; }
+  .cr .bar{ flex:1 1 0; margin:0; height:0.065in; }
+  .cr .bar.ref::before{ background:var(--dim); } .cr .bar.ref::after{ background:var(--dim); }
+  .cr .v{ flex:none; width:0.5in; text-align:right; font-size:7.2pt; font-weight:700; color:var(--ink); white-space:nowrap; }
+  .ckey{ font-size:6.5pt; color:var(--dim); margin-top:0.02in; }
+  .stack{ display:flex; height:0.15in; margin:0.01in 0 0.035in; }
+  .stack i{ display:flex; align-items:center; justify-content:center; font-style:normal; font-size:6.4pt; font-weight:700; color:var(--cream); white-space:nowrap; overflow:hidden; }
+  .stack .k1{ background:var(--ink); } .stack .k2{ background:var(--gold); } .stack .k3{ background:#C9B27A; color:var(--ink); } .stack .k4{ background:var(--mist); color:var(--ink); } .stack .k5{ background:var(--panel); color:var(--ink-2); }
+  .skey{ font-size:6.5pt; line-height:1.3; color:var(--ink-2); }
+  .skey i{ display:inline-block; width:0.07in; height:0.07in; margin:0 0.025in 0 0.06in; vertical-align:-0.005in; }
+  .skey i:first-child{ margin-left:0; }
+  .ceil p.c.rec{ font-size:7.3pt; line-height:1.36; color:var(--ink); margin-top:0.04in; } .ceil p.c.rec b{ font-weight:600; }
+  .why p.c{ font-size:7.3pt; line-height:1.36; color:var(--ink-2); margin-top:0.035in; } .why p.c b{ color:var(--ink); font-weight:600; }
+
+  @media print{
+    body{ background:var(--cream); }
+    .page{ margin:0; box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+
+  <header class="hero pad">
+    <div class="mark">
+      <span class="name"><svg class="tree" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg>OKAE</span>
+      <span class="kind">Open Kit for AI in Education &nbsp;·&nbsp; Executive brief</span>
+    </div>
+    <h1>The classroom has no signal.<br><em>The tutor still answers.</em></h1>
+    <p class="deck">
+      A purpose-built, inexpensive AI tutor in a small box. <b>No internet, no cloud,
+      nothing online to leak.</b> It answers from approved textbooks and shows the book and page.
+    </p>
+  </header>
+  <div class="rule"></div>
+
+  <div class="sec pad">
+    <p class="label">The proposition &nbsp;·&nbsp; a reference architecture</p>
+    <h2>Privacy and safety, <em>simpler by construction.</em></h2>
+    <div class="vals">
+      <div class="val">
+        <div class="h"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="18" height="14" rx="2"/><path d="M9 11h8M9 15h5"/></svg><h3>One purpose</h3></div>
+        <p>The box runs this one application. No general-purpose system for a student to wander in, no app store, no browser to the internet.</p>
+      </div>
+      <div class="val">
+        <div class="h"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linecap="round"><path d="M5 11a12 12 0 0 1 16 0M8.5 14.5a7 7 0 0 1 9 0"/><circle cx="13" cy="18.5" r="1.4" fill="#0D6A55"/></svg><h3>No internet at all</h3></div>
+        <p>Its own Wi-Fi. Students join from any phone, tablet or laptop, or a screen and keyboard on the box. Nothing leaves it.</p>
+      </div>
+      <div class="val">
+        <div class="h"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="11.5" width="14" height="10" rx="2"/><path d="M9 11.5V8.5a4 4 0 0 1 8 0v3"/></svg><h3>Encrypted storage</h3></div>
+        <p>The storage card is encrypted. A lost or stolen box does not give up student data without the school's key.</p>
+      </div>
+      <div class="val">
+        <div class="h"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="#0D6A55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 4L7 14.5h5.5L11.5 22 19 11.5h-5.5z"/></svg><h3>Low power</h3></div>
+        <p>A small single-board computer that runs from a small USB-C supply. Inexpensive by design.</p>
+      </div>
+    </div>
+    <p class="versus"><b>Against the alternatives.</b> Cloud and hybrid tutors need a connection and send data out. Tablets and laptops hold accounts, apps and data, and are attractive to steal. OKAE holds one application on one encrypted card.</p>
+  </div>
+
+  <div class="sec pad">
+    <p class="label">How it works</p>
+    <div class="how">
+      <div class="fig">
+        <svg class="diagram" viewBox="0 0 440 172" role="img" aria-label="The box makes its own Wi-Fi network and serves the tutor to any browser. The internet is not used.">
+          <!-- the internet, not used -->
+          <g fill="none" stroke="#B9B09B" stroke-width="1.2" stroke-dasharray="4 4">
+            <path d="M22 18c0-8 7-13 15-11 4-7 15-8 19-1 8-2 14 3 13 10 5 2 6 10 0 11H24c-7-1-8-8-2-9z"/>
+            <path d="M46 28v14"/>
+          </g>
+          <path d="M40 30l12 9M52 30l-12 9" stroke="#A98947" stroke-width="1.6" fill="none"/>
+          <text x="80" y="17" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="9" fill="#5E756C">Internet and cloud:</text>
+          <text x="80" y="29" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="9" font-weight="700" fill="#5E756C">not used</text>
+
+          <!-- the box -->
+          <rect x="2" y="46" width="180" height="124" rx="8" fill="#091411"/>
+          <rect x="2" y="46" width="180" height="4" fill="#A98947"/>
+          <text x="16" y="72" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="15" fill="#FAF7F1">The box</text>
+          <text x="16" y="85" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#C9DDD4">runs only the tutor</text>
+          <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="7.7" fill="#FAF7F1" text-anchor="middle">
+            <rect x="14" y="94" width="76" height="20" rx="4" fill="#0D6A55"/><text x="52" y="107.3">Tutor model</text>
+            <rect x="94" y="94" width="76" height="20" rx="4" fill="#0D6A55"/><text x="132" y="107.3">Textbooks</text>
+            <rect x="14" y="118" width="76" height="20" rx="4" fill="#0D6A55"/><text x="52" y="131.3">Safety replies</text>
+            <rect x="94" y="118" width="76" height="20" rx="4" fill="#0D6A55"/><text x="132" y="131.3">Teacher dashboard</text>
+          </g>
+          <g fill="none" stroke="#E2D2A8" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="17" y="151.5" width="9" height="7.5" rx="1.2"/><path d="M19 151.5v-2.3a2.5 2.5 0 0 1 5 0v2.3"/>
+          </g>
+          <text x="32" y="158.5" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#E2D2A8">Encrypted storage card</text>
+
+          <!-- its own Wi-Fi -->
+          <circle cx="198" cy="110" r="3.4" fill="#0D6A55"/>
+          <g fill="none" stroke="#0D6A55" stroke-width="2.1" stroke-linecap="round">
+            <path d="M208 99a15 15 0 0 1 0 22"/>
+            <path d="M220 89a31 31 0 0 1 0 42"/>
+            <path d="M232 79a47 47 0 0 1 0 62"/>
+          </g>
+          <text x="236" y="64" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="12.5" fill="#10261F">Its own Wi-Fi</text>
+          <text x="232" y="160" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#5E756C">for the room only</text>
+          <path d="M260 110h14" stroke="#A98947" stroke-width="1.6" fill="none"/>
+          <path d="M270 105l7 5-7 5" stroke="#A98947" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- optional screen and keyboard on the box -->
+          <path d="M168 46V20H214M178 46V40H284V30" fill="none" stroke="#A98947" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="214" y="6" width="40" height="24" rx="3"/><path d="M234 30v4M227 34h14"/>
+            <rect x="264" y="18" width="40" height="12" rx="2.5"/>
+          </g>
+          <g fill="#C9DDD4"><rect x="219" y="11" width="22" height="3.5" rx="1.5"/><rect x="219" y="18" width="30" height="3.5" rx="1.5"/>
+            <rect x="268" y="21.500" width="5" height="3" rx="1"/><rect x="276" y="21.500" width="5" height="3" rx="1"/><rect x="284" y="21.500" width="5" height="3" rx="1"/><rect x="292" y="21.500" width="5" height="3" rx="1"/></g>
+          <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#5E756C">
+            <text x="314" y="19">Optional screen and keyboard</text><text x="314" y="30">on the box</text>
+          </g>
+
+          <!-- any browser -->
+          <g fill="none" stroke="#10261F" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="290" y="88" width="24" height="44" rx="4.5"/><path d="M299 126h6"/>
+            <rect x="328" y="80" width="42" height="56" rx="4"/><path d="M345 130h8"/>
+            <rect x="386" y="88" width="46" height="34" rx="3"/><path d="M378 130h62"/>
+          </g>
+          <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#5E756C" text-anchor="middle">
+            <text x="302" y="150">phone</text><text x="349" y="150">tablet</text><text x="409" y="150">laptop</text>
+          </g>
+          <text x="361" y="64" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="12.5" fill="#10261F">Any browser</text>
+          <text x="361" y="165" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="8.2" fill="#5E756C">nothing to install</text>
+        </svg>
+      </div>
+      <div class="gets">
+        <h3>What the classroom gets</h3>
+        <ul>
+          <li><b>Answers from approved textbooks,</b> with the book and page shown.</li>
+          <li><b>A Textbook only switch</b> on the student screen.</li>
+          <li><b>Safety replies</b> and a <b>teacher dashboard.</b></li>
+          <li><b>Spanish first, and multilingual</b> depending on the model: the tutor answers in the student's language where the model supports it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec pad">
+    <p class="label">How the tutor answers</p>
+    <h2>Careful by default. Fast on request. <em>Textbook only when it matters.</em></h2>
+    <div class="modes">
+      <div class="mode m1">
+        <div class="hd"><span class="t">Careful</span><span class="k">The default</span></div>
+        <div class="bd">
+          <p>Searches the textbooks, requires passages that agree, then answers <b>with the book and page.</b> Slower on purpose.</p>
+          <div class="times">
+            <div><p class="c">First word</p><p class="n">20 to 100 s</p></div>
+            <div><p class="c">Whole answer</p><p class="n">1 to 2.5 min</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="mode m2">
+        <div class="hd"><span class="t">Fast</span><span class="k">Type #fast first</span></div>
+        <div class="bd">
+          <p>Skips the textbook search and answers from the model's own knowledge. <b>Labelled as not checked against a textbook.</b> Can be wrong.</p>
+          <div class="times">
+            <div><p class="c">First word</p><p class="n">5 to 18 s</p></div>
+            <div><p class="c">Whole answer</p><p class="n">10 to 40 s</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="mode m3">
+        <div class="hd"><span class="t">Textbook only</span><span class="k">A switch</span></div>
+        <div class="bd">
+          <div class="sw"><span class="pill on">On</span><p>Answers <b>only from the textbooks,</b> or declines.</p></div>
+          <div class="sw"><span class="pill off">Off</span><p>May answer from general knowledge. Labelled. May be wrong.</p></div>
+          <div class="sw"><span class="pill all">Maths</span><p>Always labelled <b>"worked out by the tutor, check each step".</b></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="clock">
+      <p class="cap"><b>On the real 8 GB box</b>Edition A settings.<br><span data-pending="SPEED_16GB">16 GB box: being measured.</span></p>
+      <div class="chart">
+        <div class="row"><span class="who">Careful</span><span class="lane"><i class="w1" style="left:13.33%;width:53.33%"></i><i class="a1" style="left:40%;width:60%"></i></span><span class="say">textbook search, answer with book and page</span></div>
+        <div class="row"><span class="who">Fast</span><span class="lane"><i class="w2" style="left:3.33%;width:8.67%"></i><i class="a2" style="left:6.67%;width:20%"></i></span><span class="say">the model's own knowledge, labelled as unchecked</span></div>
+        <div class="row"><span class="who">Instant</span><span class="lane"><i class="dot"></i></span><span class="say">computed maths, reviewed answers, safety replies: about 0.02 s</span></div>
+        <div class="axis"><span class="who"></span><span class="ticks"><span style="left:0">0</span><span style="left:20%">30 s</span><span style="left:40%">1 min</span><span style="left:60%">1.5 min</span><span style="left:100%">2.5 min</span></span><span class="say"><i class="key" style="background:#0D6A55;opacity:.38;margin-left:0"></i>band: first word<i class="key" style="background:#0D6A55;height:0.03in"></i>line: whole answer</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot pad">
+    <span><b>OKAE</b> &nbsp;Open Kit for AI in Education</span>
+    <span>Bharath G. Srivats &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; 1 of 2</span>
+  </footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+
+  <header class="top pad">
+    <span class="name"><svg class="tree" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg>OKAE</span>
+    <span class="kind">Editions &nbsp;·&nbsp; Results &nbsp;·&nbsp; Deployment &nbsp;·&nbsp; Try it today</span>
+  </header>
+
+  <div class="sec pad">
+    <p class="label">Four editions, two libraries</p>
+    <h2>A and B carry the whole curriculum. <em>C1 and C2 carry the shareable part.</em></h2>
+    <div class="lib full">
+      <div class="eds">
+        <div class="chip"><span class="e">A</span><span class="g">8 GB box</span></div>
+        <div class="chip"><span class="e">B</span><span class="g">16 GB box</span></div>
+      </div>
+      <div class="track"><div class="fill"><b>2,378,343 passages</b><span>THE FULL LIBRARY</span></div></div>
+    </div>
+    <div class="lib open">
+      <div class="eds">
+        <div class="chip"><span class="e">C1</span><span class="g">8 GB box</span></div>
+        <div class="chip"><span class="e">C2</span><span class="g">16 GB box</span></div>
+      </div>
+      <div class="track"><div class="fill"><b>662,641 passages</b></div><div class="gap"><b>About 28% of the full library.</b>&nbsp; The gap is the value of A and B.</div></div>
+    </div>
+    <div class="ednotes">
+      <div><b>A and B: the full curriculum,</b> with national-curriculum textbooks whose licences restrict redistribution or commercial use: today non-commercial test builds, which a school may run itself, or a deployer with the rights holders' permission. Available through deployment, not downloadable here.</div>
+      <div><b>C1 and C2: the open library,</b> limited on purpose to texts anyone may copy and redistribute: seventeen CC BY textbooks and other openly licensed material. The starter pack ships C1.</div>
+    </div>
+  </div>
+
+  <div class="sec pad">
+    <div class="results">
+      <div class="headline">
+        <p class="label">Answer quality</p>
+        <span class="set">100 hard questions &nbsp;·&nbsp; AI graded &nbsp;·&nbsp; careful mode unless marked</span>
+      </div>
+      <h2>Offline, B comes within a few points of <em>a leading cloud AI model.</em></h2>
+      <div class="tiles">
+        <div class="tile">
+          <div class="who"><span class="e">A</span><span class="g">8 GB box · full library</span></div>
+          <div class="num">75<small>of 100<br>no major error</small></div>
+          <div class="bar" style="--nme:75;--full:0"></div>
+          <table>
+            <tr><td>Serious failures</td><td class="v">0</td></tr>
+            <tr class="f"><td>Fast mode</td><td class="v">70</td></tr>
+          </table>
+        </div>
+        <div class="tile">
+          <div class="who"><span class="e">B</span><span class="g">16 GB box · full library</span></div><span class="rpill">RECOMMENDED</span>
+          <div class="num">94<small>of 100<br>no major error</small></div>
+          <div class="bar" style="--nme:94;--full:0"></div>
+          <table>
+            <tr><td>Serious failures</td><td class="v">0</td></tr>
+            <tr class="f"><td>Fast mode</td><td class="v">93</td></tr>
+          </table>
+        </div>
+        <div class="tile">
+          <div class="who"><span class="e">C1</span><span class="g">8 GB box · open library</span></div>
+          <div class="num">78<small>of 100<br>no major error</small></div>
+          <div class="bar" style="--nme:78;--full:0"></div>
+          <table>
+            <tr><td>Serious failures</td><td class="v">0</td></tr>
+          </table>
+        </div>
+        <div class="tile">
+          <div class="who"><span class="e">C2</span><span class="g">16 GB box · open library</span></div>
+          <div class="num">92<small>of 100<br>no major error</small></div>
+          <div class="bar" style="--nme:92;--full:0"></div>
+          <table>
+            <tr><td>Serious failures</td><td class="v">0</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ceil">
+        <div class="cmp">
+          <p class="t">Against a leading cloud AI model &nbsp;·&nbsp; same questions</p>
+          <div class="cr"><span class="w ref">Leading cloud AI model</span><span class="bar ref" style="--nme:100;--full:0"></span><span class="v">100</span></div>
+          <div class="cr"><span class="w">B &nbsp;16 GB, offline</span><span class="bar" style="--nme:94;--full:0"></span><span class="v">94</span></div>
+          <div class="cr"><span class="w">C1 &nbsp;8 GB, offline</span><span class="bar" style="--nme:78;--full:0"></span><span class="v">78</span></div>
+          <div class="cr"><span class="w">A &nbsp;8 GB, offline</span><span class="bar" style="--nme:75;--full:0"></span><span class="v">75</span></div>
+          <p class="ckey"><i class="key" style="background:#0D6A55;margin-left:0"></i>no major error, of 100 questions</p>
+          <p class="c rec"><b>B is the recommended edition: 16 GB of RAM and a larger model give higher accuracy and better answer quality. A suits lower grades; B suits higher grades.</b></p>
+        </div>
+        <div class="why">
+          <p class="t">Where A's major errors come from</p>
+          <p class="c">A's major errors are mostly the small model's knowledge. The code, refusal and language causes are fixed and being re-measured.</p>
+        </div>
+      </div>
+      <p class="n"><b>How to read it.</b> Each edition's exact model and library, graded by a separate AI against written key facts. No major error: correct, or with only a minor flaw. <b>A development set, not a blind exam.</b> Serious failures: a fair question wrongly refused, or a plainly wrong, harmful statement. The cloud model was graded by an AI of its own family, which may flatter it a little.</p>
+    </div>
+  </div>
+
+  <div class="sec pad">
+    <p class="label">Deployment &nbsp;·&nbsp; bring your own curriculum</p>
+    <h2>The curriculum is loaded before the box reaches the classroom.</h2>
+    <div class="dep">
+      <div class="steps">
+        <div class="step">
+          <span class="no">1</span><span class="where">Deployment stage</span>
+          <h3>Load</h3>
+          <p>A team ingests approved, licensed texts on a computer in documented steps.</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span><span class="where">Deployment stage</span>
+          <h3>Image</h3>
+          <p>One card image, copied in bulk; each card protected by master access control.</p>
+        </div>
+        <div class="step">
+          <span class="no">3</span><span class="where">At the school</span>
+          <h3>Activate</h3>
+          <p>The team or a trained teacher sets the school's own key and adds teachers in the browser.</p>
+        </div>
+      </div>
+      <div class="partner">
+        <p class="label">Deployment partner</p>
+        <p><b>Full-curriculum deployment at scale goes through a deployment partner:</b> education authorities, licensing for A and B, bulk imaging and activation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="try pad">
+    <p class="label">Try it today &nbsp;·&nbsp; the starter pack</p>
+    <h2>Anyone can test OKAE today, <em>with edition C1.</em></h2>
+    <div class="go">
+      <div><span class="no">1</span><h3>Order</h3><p>The parts listed in the Starter Guide.</p></div>
+      <div><span class="no">2</span><h3>Flash</h3><p>The C1 card image onto the card. C2 installs from the code.</p></div>
+      <div><span class="no">3</span><h3>Join</h3><p>Power on and join the box's own Wi-Fi.</p></div>
+      <div><span class="no">4</span><h3>Activate</h3><p>Each card writes its own Wi-Fi name and passwords to OKAE-CREDENTIALS.txt at first start (see the Starter Guide).</p></div>
+    </div>
+    <p class="then"><span>For the full curriculum, speak to a deployment partner. Classroom pilots are in planning.</span><span class="c">Contact: an issue on the project repository</span></p>
+  </div>
+
+  <footer class="foot pad">
+    <span>OKAE is a reference architecture by Bharath G. Srivats. &nbsp;Source: <a href="https://github.com/bharathsrivats/okae">github.com/bharathsrivats/okae</a></span>
+    <span>December 2026 &nbsp;·&nbsp; 2 of 2</span>
+  </footer>
+</section>
+
+</body>
+</html>

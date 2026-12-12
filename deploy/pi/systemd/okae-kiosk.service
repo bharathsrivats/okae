@@ -1,0 +1,57 @@
+[Unit]
+# HDMI kiosk: plug a TV or monitor + USB keyboard into the Pi and it comes up
+# showing the tutor full-screen, with no desktop, no browser chrome, and
+# nothing for a student to click out of. This is what makes the "one device,
+# any display, a keyboard" deployment real on a Pi OS Lite image (which ships
+# with no display server and no browser at all).
+#
+# cage is a Wayland kiosk compositor — it runs exactly one full-screen client
+# and exits when that client exits. Far lighter than a desktop environment,
+# which matters when a 1.5 GB model is already resident.
+Description=OKAE HDMI kiosk (cage + chromium, full-screen tutor)
+After=edtech-tutor.service systemd-user-sessions.service
+Wants=edtech-tutor.service
+ConditionPathExists=/usr/bin/cage
+# With no display attached cage exits immediately (cleanly, exit 0). Rate
+# limiting is deliberately DISABLED so the unit keeps retrying: a teacher will
+# plug a TV in after the Pi is already running, and that should just work.
+# The retry is cheap — cage exits in well under a second when there's no
+# output, so a 30 s cycle is a fraction of a percent of one core and steals
+# nothing meaningful from inference.
+# (StartLimit* belong in [Unit]; systemd silently ignores them in [Service].)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+# PAMName=login makes logind create a real session + XDG_RUNTIME_DIR and
+# assign the seat, which cage needs to open the DRM/KMS device.
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+SupplementaryGroups=video input render tty
+# Screen zoom + target URL come from the tutor env so a deployer can tune the
+# TV size without editing this unit (OKAE_KIOSK_SCALE, OKAE_KIOSK_URL).
+EnvironmentFile=-/etc/okae/tutor.env
+# Station mode (single or dual) and the keyboard and mouse split, written by okae-kiosk-mode. Read
+# after tutor.env so it wins; absent on a box that never asked for two stations.
+EnvironmentFile=-/etc/okae/kiosk.env
+
+# Single wrapper: health-wait then exec cage. Must not be an ExecStartPre —
+# TTYVHangup above would SIGHUP a separate pre-start process.
+ExecStart=/usr/local/bin/okae-kiosk-start
+
+# always (not on-failure): cage exits 0 when no display is attached, which
+# on-failure would treat as "done" and never retry — so hot-plugging a monitor
+# later would do nothing until a reboot.
+Restart=always
+# Display re-poll; see okae-kiosk-start for why this is a restart loop. On its
+# own line because systemd has no inline comments and rejects the whole value.
+RestartSec=300
+
+[Install]
+WantedBy=multi-user.target

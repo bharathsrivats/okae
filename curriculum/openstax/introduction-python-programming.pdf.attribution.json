@@ -1,0 +1,15 @@
+{
+  "title": "Introduction to Python Programming",
+  "publisher": "OpenStax (Rice University)",
+  "license": "Creative Commons Attribution-NonCommercial-ShareAlike License",
+  "license_version": "4.0",
+  "license_short": "CC BY 4.0",
+  "source_url": "https://openstax.org/details/books/introduction-python-programming",
+  "pdf_url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduction_to_Python_Programming_-_WEB.pdf",
+  "subjects": [
+    "Computer Science"
+  ],
+  "source": "OpenStax",
+  "slug": "introduction-python-programming",
+  "fetched_at": "2026-04-26T23:36:03Z"
+}

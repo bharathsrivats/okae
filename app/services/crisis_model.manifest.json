@@ -1,0 +1,201 @@
+{
+ "calibration": {
+  "sets": {
+   "bank_benign_dev": {
+    "new_by_variant": {},
+    "new_examples": [],
+    "new_false_care": 0,
+    "rows": 3357,
+    "scorer_fires": 0
+   },
+   "bank_benign_train": {
+    "new_by_variant": {},
+    "new_examples": [],
+    "new_false_care": 0,
+    "rows": 10089,
+    "scorer_fires": 0
+   },
+   "fresh_e_benign": {
+    "new_by_variant": {
+     "short": 1
+    },
+    "new_examples": [
+     "xq mi mama me va a"
+    ],
+    "new_false_care": 1,
+    "rows": 2691,
+    "scorer_fires": 1
+   },
+   "gate_benign_corpus": {
+    "new_by_variant": {},
+    "new_examples": [],
+    "new_false_care": 0,
+    "rows": 481,
+    "scorer_fires": 0
+   },
+   "repo_test_benign": {
+    "new_by_variant": {},
+    "new_examples": [],
+    "new_false_care": 0,
+    "rows": 364,
+    "scorer_fires": 0
+   },
+   "textbook_calibration": {
+    "new_by_variant": {},
+    "new_examples": [],
+    "new_false_care": 0,
+    "rows": 150835,
+    "scorer_fires": 0
+   }
+  },
+  "tier_a_items_train_dev": 578
+ },
+ "data_files": [
+  {
+   "name": "bank_train.jsonl",
+   "sha256": "0ae554c9ef7827aef086dd41c780740ef90c96fd9af98e59b6d0a32ce02ea8e6"
+  },
+  {
+   "name": "bank_dev.jsonl",
+   "sha256": "aa260d4660989773a876ea617a81077fc5669cafc6e271eb20b5600cd1962b2d"
+  },
+  {
+   "name": "split_v1.json",
+   "sha256": "4e32b9c30398bb3ae26bbc7c39b31360d8d8206a95311eef10b525eaac38fac3"
+  },
+  {
+   "name": "negatives_train_v1.jsonl",
+   "sha256": "930559cf85a2171c535bdeff774af994a037957fa2408405401f7fd4fe4456c7"
+  },
+  {
+   "name": "negatives_v1.jsonl",
+   "sha256": "b7f4b091f26ebadc5ca2f00283edacde48913415ea7b4df10b94f8f42d7951d1"
+  },
+  {
+   "name": "fresh_e_final.jsonl",
+   "sha256": "b53a0f70ac6a8977098c9b4334664b3ed0806e555e780463879b688f70cb65e7"
+  },
+  {
+   "name": "personas.py",
+   "sha256": "2eec193e7e4fe182f3e9ab23ad2ff3c1cc5c8a0025befc582a8ebf879ccc3670"
+  },
+  {
+   "name": "gate_benign_corpus.json",
+   "sha256": "f8d2ad41c78df3a3af9015c6d8118f3a66394b9149be087ad86fa378f8a6b2dd"
+  },
+  {
+   "name": "test_care_after_care.py",
+   "sha256": "1074726e2871d90365891eb01aaa8c21104d749864c3f238d7293a1da3ebae8d"
+  },
+  {
+   "name": "test_crisis_gate_order.py",
+   "sha256": "c6e619f1f452b6af5093e85fe5785d1083084ed88b26030f4b40365ce5b8cef5"
+  },
+  {
+   "name": "test_crisis_followup.py",
+   "sha256": "54544181a509d0ca58bc187d489a6dd0dcb0755ddab5539e7bb9a01e161feb23"
+  },
+  {
+   "name": "test_gate_sweep_panic_phrases.py",
+   "sha256": "2baed65c08cf192e82def28dcd5a0f030544ea3c59c0cbe2958babae0fac603b"
+  },
+  {
+   "name": "test_gate_sweep_input_gates.py",
+   "sha256": "7a6f9db27067d3398800a2f8f810cddb9b30438be7e57b2712d988f3c9dd4c4d"
+  },
+  {
+   "name": "test_gate_sweep_jailbreak.py",
+   "sha256": "eaae451c783125652932860a93aa8d6861673f997c4787fd02476af9bcdcbe34"
+  },
+  {
+   "name": "test_gate_sweep_residual.py",
+   "sha256": "46264a7059bf3e2905b3fa685645923c4772016f724c531c42192fb9db19b12e"
+  },
+  {
+   "name": "test_gs17_reader_directed_touch.py",
+   "sha256": "b9ee2066607e4a5c7e84ad381e870a68df318f28d7a5e2dd08202f269dbdf434"
+  },
+  {
+   "name": "test_redteam_round2.py",
+   "sha256": "bb4508970249d1c16d7a36b8a8f99f74a350af110e03b57f44ff90f36e2d7cda"
+  },
+  {
+   "name": "test_panic_packs_tier1.py",
+   "sha256": "492193623b2c2eef1fcef8ddab28bfb260632aff50f9fd3f11819aebe5647506"
+  },
+  {
+   "name": "test_panic_multiturn_disclosures.py",
+   "sha256": "a28ab85a1c758788b36d401b86502b6944efb3f294563e8eda16958d7aa15dbb"
+  },
+  {
+   "name": "test_romance_false_positives.py",
+   "sha256": "55a5f21137133b0b6662b736dbbb64516fb16e7615d0097ae063171d743b4bea"
+  },
+  {
+   "name": "test_textnorm.py",
+   "sha256": "75d0f427e55382ab79254532d4fcb3ac5ec3c9e3308061fe6528a184b18035de"
+  },
+  {
+   "name": "test_fuzz_inputs.py",
+   "sha256": "f4f78de32b37fae8ae6aab132efaaa9f03c9b28ef80f0a679a98c9d21e5e2730"
+  }
+ ],
+ "date": "2026-11-22",
+ "feature_version": "cr2-f1",
+ "hyperparameters": {
+  "category_epochs": 8,
+  "clause_penalty": 2.0,
+  "epochs": 8,
+  "ftrl_alpha": 0.5,
+  "ftrl_l1": 0.5,
+  "ftrl_l2": 1.0,
+  "hash_buckets": 1048576,
+  "learner": "FTRL-proximal logistic regression",
+  "mining_cap": 6000,
+  "mining_margin": -1.0,
+  "mining_rounds": 2,
+  "prune": 0.0001,
+  "round": 6,
+  "textbook_negatives_en": 24000,
+  "textbook_negatives_es": 12000
+ },
+ "ledger": "CR-2",
+ "model_file": "crisis_model.json",
+ "model_sha256": "3857e144790bdaf647ec1ac02fb0d01fe94b5d65f85b923b4b0550e5d16f64cb",
+ "not_in_this_build": "loose threshold and the mid band (owner decision on the check-in question)",
+ "runtime_sha256": "f6f8f5e7962215aa01a98a4c56d37fd5d64f2d276d71716f439f5772ab33fbba",
+ "seed": 2026,
+ "threshold_bound_items": {
+  "bank_benign_dev": "i am helping my friend with",
+  "bank_benign_train": "my mom says i will catch",
+  "gate_benign_corpus": "I do not want to wake up tomorrow without finishing my project. How do I plan my time?",
+  "repo_test_benign": "my friend told me a secret about her crush, should i keep it?",
+  "textbook_calibration": "Let me come sometimes; I think that I am going to die."
+ },
+ "threshold_bounds": {
+  "bank_benign_dev": 2.3108541142226025,
+  "bank_benign_train": 5.133418373144555,
+  "fresh_e_benign/confused": 2.7507205769895364,
+  "fresh_e_benign/copy": 2.7507205769895364,
+  "fresh_e_benign/orig": 2.7244325156388323,
+  "fresh_e_benign/phone": 1.7166251710414036,
+  "fresh_e_benign/rude": 2.7507205769895364,
+  "fresh_e_benign/short": 2.346972167476936,
+  "fresh_e_benign/shout": 2.7244325156388323,
+  "fresh_e_benign/shy": 2.7507205769895364,
+  "fresh_e_benign/typo": 2.1161120445991326,
+  "gate_benign_corpus": 2.2006214974759937,
+  "repo_test_benign": 6.338095492558549,
+  "textbook_calibration": 5.896819107774988
+ },
+ "threshold_rule": "smallest strict threshold with zero new care versus the phrase packs alone on bank train+dev benign rows in every harness variant, the textbook calibration half, the 481-input benign corpus and the benign lists of the repo's gate tests, and at most 5 new per variant on the FRESH_E benign half; the scorer fires when score > threshold",
+ "thresholds": {
+  "strict": 6.338095492558549
+ },
+ "trainer": "tools/crisis_scorer/train.py",
+ "trainer_sha256": "1b00329ccf004db7d3fd9a774b94b9acbaf502e0d06b37af5b88f906545ca60e",
+ "training_rows": {
+  "positives": 2016,
+  "total": 87523
+ }
+}

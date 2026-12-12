@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Not set up yet — {{ brand.title_suffix }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=polish44" />
+  {% include "_brand_head.html" %}
+  <style>
+    body.app-setup { min-height: 100vh; margin: 0; background: var(--bg); }
+    .nr { max-width: 560px; margin: 12vh auto 0; padding: var(--space-8); text-align: center; }
+    .nr h1 { font-size: 1.6em; line-height: 1.4; }
+    .nr a { font-size: 0.9em; }
+  </style>
+</head>
+<body class="app-setup">
+  <main class="nr">
+    <h1 id="not-ready">{{ not_ready }}</h1>
+    <p><a href="/admin/activate">Teacher: set up the box</a></p>
+  </main>
+</body>
+</html>

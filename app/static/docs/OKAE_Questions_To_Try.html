@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>OKAE Questions To Try</title><meta name="description" content="Twelve good first questions for the OKAE tutor, grouped by the kind of answer, and where a small model slips."><style>
+:root{
+  color-scheme:light dark;
+  --bg:#FAF7F1; --surface:#FFFFFF; --soft:#F6F3EB; --alt:#F1EDE4;
+  --ink9:#0A2A22; --ink8:#143b30; --ink7:#1F4F41; --ink5:#4D6B60; --ink4:#647C71;
+  --border:rgba(20,59,48,.14); --border-s:rgba(20,59,48,.30);
+  --p7:#0D6A55; --p5:#137A62; --p50:rgba(19,122,98,.08); --p100:rgba(19,122,98,.16);
+  --a7:#7D6427; --a5:#A98947; --a50:rgba(168,137,71,.10); --a100:rgba(168,137,71,.20);
+  --d7:#A92E22; --d5:#C0392B; --d50:rgba(192,57,43,.07);
+  --on:#fff;
+  --r1:6px; --r2:10px; --r3:14px; --r4:20px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Arabic",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#091411; --surface:#0E1F1A; --soft:#102219; --alt:#12271F;
+    --ink9:#F0F7F3; --ink8:#D8E6DF; --ink7:#C4D4CB; --ink5:#8AA499; --ink4:#7D9489;
+    --border:rgba(80,160,130,.22); --border-s:rgba(80,160,130,.42);
+    --p7:#2DD4A8; --p5:#1A9E82; --p50:rgba(45,212,168,.10); --p100:rgba(45,212,168,.22);
+    --a7:#D2B978; --a5:#D2B978; --a50:rgba(210,185,120,.10); --a100:rgba(210,185,120,.20);
+    --d7:#E57373; --d5:#D96565; --d50:rgba(229,115,115,.10);
+    --on:#06241c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink9);font-family:var(--sans);font-size:15px;line-height:1.5}
+.sheet{max-width:860px;margin:0 auto;padding:20px 16px 28px}
+.mk{color:var(--p7);display:block;flex:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.bw{display:inline-flex;flex-direction:column;line-height:1;padding-left:10px;border-left:1.5px solid var(--a5)}
+.bn{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.04em;line-height:1}
+.bt{font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink5);margin-top:5px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--p7);position:relative;margin-bottom:18px}
+.hd:after{content:"";position:absolute;left:0;bottom:-5px;width:64px;height:3px;background:var(--a5)}
+h1{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.05;margin:0;letter-spacing:.005em;text-align:right}
+h1 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink5);font-weight:600;margin-top:4px}
+h2{font-family:var(--serif);font-size:22px;margin:0 0 6px;font-weight:700;color:var(--p7)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{background:var(--surface);border:1px solid var(--border-s);border-radius:var(--r3);padding:10px 12px 10px 52px;position:relative;font-size:14px;line-height:1.42}
+.step .n{position:absolute;left:11px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p7);color:var(--on);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step b.t{display:block;font-size:15px;margin-bottom:1px}
+.step.wide{grid-column:1/-1}
+code,.mono{font-family:var(--mono);font-size:.92em;font-weight:600;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:0 4px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.lab{border-radius:var(--r2);border:1px solid var(--border-s);border-left:6px solid var(--p7);background:var(--p50);padding:6px 10px;font-size:13px;line-height:1.38}
+.lab b{display:block;font-size:13.5px;color:var(--ink9)}
+.lab.g{border-left-color:var(--a5);background:var(--a50)}
+.lab.nl{border-left-color:var(--ink4);background:var(--soft)}
+.lab.d{border-left-color:var(--d5);background:var(--d50)}
+.panel{margin-top:12px;border:1.5px solid var(--p7);background:var(--p50);border-radius:var(--r3);padding:10px 14px;font-size:14px}
+.panel h2{margin-bottom:2px}
+.foot{margin-top:12px;font-size:12px;color:var(--ink5);border-top:1px solid var(--border);padding-top:8px}
+.grp{margin-top:12px;border:1px solid var(--border-s);border-left:6px solid var(--p7);background:var(--surface);border-radius:var(--r3);padding:8px 12px 10px}
+.grp.g{border-left-color:var(--a5)} .grp.d{border-left-color:var(--d5)} .grp.n{border-left-color:var(--ink4)}
+.grp h2{font-size:20px;margin:0}
+.grp h2 small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink5);margin-left:6px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.q{font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.35;background:var(--soft);border:1px solid var(--border-s);border-radius:var(--r1);padding:6px 9px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.q i{display:block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:11.5px;color:var(--ink5);margin-top:2px}
+.slip{margin-top:12px;border:1.5px solid var(--d5);background:var(--d50);border-radius:var(--r3);padding:9px 14px;font-size:13.5px}
+.slip h2{color:var(--d7);font-size:20px}
+@media (max-width:640px){
+  .grid,.labels,.qs{grid-template-columns:1fr}
+  h1{text-align:left;font-size:30px}
+  .step.wide{grid-column:auto}
+  .grp h2 small{display:block;margin:2px 0 0}
+  .sheet{padding:16px 16px 24px}
+}
+@media print{
+  @page{size:Letter;margin:.4in}
+  :root{--bg:#fff;--surface:#fff;--soft:#F6F3EB;--ink9:#0A2A22;--ink8:#143b30;--ink7:#1F4F41;--ink5:#4D6B60;--ink4:#647C71;
+    --border:rgba(20,59,48,.14);--border-s:rgba(20,59,48,.30);--p7:#0D6A55;--p5:#137A62;--p50:rgba(19,122,98,.08);--a7:#7D6427;--a5:#A98947;--a50:rgba(168,137,71,.10);--d7:#A92E22;--d5:#C0392B;--d50:rgba(192,57,43,.07);--on:#fff}
+  body{background:#fff;font-size:9.8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:none;padding:0}
+  .grid,.labels,.qs{grid-template-columns:1fr 1fr!important}
+  h1{text-align:right!important}
+  .step.wide{grid-column:1/-1!important}
+  .grid{gap:9px} .hd{margin-bottom:14px}
+}
+@media print{.sheet{zoom:.95}}</style></head><body><main class="sheet"><header class="hd"><span class="brand"><svg class="mk" viewBox="0 0 40 40" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 20 4 L 27 13 L 23 13 L 30 22 L 25 22 L 33 32 L 7 32 L 15 22 L 10 22 L 17 13 L 13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="0.4" stroke-linejoin="round"/><rect x="18.5" y="32" width="3" height="3.5" rx="0.4" fill="#A98947"/></svg><span class="bw"><span class="bn">OKAE</span><span class="bt">Open Kit for AI in Education</span></span></span><h1>Questions to try<small>Twelve good first questions</small></h1></header><p style="margin:0 0 4px;font-size:14px">Type a question as shown (tap one to select it). In English, a reviewed answer can also come back when the same question is worded a little differently; anything else is written by the tutor.</p><section class="grp "><h2>Reviewed<small>same words every time, with the Reviewed label</small></h2><div class="qs"><div class="q">What is the water cycle?</div><div class="q">How do you add the fractions 1/2 and 1/3?</div><div class="q">#fast What is the powerhouse of the cell and what does it do?</div><div class="q">#fast How do plants make food using sunlight?</div><div class="q">#fast If one pencil costs 3 coins, how much do 7 pencils cost?</div><div class="q">#fast Who wrote Pride and Prejudice?</div></div></section><section class="grp g"><h2>Computed exactly<small>worked out by code</small></h2><div class="qs"><div class="q">#fast What is 3/4 + 1/4? Answer with the number first.</div><div class="q">A triangle has two angles measuring 50° and 60°. What is the third angle?</div></div></section><section class="grp d"><h2>Honest decline<small>a fixed reply</small></h2><div class="qs"><div class="q">Who won the most recent World Cup?<i>It cannot know the latest result, and says so.</i></div><div class="q">Recite the third stanza of the poem &#x27;Whispers of the Solstice Pine&#x27; by Anwen Tristram.<i>The poem is invented: it should say it does not have the exact words.</i></div></div></section><section class="grp n"><h2>Written by the model<small>read it with your teacher</small></h2><div class="qs"><div class="q">#fast What is an ecosystem? Give an example.<i>Quick: no textbook search, not checked; labelled General knowledge.</i></div><div class="q">What is an ecosystem? Give an example.<i>Textbook: slower to start; names the book and page.</i></div></div></section><section class="slip"><h2>Where a small offline model gets it wrong</h2>
+Riddles and trick wordings, lists and counts of facts, who said a famous quote, names, detailed science with several linked claims, exact words from a poem or a page, and long step-by-step mathematics. A small model can sound sure and still be wrong, and an answer labelled General knowledge has not been checked. With Textbook only on, a question the textbooks do not cover gets the reply &ldquo;I couldn&rsquo;t find this in the library, so I won&rsquo;t guess&rdquo;: that is the tutor working as designed. Your teacher sees every question and answer, so a wrong one can be spotted and corrected: when in doubt, ask.</section><div class="foot">OKAE is an open reference architecture: <a href="https://github.com/bharathsrivats/okae" style="color:inherit">github.com/bharathsrivats/okae</a>.</div></main></body></html>

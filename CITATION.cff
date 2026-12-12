@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: >-
+  OKAE: Open Kit for AI in Education. A Reference Architecture
+  for Offline, Curriculum-Grounded AI Tutoring on the Raspberry Pi 5
+message: If you use this work, please cite it as below.
+type: software
+authors:
+  - family-names: Srivats
+    given-names: Bharath G.
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20321007
+    description: Concept DOI for all versions
+repository-code: https://github.com/bharathsrivats/okae
+abstract: >-
+  An open-source reference architecture for personalized,
+  curriculum-grounded, multimodal AI tutoring running entirely
+  offline on a Raspberry Pi 5. CPU-only inference, a layered
+  K-12 safety architecture, and no requirement for connectivity,
+  a vendor account, or a recurring service.
+keywords:
+  - offline AI
+  - AI tutoring
+  - K-12 education
+  - retrieval-augmented generation
+  - Raspberry Pi
+  - on-device inference
+  - digital divide
+  - child safety
+license: Apache-2.0
+version: "1.0"
+date-released: "2026-12-11"

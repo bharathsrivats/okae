@@ -1,0 +1,11 @@
+[Unit]
+Description=Pin Pi 5 CPU governor to performance for sustained LLM inference
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/okae-cpu-performance.sh
+
+[Install]
+WantedBy=multi-user.target

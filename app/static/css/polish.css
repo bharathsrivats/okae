@@ -1,0 +1,575 @@
+/* =========================================================================
+ * OKAE polish layer (v5). Loaded after style.css and before any partner
+ * overlay. Adds depth, motion and one accent colour per grade on top of the
+ * forest-and-cream identity; it changes no layout and no content.
+ *
+ * Rules of this file
+ *   - Motion uses transform and opacity only, so it stays smooth on a
+ *     classroom Chromebook or an old phone.
+ *   - Everything animated is switched off under prefers-reduced-motion.
+ *   - The grade accent is decoration (glows, rings, hairlines). Text keeps
+ *     the base ink tokens, so contrast does not depend on the grade.
+ * ========================================================================= */
+
+/* ---------- 1. tokens ---------- */
+
+:root {
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Grade accent: hue, saturation, lightness. Default is OKAE fern. */
+  --g-h: 162;
+  --g-s: 58%;
+  --g-l: 36%;
+  --grade:        hsl(var(--g-h) var(--g-s) var(--g-l));
+  --grade-bright: hsl(var(--g-h) calc(var(--g-s) + 12%) calc(var(--g-l) + 14%));
+  --grade-wash:   hsl(var(--g-h) var(--g-s) var(--g-l) / 0.10);
+  --grade-glow:   hsl(var(--g-h) calc(var(--g-s) + 10%) calc(var(--g-l) + 12%) / 0.26);
+  --grade-line:   hsl(var(--g-h) var(--g-s) var(--g-l) / 0.34);
+
+  --lift-1: 0 1px 2px rgba(10, 42, 34, 0.05), 0 4px 14px rgba(10, 42, 34, 0.05);
+  --lift-2: 0 2px 4px rgba(10, 42, 34, 0.05), 0 14px 34px rgba(10, 42, 34, 0.09);
+  --lift-3: 0 4px 8px rgba(10, 42, 34, 0.06), 0 28px 64px rgba(10, 42, 34, 0.14);
+}
+[data-theme="dark"] {
+  --g-l: 58%;
+  --grade-wash: hsl(var(--g-h) var(--g-s) var(--g-l) / 0.13);
+  --grade-glow: hsl(var(--g-h) var(--g-s) var(--g-l) / 0.20);
+  --lift-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 18px rgba(0, 0, 0, 0.26);
+  --lift-2: 0 2px 4px rgba(0, 0, 0, 0.32), 0 16px 40px rgba(0, 0, 0, 0.38);
+  --lift-3: 0 4px 8px rgba(0, 0, 0, 0.36), 0 30px 70px rgba(0, 0, 0, 0.52);
+}
+
+/* One accent per grade, kindergarten to 12: warm and bright for the youngest,
+   cooler through the middle years, ink and gold for the graduating class. */
+[data-grade="K"]  { --g-h: 36;  --g-s: 86%; --g-l: 44%; }
+[data-grade="1"]  { --g-h: 18;  --g-s: 80%; --g-l: 48%; }
+[data-grade="2"]  { --g-h: 348; --g-s: 70%; --g-l: 50%; }
+[data-grade="3"]  { --g-h: 318; --g-s: 54%; --g-l: 46%; }
+[data-grade="4"]  { --g-h: 276; --g-s: 48%; --g-l: 50%; }
+[data-grade="5"]  { --g-h: 246; --g-s: 54%; --g-l: 54%; }
+[data-grade="6"]  { --g-h: 214; --g-s: 68%; --g-l: 44%; }
+[data-grade="7"]  { --g-h: 194; --g-s: 78%; --g-l: 34%; }
+[data-grade="8"]  { --g-h: 174; --g-s: 72%; --g-l: 30%; }
+[data-grade="9"]  { --g-h: 152; --g-s: 58%; --g-l: 32%; }
+[data-grade="10"] { --g-h: 128; --g-s: 40%; --g-l: 32%; }
+[data-grade="11"] { --g-h: 222; --g-s: 44%; --g-l: 36%; }
+[data-grade="12"] { --g-h: 42;  --g-s: 62%; --g-l: 40%; }
+[data-theme="dark"][data-grade] { --g-l: 62%; }
+[data-theme="dark"][data-grade="10"],
+[data-theme="dark"][data-grade="11"] { --g-s: 56%; --g-l: 68%; }
+
+/* Shape and scale by age band. The youngest get rounder, larger, friendlier
+   controls; the oldest get a crisper, more editorial page. */
+[data-grade-tier="early"]  { --r-2: 14px; --r-3: 20px; --r-4: 26px; }
+[data-grade-tier="senior"] { --r-2: 6px;  --r-3: 9px;  --r-4: 12px; }
+[data-grade-tier="early"] .msg-bubble { font-size: calc(var(--text-md) * 1.07); line-height: 1.72; }
+[data-grade-tier="early"] .composer textarea { font-size: calc(var(--text-base) * 1.07); }
+[data-grade-tier="senior"] .msg-body h1,
+[data-grade-tier="senior"] .msg-body h2,
+[data-grade-tier="senior"] .msg-body h3 { font-family: var(--font-serif); letter-spacing: 0; }
+
+/* ---------- 2. ambient light ---------- */
+
+/* Two still lights behind every page: the OKAE green and the grade accent.
+   Painted once; nothing here moves, so a software-rendered kiosk browser
+   on the device itself spends no time on it. */
+body::after {
+  inset: -22%;
+  background-image:
+    radial-gradient(38% 34% at 22% 26%, var(--grade-glow) 0%, transparent 70%),
+    radial-gradient(34% 30% at 78% 72%, var(--accent-100) 0%, transparent 72%),
+    radial-gradient(30% 28% at 70% 18%, var(--primary-50) 0%, transparent 70%);
+  animation: none;
+}
+
+::selection { background: var(--grade-glow); color: var(--ink-900); }
+
+/* ---------- 3. top bar ---------- */
+
+.topbar { box-shadow: 0 1px 0 var(--border), 0 10px 30px -22px rgba(10, 42, 34, 0.35); }
+.topbar::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--grade-bright) 22%, var(--accent-300) 50%, var(--grade-bright) 78%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.topbar { position: sticky; }
+
+.nav-link { position: relative; transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out); }
+.nav-link::after {
+  content: "";
+  position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px;
+  border-radius: 2px;
+  background: var(--grade-bright);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.32s var(--ease-out);
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+.brand-mark { transition: transform 0.5s var(--ease-spring); }
+.brand:hover .brand-mark, a:hover > .brand-mark { transform: rotate(-4deg) scale(1.06); }
+
+/* Who is signed in: a quiet pill carrying the grade colour. */
+.userbar .who:not(:empty) {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid var(--grade-line);
+  border-radius: 999px;
+  background: var(--grade-wash);
+}
+.userbar .who:not(:empty)::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--grade-bright);
+  box-shadow: 0 0 0 3px var(--grade-wash);
+}
+@media (max-width: 900px) { .userbar .who:not(:empty) { display: none; } }
+
+/* ---------- 4. buttons and fields ---------- */
+
+.btn { transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-500) 60%, var(--grade) 135%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -6px var(--grade-glow), 0 2px 5px rgba(10, 42, 34, 0.18);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-600) 60%, var(--grade) 135%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 12px 26px -8px var(--grade-glow), 0 3px 8px rgba(10, 42, 34, 0.22);
+}
+/* A single band of light crosses the button on hover. */
+.btn-primary::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled)::after { animation: okae-sheen 0.9s var(--ease-out); }
+@keyframes okae-sheen { to { left: 130%; } }
+
+.composer { box-shadow: 0 -12px 30px -24px rgba(10, 42, 34, 0.30); }
+.composer .input-wrap { transition: border-color 0.2s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.2s var(--ease-out); }
+.composer .input-wrap:focus-within {
+  border-color: var(--grade);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--grade-wash), 0 10px 30px -14px var(--grade-glow);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible, textarea:focus-visible { box-shadow: 0 0 0 4px var(--grade-wash); }
+
+/* ---------- 5. conversation ---------- */
+
+.msg { animation: okae-rise 0.5s var(--ease-out) both; }
+@keyframes okae-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.msg-bubble {
+  box-shadow: var(--lift-1);
+  transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+#chat-pane .msg .msg-bubble { box-shadow: var(--lift-1); }
+#chat-pane .msg .msg-bubble:hover { box-shadow: var(--lift-2); }
+
+/* The tutor's answers keep the single gold spine from the base sheet. An extra
+   line here collided with the base corner dot and drew a stray speck. */
+.msg.tutor .msg-bubble { position: relative; }
+.msg.tutor .msg-bubble::before { content: none; }
+
+.msg-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--grade-line), 0 4px 10px -2px var(--grade-glow); }
+.msg-avatar.tutor { background: radial-gradient(circle at 30% 28%, var(--grade-bright), var(--primary-700) 78%); }
+
+/* While the tutor is thinking, a soft light passes through the bubble. */
+.msg.thinking .msg-bubble { overflow: hidden; }
+.msg.thinking .msg-bubble::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--grade-wash) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: okae-pass 1.9s var(--ease) 1 both;
+  pointer-events: none;
+}
+@keyframes okae-pass { to { transform: translateX(100%); } }
+
+.sources a, .sources .source-chip, .source-pill {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.sources a:hover, .sources .source-chip:hover, .source-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--grade-line);
+  box-shadow: var(--lift-1);
+}
+
+/* Past chats: the current one is marked in the grade colour. */
+.chat-sidebar .chat-item, .chat-sidebar li > button, .chat-sidebar .history-item {
+  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.chat-sidebar .chat-item:hover, .chat-sidebar .history-item:hover { transform: translateX(2px); }
+
+/* ---------- 6. sign-in ---------- */
+
+.modal {
+  box-shadow: var(--lift-3), 0 0 0 1px var(--border);
+  animation: okae-modal 0.55s var(--ease-out) both;
+}
+@keyframes okae-modal {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.picker-grid { gap: var(--space-3); padding: 4px 6px 6px 4px; }
+.picker-tile {
+  --p-h: 162;
+  position: relative;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  gap: 10px;
+  animation: okae-rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-out), border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.picker-tile:hover, .picker-tile:focus-visible {
+  transform: translateY(-4px);
+  border-color: hsl(var(--p-h) 55% 50% / 0.55);
+  box-shadow: 0 14px 30px -14px hsl(var(--p-h) 70% 45% / 0.45), var(--lift-1);
+}
+.picker-tile:active { transform: translateY(-1px) scale(0.98); }
+.picker-avatar {
+  width: 52px; height: 52px;
+  font-family: var(--font-serif);
+  font-size: 21px; font-weight: 600; letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(140deg, hsl(var(--p-h) 60% 30%), hsl(calc(var(--p-h) + 34) 56% 22%));
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px hsl(var(--p-h) 55% 50% / 0.40), 0 8px 16px -6px hsl(var(--p-h) 70% 40% / 0.50);
+  transition: transform 0.35s var(--ease-spring);
+}
+.picker-tile:hover .picker-avatar { transform: scale(1.08) rotate(-3deg); }
+.picker-name { font-weight: 600; color: var(--ink-800); }
+
+/* ---------- 7. cards, tiles, tables ---------- */
+
+.card, .stat-card { transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.2s var(--ease-out); }
+.card:hover, .stat-card:hover { box-shadow: var(--lift-2); }
+.stat-card:hover { transform: translateY(-2px); border-color: var(--grade-line); }
+.stat-value { background: linear-gradient(120deg, var(--ink-900), var(--primary-500)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-card.stat-critical .stat-value { -webkit-text-fill-color: currentColor; background: none; }
+
+/* Content arrives in a short cascade on the reading pages. */
+.shell > section, .shell > .card, .about-hero, .credits-hero { animation: okae-rise 0.6s var(--ease-out) both; }
+.shell > :nth-child(2) { animation-delay: 60ms; }
+.shell > :nth-child(3) { animation-delay: 120ms; }
+.shell > :nth-child(4) { animation-delay: 180ms; }
+
+/* ---------- 8. scrollbars ---------- */
+
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--grade-line); background-clip: content-box; }
+
+/* ---------- 9. page changes ---------- */
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.18s var(--ease) both okae-leave; }
+::view-transition-new(root) { animation: 0.32s var(--ease-out) both okae-enter; }
+@keyframes okae-leave { to { opacity: 0; } }
+@keyframes okae-enter { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- 10. calm mode ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .msg, .modal, .picker-tile, .shell > section, .shell > .card,
+  .about-hero, .credits-hero, .msg.thinking .msg-bubble::after,
+  .btn-primary::after { animation: none !important; }
+  .btn:hover:not(:disabled), .picker-tile:hover, .stat-card:hover,
+  .picker-tile:hover .picker-avatar, .brand:hover .brand-mark { transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Print and the teacher's projector mode stay plain. */
+@media print { body::after, .topbar::after { display: none; } }
+
+/* ---------- 11. empty chat: greeting and starter questions ---------- */
+
+.chat-main.is-empty #messages { flex: 0 0 auto; padding-top: 0; padding-bottom: 0; }
+.empty-hero {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.empty-hero[hidden] { display: none; }
+.empty-hero-mark {
+  width: 84px; height: 84px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--grade);
+  background: radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--grade-wash) 100%);
+  box-shadow: 0 0 0 1px var(--grade-line), 0 0 0 10px var(--grade-wash), 0 24px 50px -18px var(--grade-glow);
+  animation: okae-rise 0.7s var(--ease-out) both;
+}
+.empty-hero-mark svg { width: 46px; height: 46px; }
+.empty-hero-mark svg > * { stroke-dasharray: 120; stroke-dashoffset: 120; animation: okae-draw 1.5s var(--ease-out) 0.25s forwards; }
+@keyframes okae-draw { to { stroke-dashoffset: 0; } }
+
+.empty-hero-title {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  animation: okae-rise 0.7s var(--ease-out) 0.08s both;
+}
+.empty-hero-name {
+  background: linear-gradient(100deg, var(--primary-500), var(--grade-bright) 55%, var(--accent-500));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.empty-hero-sub {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--ink-500);
+  animation: okae-rise 0.7s var(--ease-out) 0.16s both;
+}
+.empty-hero-chips {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(640px, 100%);
+  margin-top: 14px;
+}
+.empty-hero-chip {
+  position: relative; overflow: hidden;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit; font-size: var(--text-sm); font-weight: 500; line-height: 1.35;
+  color: var(--ink-800);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--lift-1);
+  cursor: pointer;
+  animation: okae-rise 0.6s var(--ease-out) both;
+  animation-delay: calc(240ms + var(--i, 0) * 70ms);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.empty-hero-chip:hover, .empty-hero-chip:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--grade-line);
+  box-shadow: var(--lift-2);
+}
+.empty-hero-note {
+  margin: 12px 0 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  animation: okae-rise 0.7s var(--ease-out) 0.6s both;
+}
+[data-grade-tier="early"] .empty-hero-chip { font-size: var(--text-base); padding: 16px 18px; }
+@media (max-width: 560px) { .empty-hero-chips { grid-template-columns: 1fr; } .empty-hero-mark { width: 68px; height: 68px; } }
+
+/* ---------- 12. pointer light ---------- */
+
+.picker-tile::after, .card::after, .stat-card::after, .empty-hero-chip::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--grade-glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+.card, .stat-card { position: relative; }
+.has-light::after { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-hero-mark, .empty-hero-title, .empty-hero-sub, .empty-hero-chip, .empty-hero-note { animation: none !important; }
+  .empty-hero-mark svg > * { animation: none; stroke-dashoffset: 0; }
+  .has-light::after { opacity: 0; }
+}
+
+/* ---------- 13. fixes found during the visual pass ---------- */
+
+/* Typed text had no colour of its own, so on a light-mode device with the dark
+   theme chosen it rendered black on the dark field. */
+:where(input, textarea, select) { color: var(--ink-900); }
+.composer textarea { color: var(--ink-900); caret-color: var(--grade-bright); }
+
+/* While an answer is being written, a soft caret follows the last word. */
+.msg.streaming .msg-body::after {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  border-radius: 2px;
+  background: var(--grade-bright);
+  opacity: 0.8;
+}
+
+/* ---------- 14. fixes from the full-matrix visual audit (2026-12-10) ---------- */
+
+/* 14.1 Dark theme: white on the bright dark-theme green measured 3.1:1 on every
+   primary button (Send, Sign in, Save, Create). A deeper green keeps the
+   label at 5.5:1 or better and still reads as the primary action. */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .okae-confirm .ok-btn:not(.danger) {
+  color: #fff;
+  background: linear-gradient(135deg, #0c5a48 0%, #13725c 62%, hsl(var(--g-h) 42% 28%) 135%);
+  border-color: rgba(120, 200, 175, 0.38);
+}
+[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0e6451 0%, #157c64 62%, hsl(var(--g-h) 42% 30%) 135%);
+}
+[data-theme="dark"] .btn-primary > span, [data-theme="dark"] .btn-primary svg { color: #fff; }
+
+/* 14.2 Initials on the sign-in tiles: the dark sheet recoloured them mint, which
+   vanished on the green and blue discs. White on a deeper disc in both themes. */
+.picker-avatar, [data-theme="dark"] .picker-avatar { color: #fff; }
+
+/* 14.3 Dark theme: button green used as text on the dark surface (2.7 to 3.2:1). */
+[data-theme="dark"] .xlate-pill .xlate-label,
+[data-theme="dark"] .xlate-item-active .xlate-item-label,
+[data-theme="dark"] .mp-mastered { color: var(--primary-400); }
+[data-theme="dark"] .xlate-pill { border-color: var(--border-strong); }
+
+/* 14.4 Messages from the app (saved, warnings, errors) sat on top of the Send
+   button. They now rest above the question box and match the card style. */
+body .okae-toast-host { right: 20px; bottom: 20px; gap: 10px; }
+body.app-chat .okae-toast-host { bottom: 104px; }
+body .okae-toast {
+  padding: 12px 16px 12px 14px;
+  border-radius: 12px;
+  font-size: 14px; font-weight: 500;
+  border-left: 4px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--lift-2);
+}
+@media (max-width: 640px) {
+  body .okae-toast-host { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  body.app-chat .okae-toast-host { bottom: 208px; }
+}
+
+/* 14.5 The yes/no box used a different shape from every other dialog. */
+body .okae-confirm {
+  width: min(440px, calc(100vw - 32px)); max-width: none;
+  padding: 26px 26px 20px;
+  border-radius: var(--radius-xl, 18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--lift-3);
+}
+body .okae-confirm p { font-size: 15px; line-height: 1.55; color: var(--ink-800); margin-bottom: 20px; }
+body .okae-confirm h3 { font-size: 20px; font-weight: 500; }
+body .okae-confirm button { min-height: 40px; min-width: 88px; padding: 0 18px; border-radius: 10px; font-size: 14px; }
+body .okae-confirm .cancel-btn { color: var(--ink-800); border-color: var(--border-strong); }
+
+/* 14.6 The teaching-style picker was a bare grey lozenge with no arrow, and its
+   words were cut mid-letter on a phone. */
+.mode-pill {
+  padding: 7px 30px 7px 14px;
+  font-size: 13px;
+  color: var(--ink-800);
+  text-overflow: ellipsis;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b8478' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  border-color: var(--border-strong);
+}
+
+/* 14.7 Phones. The language button moves up beside Menu so the row of tools has
+   the full width; nothing in that row is squeezed (the theme button had been
+   pressed to 27 px), and extra tools scroll sideways instead. */
+@media (max-width: 640px) {
+  .topbar #okae-lang-switch { order: 0; margin-left: auto !important; }
+  .topbar .userbar { order: 60; flex: 1 0 100%; justify-content: flex-start; }
+  .topbar .userbar > * { flex-shrink: 0; }
+  .topbar .userbar .mode-pill { max-width: 44vw; }
+  /* The translation menu hangs off a button that may be scrolled; pin it to the screen. */
+  .xlate-menu { position: fixed; left: 10px; right: 10px; top: calc(100% + 6px); min-width: 0; }
+  /* A switch row keeps its words on one full line and the controls under it. */
+  .admin-toggle-row { flex-wrap: wrap; row-gap: 12px; }
+  .admin-toggle-row .admin-toggle-text { flex: 1 0 100%; }
+  .admin-toggle-row .btn { margin-left: auto !important; }
+}
+
+/* 14.8 "What the tutor knows about you" opened underneath the top bar. */
+body.app-chat:has(#sidecar:not([hidden])) .topbar { z-index: 0; }
+
+/* 14.9 Teacher console. Wide tables scroll inside their card instead of making
+   the whole page (and every dialog on it) wider than a phone. */
+#exams-body, #coverage-body, #interventions-body { overflow-x: auto; max-width: 100%; }
+/* The report button in the students table was cut by the card edge. */
+#students-table th, #students-table td { padding-left: 7px; padding-right: 7px; }
+#students-table th { letter-spacing: .04em; font-size: 10.5px; }
+#students-table td:last-child { padding-right: 4px; white-space: nowrap; }
+#students-table td:last-child .btn { min-width: 32px; min-height: 32px; height: 32px; padding: 0 6px; margin: 2px 0 2px 1px; font-size: 12px; }
+#students-table td:last-child .btn svg { width: 15px; height: 15px; }
+#students-table th, #students-table td { padding-left: 5px; padding-right: 5px; }
+#students-table td:first-child, #students-table th:first-child { padding-left: 8px; }
+/* The urgent banner drew two warning signs: its own icon and the one in its text. */
+#critical-banner > span:first-child { display: none; }
+
+/* 14.10 One focus ring everywhere: two pixels in the accent colour, following
+   the shape of the control. Text links had a square box around them. */
+:where(a, button, summary, select, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--grade);
+  outline-offset: 2px;
+}
+[data-theme="dark"] :where(a, button, summary, select, [role="button"], [tabindex]):focus-visible { outline-color: var(--grade-bright); }
+.btn-link { border-radius: 8px; padding: 6px 10px; margin-inline: -4px; }
+.picker-tile:focus-visible, .empty-hero-chip:focus-visible { outline-offset: 3px; }
+
+/* 14.11 Words in an answer can be tapped for a meaning. On a screen with a
+   mouse the dotted line under every word made answers look like a ruled
+   sheet; there it now appears when the pointer is over the word. Touch
+   screens keep the line, since they have no hover to reveal it. */
+@media (hover: hover) and (pointer: fine) {
+  .taw, [data-theme="dark"] .taw { border-bottom-color: transparent; }
+  .taw:hover, .taw:focus, [data-theme="dark"] .taw:hover, [data-theme="dark"] .taw:focus { border-bottom-color: var(--primary-500); }
+}
+
+/* 14.12 Kiosk cost. Blurring whatever is behind the top bar and behind every
+   dialog is the dearest thing a software-rendered browser can be asked to do.
+   Solid colour and a plain dim screen look the same at a glance. */
+.topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); contain: layout; }
+/* (contain: layout keeps the bar as the anchor for its phone menus, a job the blur used to do by accident.) */
+.overlay, .sidecar-modal, .okae-confirm-back { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.overlay { background: rgba(16, 32, 27, 0.46); }
+[data-theme="dark"] .overlay { background: rgba(2, 8, 6, 0.72); }
+/* Sign-in covers the page completely: nothing of a previous student shows through. */
+#login-overlay { background: radial-gradient(60% 46% at 50% 28%, var(--primary-50), transparent 72%), var(--bg); }
+
+/* 14.13 Type and spacing. */
+.modal-title, .card-title { text-wrap: balance; }
+.empty-hero-sub, .msg-bubble p { text-wrap: pretty; }
+.msg-sources { margin-top: 14px; }
+.empty .empty-title { font-family: var(--font-serif); font-weight: 500; }
+
+/* 14.14 second pass (2026-12-10): things only visible in the full matrix. */
+.exams-list, #exr-body { overflow-x: auto; max-width: 100%; }              /* wide exam tables scroll inside their card, not the page */
+body.app-admin .tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 2px; } /* nine tabs: wrap, never clip a label */
+.brand { border-radius: 10px; }
+@media (max-width: 640px) {
+  #lock-subject-form { flex-wrap: wrap; }
+  #lock-subject-form .input { flex: 1 0 100%; }
+}
+/* 14.15 Small text inside tinted cards in the teacher's student view measured just under 4.5:1. */
+#chat-pane .msg.user .hint { color: var(--ink-700); }
+.quiz-row .tag-ok { color: #0a5443; }
+[data-theme="dark"] .quiz-row .tag-ok { color: #a8e6d2; }
+[data-theme="dark"] .quiz-row .tag-fail { color: #ffc9c9; }
+[data-theme="dark"] .quiz-row > div > span, [data-theme="dark"] .quiz-row span:not(.tag) { color: #c4d6cf; }
+/* 14.16 Teacher console: "Crisis detector: on (model 3857e144790b)" showed a raw id. While it is on, teachers see only
+   "Crisis detector: on"; polish.js moves the id into the line's tooltip. The OFF state keeps its reason in full. */
+#crisis-status:not(.crisis-off) { font-size: 0; }
+#crisis-status:not(.crisis-off) > span:first-child { font-size: 13px; }
+#crisis-status:not(.crisis-off) > code, #crisis-status:not(.crisis-off) > span + span { display: none; }

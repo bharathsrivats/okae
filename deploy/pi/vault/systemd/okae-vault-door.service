@@ -1,0 +1,40 @@
+[Unit]
+Description=OKAE door: the one page on port 3000 while the tutor cannot run (setup, locked, recovery key, fault)
+Documentation=https://github.com/bharathsrivats/open-edtech-ai-kit/blob/main/docs/KEY_MANAGEMENT.md
+# Started by OnFailure= from okae-vault-ready and okae-firstboot, and by okae-vault-start-tutor when the tutor
+# cannot start. Deliberately NO Condition or Assert line (audit D-1): a fallback that can skip itself leaves nothing on
+# port 3000. Instead of skipping over an open volume, its root step closes the volume before any page is served.
+Conflicts=edtech-tutor.service
+# Ordered after the tutor so that no start job of the tutor or the kiosk ever waits for this page (stop jobs run
+# before start jobs, so the tutor is stopped before this page starts).
+After=edtech-tutor.service okae-vault-ready.service okae-firstboot.service okae-vault-unlock.service network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=okae-vault
+Group=okae-vault
+# '+': this one step runs as root. It closes the volume, resolves an interrupted key change, re-issues a recovery key
+# nobody acknowledged when the school stick is plugged in, and writes which page to serve (no secret in that file).
+ExecStartPre=+/usr/local/sbin/okae-vault door-prepare
+ExecStart=/usr/local/sbin/okae-vault serve-door
+# A page process that exits (after starting the tutor, or when the tutor could not start) comes back, re-deciding
+# its page; an explicit stop (the tutor starting, through Conflicts=) does not restart it.
+Restart=always
+RestartSec=3
+# The page process holds the recovery key in memory while the key page is up: a crash must never write it to the card.
+LimitCORE=0
+# Deliberately NOT sandboxed with ProtectSystem/PrivateTmp: those put every process of the unit, including the sudo'd
+# helper, in a private mount namespace, and the volume it mounts would then be invisible to the tutor. The page runs
+# as an unprivileged user, serves no student data (the data is inside the closed volume) and may run only the two
+# commands in /etc/sudoers.d/okae-vault.
+NoNewPrivileges=false
+# NO seccomp-backed option here (RestrictAddressFamilies=, SystemCallFilter=, SystemCallArchitectures=,
+# RestrictNamespaces=, PrivateDevices=, ProtectKernel*=, ProtectClock=, MemoryDenyWriteExecute=, RestrictRealtime=,
+# RestrictSUIDSGID=, LockPersonality=, DynamicUser=): for a non-root User= systemd then forces NoNewPrivileges=yes
+# over the false above, sudo refuses ("no new privileges flag is set") and the locked page can never unlock the card
+# (reproduced on Pi OS systemd 252, 2026-12-11). Guarded by tests/test_unit_sudo_nnp.py.
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

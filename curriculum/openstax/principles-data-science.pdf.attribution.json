@@ -1,0 +1,17 @@
+{
+  "title": "Principles of Data Science",
+  "publisher": "OpenStax (Rice University)",
+  "license": "Creative Commons Attribution-NonCommercial-ShareAlike License",
+  "license_version": "4.0",
+  "license_short": "CC BY 4.0",
+  "source_url": "https://openstax.org/details/books/principles-data-science",
+  "pdf_url": "https://assets.openstax.org/oscms-prodcms/media/documents/Principles-of-Data-Science-WEB.pdf",
+  "subjects": [
+    "Computer Science",
+    "Business",
+    "Math"
+  ],
+  "source": "OpenStax",
+  "slug": "principles-data-science",
+  "fetched_at": "2026-04-26T23:36:36Z"
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#091411" />
+  <title>Library — {{ brand.title_suffix }}</title>
+  <!-- v4.2.4 audit fix B4 — fonts vendored locally; no CDN call. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fonts/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}" />
+  {% include "_brand_head.html" %}
+  <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/polish.js') }}"></script>
+</head>
+<body class="app-library">
+  <header class="topbar">
+    {% include "_brand_header.html" %}
+    <nav class="nav">
+      <a href="/" class="nav-link" aria-label="Chat" title="Chat"><span data-icon="chat"></span><span>Chat</span></a>
+      <a href="/library" class="nav-link active" aria-label="Library" title="Library" aria-current="page"><span data-icon="library"></span><span>Library</span></a>
+      <a href="/admin" class="nav-link" aria-label="Teacher" title="Teacher"><span data-icon="shield"></span><span>Teacher</span></a>
+      <a href="/credits" class="nav-link" aria-label="Credits" title="Credits"><span data-icon="bookOpen"></span><span>Credits</span></a>
+      <a href="/about" class="nav-link" aria-label="About" title="About"><span data-icon="user"></span><span>About</span></a>
+    </nav>
+    <div class="topbar-spacer"></div>
+    <div class="userbar">
+      <span id="status" class="who"></span>
+    </div>
+  </header>
+
+  <main class="shell shell-wide">
+    <!-- Hero / stats -->
+    <section class="lib-hero">
+      <div class="lib-hero-text">
+        <h1>Library</h1>
+        <p class="hint">Every textbook the tutor can cite. Curriculum-grounded answers come from here.</p>
+      </div>
+      <div class="lib-stats">
+        <div class="lib-stat"><div class="lib-stat-value" id="stat-sources">—</div><div class="lib-stat-label">Sources</div></div>
+        <div class="lib-stat"><div class="lib-stat-value" id="stat-chunks">—</div><div class="lib-stat-label">Chunks</div></div>
+        <div class="lib-stat"><div class="lib-stat-value" id="stat-providers">—</div><div class="lib-stat-label">Providers</div></div>
+      </div>
+    </section>
+
+    <!-- Toolbar: search + add -->
+    <section class="lib-toolbar">
+      <div class="lib-search">
+        <span class="lib-search-icon" data-icon="library"></span>
+        <input id="search" type="search" placeholder="Search by title or subject…" aria-label="Search by title or subject…" autocomplete="off" />
+        <button type="button" id="search-clear" class="lib-search-clear" hidden title="Clear" aria-label="Clear search">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <button type="button" id="add-toggle" class="btn btn-primary">
+        <span data-icon="plus"></span><span>Add PDFs</span>
+      </button>
+    </section>
+
+    <!-- Curriculum pack toggles -->
+    <section id="pack-toggles" class="pack-toggles">
+      <div class="pack-toggles-head">
+        <h3>Curriculum packs</h3>
+        <span class="hint">Switch a pack off to stop the tutor from citing it. Embeddings stay on disk; just hidden from RAG.</span>
+      </div>
+      <div id="pack-toggle-list" class="pack-toggle-list"></div>
+    </section>
+
+    <!-- Provider tabs -->
+    <nav id="provider-tabs" class="provider-tabs" aria-label="Providers"></nav>
+
+    <!-- Results -->
+    <div id="results" class="lib-results">
+      <div class="empty"><span data-icon="empty"></span><div class="empty-title">Loading…</div></div>
+    </div>
+  </main>
+
+  <!-- Add PDFs drawer -->
+  <div id="add-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" style="max-width:560px;">
+      <span class="modal-eyebrow"><span data-icon="upload"></span>Add to library</span>
+      <h2 class="modal-title" id="add-modal-title">Upload PDFs</h2>
+      <p class="modal-hint">Saved to <code>curriculum/uploads/</code> · chunked, embedded, and indexed in seconds. The tutor cites them on the next question.</p>
+      <form id="upload-form" enctype="multipart/form-data">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" name="pdf" accept="application/pdf" multiple />
+          <span data-icon="upload"></span>
+          <div class="dropzone-title" id="dropzone-label">Drop PDFs here, or click to choose</div>
+          <div class="dropzone-hint">PDF only · multiple files OK</div>
+        </label>
+        <div class="row row-end mt-3">
+          <button type="button" id="add-cancel" class="btn-link">Cancel</button>
+          <button type="submit" id="upload-btn" class="btn btn-primary" disabled>
+            <span data-icon="check"></span><span>Ingest</span>
+          </button>
+        </div>
+      </form>
+      <ul id="upload-results" class="upload-results"></ul>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/library.js') }}"></script>
+  {% include "_brand_footer.html" %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+#!/bin/sh
+# One command to choose how the on-device screen runs, and to fall back to one station.
+#
+#   sudo okae-kiosk-mode single    one station (the default; always works with one screen, keyboard and mouse)
+#   sudo okae-kiosk-mode dual      two stations: two screens, two different keyboard and mouse sets
+#   sudo okae-kiosk-mode swap      two stations, with the sets exchanged (left set was driving the right screen)
+#   sudo okae-kiosk-mode cross     two stations, with only the two mice exchanged
+#   okae-kiosk-mode status         what is set, and the two-station self-test when it is running
+#
+# The choice is kept in /etc/okae/kiosk.env (read by okae-kiosk.service after tutor.env) and the kiosk
+# is restarted, so the screen changes within a few seconds.
+set -eu
+ENV_FILE="${OKAE_KIOSK_ENV:-/etc/okae/kiosk.env}"
+MODE="${1:-status}"
+
+current() { [ -f "$ENV_FILE" ] && cat "$ENV_FILE" || echo "OKAE_KIOSK_MODE=single  (no $ENV_FILE: default)"; }
+
+flag() {   # flag NAME -> 0 or 1 as currently stored
+    [ -f "$ENV_FILE" ] && sed -n "s/^$1=//p" "$ENV_FILE" | tail -n 1 | grep -qx 1 && echo 1 || echo 0
+}
+
+write() {  # write MODE SWAP CROSS
+    umask 022
+    tmp="$ENV_FILE.tmp.$$"
+    {
+        echo "# written by okae-kiosk-mode; single is the default and always works"
+        echo "OKAE_KIOSK_MODE=$1"
+        echo "OKAE_KIOSK_SWAP=$2"
+        echo "OKAE_KIOSK_CROSS=$3"
+    } > "$tmp"
+    mv "$tmp" "$ENV_FILE"
+}
+
+restart() {
+    if [ "${OKAE_KIOSK_NO_RESTART:-0}" = "1" ]; then return 0; fi
+    systemctl restart okae-kiosk.service
+    echo "kiosk restarted in $1 mode"
+}
+
+case "$MODE" in
+    single) write single 0 0; restart single ;;
+    dual)   write dual "$(flag OKAE_KIOSK_SWAP)" "$(flag OKAE_KIOSK_CROSS)"; restart dual ;;
+    swap)   s=$(flag OKAE_KIOSK_SWAP); write dual $((1 - s)) "$(flag OKAE_KIOSK_CROSS)"; restart dual ;;
+    cross)  c=$(flag OKAE_KIOSK_CROSS); write dual "$(flag OKAE_KIOSK_SWAP)" $((1 - c)); restart dual ;;
+    status)
+        current
+        if [ -x /usr/local/bin/okae-kiosk-dual ] && ls "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/sway-ipc.*.sock >/dev/null 2>&1; then
+            /usr/local/bin/okae-kiosk-dual selftest || true
+        fi
+        ;;
+    *) echo "usage: okae-kiosk-mode single|dual|swap|cross|status" >&2; exit 2 ;;
+esac

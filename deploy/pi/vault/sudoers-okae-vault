@@ -1,0 +1,4 @@
+# /etc/sudoers.d/okae-vault (mode 0440). The locked-mode page runs as the unprivileged user okae-vault and may run
+# exactly these two commands as root, with exactly these arguments. No wildcards.
+okae-vault ALL=(root) NOPASSWD: /usr/local/sbin/okae-vault helper-unlock, /usr/local/sbin/okae-vault-start-tutor
+Defaults:okae-vault !requiretty, env_reset, secure_path="/usr/sbin:/usr/bin:/sbin:/bin"
